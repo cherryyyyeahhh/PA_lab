@@ -1,4 +1,4 @@
-STUID = 151513
+STUID = 19
 STUNAME = cherry
 
 # DO NOT modify the following code!!!
