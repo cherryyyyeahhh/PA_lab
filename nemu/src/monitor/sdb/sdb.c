@@ -123,11 +123,10 @@ void sdb_mainloop() {
     for (i = 0; i < NR_CMD; i++) {
       if (strcmp(cmd, cmd_table[i].name) == 0) {
         if (cmd_table[i].handler(args) < 0) {
-          break;
+          return; // 如果输入q返回-1 然后直接return退出循环
         }
         break;
       }
-      // 如果输入q返回-1 然后直接return
     }
 
     if (i == NR_CMD) {
