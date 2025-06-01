@@ -16,6 +16,7 @@
 #include "sdb.h"
 #include <cpu/cpu.h>
 #include <isa.h>
+#include <memory/paddr.h>
 #include <readline/history.h>
 #include <readline/readline.h>
 
@@ -82,9 +83,20 @@ static int cmd_info(char *args) {
   }
   return 0;
 }
-/*
-static int cmd_x(char *args) { return 0; }
 
+// x N EXPR
+int cmd_x(char *args) {
+  int n;
+  paddr_t addr;
+  sscanf(args, "%d %x", &n, &addr);
+  for (int i = 0; i < n; i++) {
+    word_t val = paddr_read(addr + i * 4, 4);
+    printf("0x%08x:  0x%08x\n", addr + i * 4, val);
+  }
+  return 0;
+}
+
+/*
 static int cmd_p(char *args) { return 0; }
 
 static int cmd_w(char *args) { return 0; }
