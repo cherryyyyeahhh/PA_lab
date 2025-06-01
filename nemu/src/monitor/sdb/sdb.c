@@ -70,6 +70,27 @@ static int cmd_si(char *args) {
   }
   return 0;
 }
+
+static int cmd_info(char *args) {
+  if (args == NULL || strcmp(args, "r") == 0) {
+    isa_reg_display();
+  } else if (strcmp(args, "w") == 0) {
+    return 0;
+  } else {
+    printf("Unknown argument '%s' for 'info'. Use 'info r' or 'info w'.\n",
+           args);
+  }
+  return 0;
+}
+/*
+static int cmd_x(char *args) { return 0; }
+
+static int cmd_p(char *args) { return 0; }
+
+static int cmd_w(char *args) { return 0; }
+
+static int cmd_d(char *args) { return 0; }
+*/
 static struct {
   const char *name;
   const char *description;
@@ -79,7 +100,9 @@ static struct {
     {"c", "Continue the execution of the program", cmd_c},
     {"q", "Exit NEMU", cmd_q},
     /* TODO: Add more commands */
-    {"si", "Execute one or more instruction and stop", cmd_si}};
+    {"si", "Execute one or more instruction and stop", cmd_si},
+    {"info", "Display information about the current state of the program",
+     cmd_info}};
 
 #define NR_CMD ARRLEN(cmd_table)
 
