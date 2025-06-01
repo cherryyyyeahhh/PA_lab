@@ -114,7 +114,8 @@ static struct {
     /* TODO: Add more commands */
     {"si", "Execute one or more instruction and stop", cmd_si},
     {"info", "Display information about the current state of the program",
-     cmd_info}};
+     cmd_info},
+    {"x", "Examine memory at a given address", cmd_x}};
 
 #define NR_CMD ARRLEN(cmd_table)
 
