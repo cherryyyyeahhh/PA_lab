@@ -100,6 +100,7 @@ int cmd_x(char *args) {
 
 static int cmd_p(char *args) {
   bool success;
+  printf("%s \n", args);
   int result = expr(args, &success);
   printf("Result: %d\n", result);
   return 0;
