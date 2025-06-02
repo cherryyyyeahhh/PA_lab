@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
 
   FILE *fp = fopen("expressions.txt", "r");
   if (fp == NULL) {
-    perror("Failed to open expression.txt");
+    perror("Failed to open expressions.txt");
     return 1;
   }
   char line[65536];
