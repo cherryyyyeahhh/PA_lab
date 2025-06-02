@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
   init_monitor(argc, argv);
 #endif
 
-  FILE *fp = fopen("../expressions.txt", "r");
+  FILE *fp = fopen("expressions.txt", "r");
   if (fp == NULL) {
     perror("Failed to open expressions.txt");
     return 1;
