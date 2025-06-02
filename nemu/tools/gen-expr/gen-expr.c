@@ -36,6 +36,13 @@ static char *code_format = "#include <stdio.h>\n"
 static char buf[MAX_EXPR_LEN];
 static int buf_p = 0;
 static int depth = 0;
+enum {
+  TOKEN_NONE,
+  TOKEN_NUM,
+  TOKEN_LPAREN,
+  TOKEN_RPAREN,
+  TOKEN_OP
+} last_token = TOKEN_NONE;
 
 int choose(int n) { return rand() % n; }
 
@@ -95,7 +102,7 @@ void gen_rand_expr() {
     break;
   }
 }
-
+// 有点问题 不能百分百生成成功
 int main(int argc, char *argv[]) {
   int seed = time(0);
   srand(seed);
