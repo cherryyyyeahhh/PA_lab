@@ -31,7 +31,8 @@ enum {
   TK_MUL,
   TK_DIV,
   TK_LP,
-  TK_RP
+  TK_RP,
+  DEREF
 };
 
 static struct rule {
@@ -42,15 +43,16 @@ static struct rule {
     /* TODO: Add more rules.
      * Pay attention to the precedence level of different rules.
      */
-    {" +", TK_NOTYPE},  // spaces
-    {"\\+", TK_PLUS},   // plus
-    {"\\-", TK_MINUS},  // minus
-    {"\\*", TK_MUL},    // multiply
-    {"\\/", TK_DIV},    // divide
-    {"\\(", TK_LP},     // left paren
-    {"\\)", TK_RP},     // right paren
-    {"[0-9]+", TK_NUM}, // decimal number
-    {"==", TK_EQ},      // equal
+    {" +", TK_NOTYPE},          // spaces
+    {"\\+", TK_PLUS},           // plus
+    {"\\-", TK_MINUS},          // minus
+    {"\\*", TK_MUL},            // multiply
+    {"\\/", TK_DIV},            // divide
+    {"\\(", TK_LP},             // left paren
+    {"\\)", TK_RP},             // right paren
+    {"0x[0-9a-fA-F]+", TK_NUM}, // hexadecimal number
+    {"[0-9]+", TK_NUM},         // decimal number
+    {"==", TK_EQ},              // equal
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -160,9 +162,8 @@ static int find_main_op(int p, int q) {
   return op;
 }
 
-static int eval(int p, int q, bool *success) {
+static int eval(int p, int q) {
   if (p > q) {
-    *success = false;
     printf("Error: p > q in eval\n");
     assert(0);
   }
@@ -177,11 +178,11 @@ static int eval(int p, int q, bool *success) {
     /* The expression is surrounded by a matched pair of parentheses.
      * If that is the case, just throw away the parentheses.
      */
-    return eval(p + 1, q - 1, success);
+    return eval(p + 1, q - 1);
   } else {
     int op = find_main_op(p, q);
-    int val1 = eval(p, op - 1, success);
-    int val2 = eval(op + 1, q, success);
+    int val1 = eval(p, op - 1);
+    int val2 = eval(op + 1, q);
 
     switch (tokens[op].type) {
     case TK_PLUS:
@@ -197,15 +198,23 @@ static int eval(int p, int q, bool *success) {
     }
   }
 }
+
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
     return 0;
   }
-
   /* TODO: Insert codes to evaluate the expression. */
-  return eval(0, nr_token - 1, success);
+  for (int i = 0; i < nr_token; i++) {
+    if (tokens[i].type == '*' &&
+        (i == 0 || tokens[i - 1].type == TK_LP ||
+         tokens[i - 1].type == TK_PLUS || tokens[i - 1].type == TK_MINUS ||
+         tokens[i - 1].type == TK_MUL || tokens[i - 1].type == TK_DIV ||
+         tokens[i - 1].type == TK_EQ)) {
+      tokens[i].type = DEREF;
+    }
+  }
+  return eval(0, nr_token - 1);
   TODO();
-
   return 0;
 }

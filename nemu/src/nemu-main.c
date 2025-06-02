@@ -29,48 +29,48 @@ int main(int argc, char *argv[]) {
   init_monitor(argc, argv);
 #endif
 
-  FILE *fp = fopen("expressions.txt", "r");
-  if (fp == NULL) {
-    perror("Failed to open expressions.txt");
-    return 1;
-  }
-  char line[65536];
-  int total = 0, correct = 0;
-  while (fgets(line, sizeof(line), fp)) {
-    char *newline = strchr(line, '\n');
-    if (newline)
-      *newline = '\0'; // 去除换行
-    if (strlen(line) == 0)
-      continue;
-    unsigned expected;
-    char expr_buf[65536];
-    int n = sscanf(line, "%u %[^\n]", &expected, expr_buf);
-    if (n != 2) {
-      printf("Invalid line: %s\n", line);
-      continue;
+  /*  FILE *fp = fopen("expressions.txt", "r");
+    if (fp == NULL) {
+      perror("Failed to open expressions.txt");
+      return 1;
+    }
+    char line[65536];
+    int total = 0, correct = 0;
+    while (fgets(line, sizeof(line), fp)) {
+      char *newline = strchr(line, '\n');
+      if (newline)
+        *newline = '\0'; // 去除换行
+      if (strlen(line) == 0)
+        continue;
+      unsigned expected;
+      char expr_buf[65536];
+      int n = sscanf(line, "%u %[^\n]", &expected, expr_buf);
+      if (n != 2) {
+        printf("Invalid line: %s\n", line);
+        continue;
+      }
+
+      bool success = true;
+      unsigned result = expr(expr_buf, &success);
+      if (!success) {
+        printf("Eval failed for: %s\n", expr_buf);
+        continue;
+      }
+
+      printf("Expr: %-40s | Expected: %-10u | Got: %-10u | %s\n", expr_buf,
+             expected, result, (expected == result ? "✔️ OK" : "❌ MISMATCH"));
+
+      total++;
+      if (expected == result)
+        correct++;
     }
 
-    bool success = true;
-    unsigned result = expr(expr_buf, &success);
-    if (!success) {
-      printf("Eval failed for: %s\n", expr_buf);
-      continue;
-    }
+    fclose(fp);
 
-    printf("Expr: %-40s | Expected: %-10u | Got: %-10u | %s\n", expr_buf,
-           expected, result, (expected == result ? "✔️ OK" : "❌ MISMATCH"));
+    printf("\nSummary: %d / %d correct\n", correct, total);
 
-    total++;
-    if (expected == result)
-      correct++;
-  }
-
-  fclose(fp);
-
-  printf("\nSummary: %d / %d correct\n", correct, total);
-
-  return (correct == total) ? 0 : 1;
-
+    return (correct == total) ? 0 : 1;
+  */
   /* Start engine. */
   engine_start();
 

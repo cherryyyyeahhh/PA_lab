@@ -14,6 +14,8 @@
  ***************************************************************************************/
 
 #include "sdb.h"
+#include "watchpoint.h"
+#include <assert.h>
 #include <cpu/cpu.h>
 #include <isa.h>
 #include <memory/paddr.h>
@@ -96,13 +98,26 @@ int cmd_x(char *args) {
   return 0;
 }
 
-/*
-static int cmd_p(char *args) { return 0; }
+static int cmd_p(char *args) {
+  bool success;
+  int result = expr(args, &success);
+  printf("Result: %d\n", result);
+  return 0;
+}
 
 static int cmd_w(char *args) { return 0; }
 
-static int cmd_d(char *args) { return 0; }
-*/
+static int cmd_d(char *args) {
+  int num;
+  sscanf(args, "%d", &num);
+  WP *wp = find_wp_by_no(num);
+  if (wp) {
+    free_wp(wp);
+    printf("Watchpoint %d deleted.\n", num);
+    return 0;
+  }
+  assert(0 && "Watchpoint not found");
+}
 static struct {
   const char *name;
   const char *description;
@@ -115,7 +130,11 @@ static struct {
     {"si", "Execute one or more instruction and stop", cmd_si},
     {"info", "Display information about the current state of the program",
      cmd_info},
-    {"x", "Examine memory at a given address", cmd_x}};
+    {"x", "Examine memory at a given address", cmd_x},
+    {"p", "Evaluate an expression", cmd_p},
+    {"w", "Set a watchpoint for an expression", cmd_w},
+    {"d", "Delete a watchpoint", cmd_d},
+};
 
 #define NR_CMD ARRLEN(cmd_table)
 
