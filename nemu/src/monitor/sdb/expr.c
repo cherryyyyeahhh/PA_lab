@@ -15,7 +15,8 @@
 #include <assert.h> //我也不知道动了谁的蛋糕，几把头文件突然没有了
 // #include <cassert>
 #include <isa.h>
-
+#include <memory/paddr.h>
+#include <stdio.h> // Required for sprintf
 /* We use the POSIX regex functions to process regular expressions.
  * Type 'man regex' for more information about POSIX regex functions.
  */
@@ -153,6 +154,10 @@ static bool make_token(char *e) {
 static int find_main_op(int p, int q) {
   int op = -1, level = 0;
   for (int i = p; i <= q; i++) {
+    if (tokens[i].type == DEREF) {
+      op = i;
+      break;
+    }
     if (tokens[i].type == TK_LP)
       level++;
     else if (tokens[i].type == TK_RP)
@@ -185,6 +190,14 @@ static int eval(int p, int q) {
      */
     return eval(p + 1, q - 1);
   } else {
+
+    if (tokens[p].type == DEREF) {
+      p = p + 1;
+      paddr_t addr;
+      sscanf(tokens[p].str, "%x", &addr);
+      word_t val = paddr_read(addr, 4);
+      sprintf(tokens[p].str, "%d", val);
+    }
     int op = find_main_op(p, q);
     int val1 = eval(p, op - 1);
     int val2 = eval(op + 1, q);
