@@ -32,7 +32,8 @@ enum {
   TK_DIV,
   TK_LP,
   TK_RP,
-  DEREF
+  DEREF,
+  TK_REG,
 };
 
 static struct rule {
@@ -43,16 +44,18 @@ static struct rule {
     /* TODO: Add more rules.
      * Pay attention to the precedence level of different rules.
      */
-    {" +", TK_NOTYPE},          // spaces
-    {"\\+", TK_PLUS},           // plus
-    {"\\-", TK_MINUS},          // minus
-    {"\\*", TK_MUL},            // multiply
-    {"\\/", TK_DIV},            // divide
-    {"\\(", TK_LP},             // left paren
-    {"\\)", TK_RP},             // right paren
-    {"0x[0-9a-fA-F]+", TK_NUM}, // hexadecimal number
-    {"[0-9]+", TK_NUM},         // decimal number
-    {"==", TK_EQ},              // equal
+    {" +", TK_NOTYPE},                     // spaces
+    {"\\+", TK_PLUS},                      // plus
+    {"\\-", TK_MINUS},                     // minus
+    {"\\*", TK_MUL},                       // multiply
+    {"\\/", TK_DIV},                       // divide
+    {"\\(", TK_LP},                        // left paren
+    {"\\)", TK_RP},                        // right paren
+    {"0x[0-9a-fA-F]+", TK_NUM},            // hexadecimal number
+    {"[0-9]+", TK_NUM},                    // decimal number
+    {"\\$[a-zA-Z_][a-zA-Z0-9_]*", TK_REG}, // register names (e.g., $eax)
+    {"==", TK_EQ},                         // equal
+                                           //<= !=还没写
 };
 
 #define NR_REGEX ARRLEN(rules)
