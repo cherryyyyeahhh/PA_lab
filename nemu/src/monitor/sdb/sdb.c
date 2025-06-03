@@ -78,7 +78,7 @@ static int cmd_info(char *args) {
   if (args == NULL || strcmp(args, "r") == 0) {
     isa_reg_display();
   } else if (strcmp(args, "w") == 0) {
-    return 0;
+    display_watchpoints();
   } else {
     printf("Unknown argument '%s' for 'info'. Use 'info r' or 'info w'.\n",
            args);
