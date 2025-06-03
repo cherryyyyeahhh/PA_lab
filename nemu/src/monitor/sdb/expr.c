@@ -109,6 +109,7 @@ static bool make_token(char *e) {
          * of tokens, some extra actions should be performed.
          */
         if (rules[i].token_type == TK_NOTYPE) {
+          break;
           // do nothing
         } else {
           if (substr_len >= sizeof(tokens[nr_token].str)) {
@@ -127,13 +128,14 @@ static bool make_token(char *e) {
           break;
         }
 
-        switch (rules[i].token_type) {
+        /*      switch (rules[i].token_type) {
 
-        default:
-          TODO();
-        }
+                default:
+                  TODO();
+                }
 
-        break;
+                break;
+        */
       }
     }
 
