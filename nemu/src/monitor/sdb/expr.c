@@ -123,6 +123,7 @@ static bool make_token(char *e) {
           strncpy(tokens[nr_token].str, substr_start, substr_len);
           tokens[nr_token].str[substr_len] = '\0'; // Null-terminate the string
           nr_token++;
+          printf("%d", nr_token);
           break;
         }
 
