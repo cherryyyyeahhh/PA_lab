@@ -14,6 +14,7 @@
  ***************************************************************************************/
 
 #include "local-include/reg.h"
+#include "/home/cherry/ics2024/nemu/include/memory/paddr.h"
 #include <isa.h>
 
 const char *regs[] = {"$0", "ra", "sp",  "gp",  "tp", "t0", "t1", "t2",
@@ -28,4 +29,9 @@ void isa_reg_display() {
   printf("pc: " FMT_WORD "\n", cpu.pc);
 }
 
-word_t isa_reg_str2val(const char *s, bool *success) { return 0; }
+word_t isa_reg_str2val(const char *s, bool *success) {
+  paddr_t addr;
+  sscanf(s, "%x", &addr);
+  word_t val = paddr_read(addr, 4);
+  return val;
+}
