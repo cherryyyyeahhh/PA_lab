@@ -23,7 +23,8 @@ typedef struct watchpoint {
   struct watchpoint *next;
 
   /* TODO: Add more members if necessary */
-
+  int value;     // Store the value to be watched
+  char expr[64]; // Store the expression to be watched
 } WP;
 
 static WP wp_pool[NR_WP] = {};
@@ -57,7 +58,6 @@ void free_wp(WP *wp) {
   if (wp == NULL) {
     return;
   }
-  wp->NO = -1; // Mark as invalid
   if (head == wp) {
     head = wp->next;
   } else {
@@ -79,4 +79,14 @@ WP *find_wp_by_no(int no) {
     }
   }
   return NULL;
+}
+void display_watchpoints() {
+  if (head == NULL) {
+    printf("No watchpoints set.\n");
+    return;
+  }
+  printf("Watchpoints:\n");
+  for (WP *p = head; p != NULL; p = p->next) {
+    printf("Watchpoint %d  Address %s  Value  %d\n", p->NO, p->expr, p->value);
+  }
 }
