@@ -30,8 +30,16 @@ void isa_reg_display() {
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
-  paddr_t addr;
+  /*paddr_t addr;
   sscanf(s, "%x", &addr);
   word_t val = paddr_read(addr, 4);
-  return val;
+  return val;*/
+  success = false; // Default to failure
+  for (int i = 0; i < 32; i++) {
+    if (strcmp(s, regs[i]) == 0) {
+      *success = true;
+      return cpu.gpr[i];
+    }
+  }
+  assert(0 && "Invalid register name");
 }
