@@ -197,6 +197,7 @@ static int eval(int p, int q) {
       sscanf(tokens[p].str, "%x", &addr);
       word_t val = paddr_read(addr, 4);
       sprintf(tokens[p].str, "%d", val);
+      return eval(p, q);
     }
     int op = find_main_op(p, q);
     int val1 = eval(p, op - 1);
@@ -230,7 +231,6 @@ word_t expr(char *e, bool *success) {
          tokens[i - 1].type == TK_MUL || tokens[i - 1].type == TK_DIV ||
          tokens[i - 1].type == TK_EQ)) {
       tokens[i].type = DEREF;
-      printf("111\n");
     } // 资本你赢了
   }
   return eval(0, nr_token - 1);
