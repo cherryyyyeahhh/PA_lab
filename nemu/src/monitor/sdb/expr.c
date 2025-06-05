@@ -234,6 +234,7 @@ word_t expr(char *e, bool *success) {
       printf("111   %s\n", tokens[i].str); // 1111
     }
   }
+  printf("%d\n", tokens[0].type);
   return eval(0, nr_token - 1);
   TODO();
   return 0;
