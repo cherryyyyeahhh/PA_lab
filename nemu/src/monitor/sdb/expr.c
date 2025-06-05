@@ -192,12 +192,14 @@ static int eval(int p, int q) {
   } else {
 
     if (tokens[p].type == DEREF) {
-      p = p + 1;
+      /*p = p + 1;
       paddr_t addr;
       sscanf(tokens[p].str, "%x", &addr);
       word_t val = paddr_read(addr, 4);
       sprintf(tokens[p].str, "%d", val);
-      return eval(p, q);
+      */
+      word_t addr = eval(p + 1, q);
+      return paddr_read(addr, 4);
     }
     int op = find_main_op(p, q);
     int val1 = eval(p, op - 1);
