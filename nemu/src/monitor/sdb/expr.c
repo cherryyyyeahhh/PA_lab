@@ -231,6 +231,7 @@ word_t expr(char *e, bool *success) {
          tokens[i - 1].type == TK_EQ)) {
       tokens[i].type = DEREF;
     } // 资本你赢了
+    printf("111\n");
   }
   return eval(0, nr_token - 1);
   TODO();
