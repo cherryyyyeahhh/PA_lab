@@ -189,18 +189,16 @@ static int eval(int p, int q) {
      * If that is the case, just throw away the parentheses.
      */
     return eval(p + 1, q - 1);
+  } else if (tokens[p].type == DEREF) {
+    /*p = p + 1;
+          paddr_t addr;
+          sscanf(tokens[p].str, "%x", &addr);
+          word_t val = paddr_read(addr, 4);
+          sprintf(tokens[p].str, "%d", val);
+          */
+    word_t addr = eval(p + 1, q);
+    return paddr_read(addr, 4);
   } else {
-
-    if (tokens[p].type == DEREF) {
-      /*p = p + 1;
-      paddr_t addr;
-      sscanf(tokens[p].str, "%x", &addr);
-      word_t val = paddr_read(addr, 4);
-      sprintf(tokens[p].str, "%d", val);
-      */
-      word_t addr = eval(p + 1, q);
-      return paddr_read(addr, 4);
-    }
     int op = find_main_op(p, q);
     int val1 = eval(p, op - 1);
     int val2 = eval(op + 1, q);
