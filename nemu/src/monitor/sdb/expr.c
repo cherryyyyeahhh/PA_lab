@@ -230,6 +230,7 @@ word_t expr(char *e, bool *success) {
          tokens[i - 1].type == TK_MUL || tokens[i - 1].type == TK_DIV ||
          tokens[i - 1].type == TK_EQ)) {
       tokens[i].type = DEREF;
+      printf("111   %s\n", tokens[i].str); // 1111
     }
   }
   return eval(0, nr_token - 1);
