@@ -151,8 +151,24 @@ static bool make_token(char *e) {
   return true;
 }
 
+int precedence(int type) {
+  switch (type) {
+  case TK_EQ:
+    return 1; // ==
+  case TK_PLUS:
+  case TK_MINUS:
+    return 2; // + -
+  case TK_MUL:
+  case TK_DIV:
+    return 3; // * /
+  default:
+    return 100; // 不可比较的token
+  }
+}
+
 static int find_main_op(int p, int q) {
   int op = -1, level = 0;
+  int min_prec = 100; // 初始值设为足够大
   for (int i = p; i <= q; i++) {
     /*if (tokens[i].type == DEREF) {
       op = i;
@@ -166,7 +182,11 @@ static int find_main_op(int p, int q) {
              (tokens[i].type == TK_PLUS || tokens[i].type == TK_MINUS ||
               tokens[i].type == TK_MUL || tokens[i].type == TK_DIV ||
               tokens[i].type == TK_EQ)) {
-      op = i;
+      int cur_prec = precedence(tokens[i].type);
+      if (cur_prec < min_prec) {
+        min_prec = cur_prec;
+        op = i;
+      }
     }
   }
   return op;
