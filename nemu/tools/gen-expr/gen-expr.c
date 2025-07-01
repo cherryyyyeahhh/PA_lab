@@ -36,6 +36,7 @@ static char *code_format = "#include <stdio.h>\n"
 static char buf[MAX_EXPR_LEN];
 static int buf_p = 0;
 static int depth = 0;
+
 enum {
   TOKEN_NONE,
   TOKEN_NUM,
@@ -68,39 +69,33 @@ void gen_num() {
 
 void gen_rand_expr();
 
-// 包一层用于深度控制
-void gen_rand_expr_limited() {
-  if (depth >= MAX_DEPTH) {
-    gen_num();
-    return;
-  }
-
-  depth++;
-  gen_rand_expr();
-  depth--;
-}
-
 void gen_rand_op() {
   const char ops[] = {'+', '-', '*', '/'};
   gen(ops[choose(4)]);
 }
 
 void gen_rand_expr() {
+  if (depth >= MAX_DEPTH) {
+    gen_num();
+    return;
+  }
+  depth++;
   switch (choose(3)) {
   case 0:
     gen_num();
     break;
   case 1:
     gen('(');
-    gen_rand_expr_limited();
+    gen_rand_expr();
     gen(')');
     break;
   default:
-    gen_rand_expr_limited();
+    gen_rand_expr();
     gen_rand_op();
-    gen_rand_expr_limited();
+    gen_rand_expr();
     break;
   }
+  depth--;
 }
 // 有点问题 不能百分百生成成功
 int main(int argc, char *argv[]) {
@@ -112,6 +107,9 @@ int main(int argc, char *argv[]) {
   }
   int i;
   for (i = 0; i < loop; i++) {
+    buf_p = 0;     // 重置 buf_p
+    buf[0] = '\0'; // 清空 buf
+    depth = 0;     // 重置深度
     gen_rand_expr();
 
     sprintf(code_buf, code_format, buf);

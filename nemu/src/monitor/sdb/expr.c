@@ -33,7 +33,7 @@ enum {
   TK_DIV,
   TK_LP,
   TK_RP,
-  DEREF,
+  DEREF, // 是*但是是取值的意思
   TK_REG,
 };
 
@@ -154,10 +154,10 @@ static bool make_token(char *e) {
 static int find_main_op(int p, int q) {
   int op = -1, level = 0;
   for (int i = p; i <= q; i++) {
-    if (tokens[i].type == DEREF) {
+    /*if (tokens[i].type == DEREF) {
       op = i;
       break;
-    }
+    }*/
     if (tokens[i].type == TK_LP)
       level++;
     else if (tokens[i].type == TK_RP)
