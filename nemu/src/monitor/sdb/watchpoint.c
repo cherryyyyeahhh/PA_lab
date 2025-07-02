@@ -39,7 +39,7 @@ void init_wp_pool() {
 
   head = NULL;
   free_ = wp_pool;
-}
+} // 初始化
 
 /* TODO: Implement the functionality of watchpoint */
 
@@ -53,7 +53,7 @@ WP *new_wp() {
   wp->next = head;
   head = wp;
   return wp;
-}
+} // 创建新的监视点
 void free_wp(WP *wp) {
   if (wp == NULL) {
     return;
@@ -71,7 +71,7 @@ void free_wp(WP *wp) {
   }
   wp->next = free_;
   free_ = wp;
-}
+} // 释放监视点
 WP *find_wp_by_no(int no) {
   for (WP *p = head; p != NULL; p = p->next) {
     if (p->NO == no) {
@@ -79,7 +79,7 @@ WP *find_wp_by_no(int no) {
     }
   }
   return NULL;
-}
+} // 通过编号查找监视点地址，进而释放
 void display_watchpoints() {
   if (head == NULL) {
     printf("No watchpoints set.\n");
@@ -89,4 +89,4 @@ void display_watchpoints() {
   for (WP *p = head; p != NULL; p = p->next) {
     printf("Watchpoint %d  Address %s  Value  %d\n", p->NO, p->expr, p->value);
   }
-}
+} // info w中 显示监视点信息
