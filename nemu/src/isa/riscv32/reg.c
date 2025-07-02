@@ -40,7 +40,7 @@ word_t isa_reg_str2val(const char *s, bool *success) {
     sprintf(result, "$%s", regs[i]); // 将 '$' 添加到寄存器名
     if (strcmp(s, result) == 0) {
       *success = true;
-      printf("%d", cpu.gpr[i]);
+      printf("1");
       return cpu.gpr[i];
     }
   }
