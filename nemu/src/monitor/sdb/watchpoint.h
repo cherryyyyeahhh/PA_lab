@@ -1,8 +1,8 @@
 #ifndef __WATCHPOINT_H__
 #define __WATCHPOINT_H__
 
+#include "sdb.h"
 #include <common.h> // 提供 word_t 等定义，NEMU 工程中一般需要
-
 // 设置监视点池大小
 #define NR_WP 32
 
@@ -22,7 +22,7 @@ extern WP *free_; // 空闲的监视点
 
 // 函数接口
 void init_wp_pool();
-WP *new_wp();
+WP *new_wp(char *expr);
 void free_wp(WP *wp);
 WP *find_wp_by_no(int no);
 void display_watchpoints();

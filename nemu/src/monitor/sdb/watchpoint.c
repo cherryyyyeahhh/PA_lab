@@ -43,7 +43,7 @@ void init_wp_pool() {
 
 /* TODO: Implement the functionality of watchpoint */
 
-WP *new_wp() {
+WP *new_wp(char *e) {
   if (free_ == NULL) {
     printf("No more watchpoints available.\n");
     assert(0);
@@ -51,7 +51,10 @@ WP *new_wp() {
   WP *wp = free_;
   free_ = free_->next;
   wp->next = head;
-  head = wp;
+  head = wp; // 1111
+  strcpy(wp->expr, e);
+  bool success = false;
+  wp->value = expr(e, &success);
   return wp;
 } // 创建新的监视点
 void free_wp(WP *wp) {
