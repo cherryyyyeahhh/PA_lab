@@ -25,6 +25,8 @@
 enum {
   TK_NOTYPE = 256,
   TK_EQ,
+  TK_NEQ,
+  TK_AND,
   /* TODO: Add more token types */
   TK_NUM,
   TK_PLUS,
@@ -56,6 +58,8 @@ static struct rule {
     {"[0-9]+", TK_NUM},                    // decimal number
     {"\\$[a-zA-Z_][a-zA-Z0-9_]*", TK_REG}, // register names (e.g., $eax)
     {"==", TK_EQ},                         // equal
+    {"!=", TK_NEQ},                        // not equal
+    {"&&", TK_AND},                        // logical AND
                                            //<= !=还没写
 };
 
@@ -154,13 +158,17 @@ static bool make_token(char *e) {
 int precedence(int type) {
   switch (type) {
   case TK_EQ:
-    return 1; // ==
+  case TK_NEQ:
+    return 1; // == !=
+  case TK_AND:
+    return 2;
   case TK_PLUS:
   case TK_MINUS:
-    return 2; // + -
+    return 3; // + -
   case TK_MUL:
   case TK_DIV:
-    return 3; // * /
+  case DEREF:
+    return 4; // * /
   default:
     return 100; // 不可比较的token
   }
@@ -232,6 +240,12 @@ static int eval(int p, int q) {
       return val1 * val2;
     case TK_DIV:
       return val1 / val2;
+    case TK_EQ:
+      return val1 == val2;
+    case TK_NEQ:
+      return val1 != val2;
+    case TK_AND:
+      return val1 && val2;
     default:
       assert(0);
     }
@@ -249,7 +263,7 @@ word_t expr(char *e, bool *success) {
         (i == 0 || tokens[i - 1].type == TK_LP ||
          tokens[i - 1].type == TK_PLUS || tokens[i - 1].type == TK_MINUS ||
          tokens[i - 1].type == TK_MUL || tokens[i - 1].type == TK_DIV ||
-         tokens[i - 1].type == TK_EQ)) {
+         tokens[i - 1].type == TK_EQ || tokens[i - 1].type == TK_LP)) {
       tokens[i].type = DEREF;
     } // 资本你赢了
     else if (tokens[i].type == TK_REG) {
