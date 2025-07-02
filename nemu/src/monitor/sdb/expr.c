@@ -189,7 +189,8 @@ static int find_main_op(int p, int q) {
     else if (level == 0 &&
              (tokens[i].type == TK_PLUS || tokens[i].type == TK_MINUS ||
               tokens[i].type == TK_MUL || tokens[i].type == TK_DIV ||
-              tokens[i].type == TK_EQ)) {
+              tokens[i].type == TK_EQ || tokens[i].type == TK_NEQ ||
+              tokens[i].type == TK_AND || tokens[i].type == DEREF)) {
       int cur_prec = precedence(tokens[i].type);
       if (cur_prec <= min_prec) {
         min_prec = cur_prec;
