@@ -224,6 +224,7 @@ static int eval(int p, int q) {
           word_t val = paddr_read(addr, 4);
           sprintf(tokens[p].str, "%d", val);
           */
+
     word_t addr = eval(p + 1, q);
     return paddr_read(addr, 4);
   } else {
