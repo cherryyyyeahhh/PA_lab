@@ -224,9 +224,12 @@ static int eval(int p, int q) {
           word_t val = paddr_read(addr, 4);
           sprintf(tokens[p].str, "%d", val);
           */
-
-    word_t addr = eval(p + 1, q);
-    return paddr_read(addr, 4);
+    int addr = eval(p + 1, p + 1);
+    int temp = paddr_read(addr, 4);
+    sprintf(tokens[p + 1].str, "%d", temp);
+    return eval(p + 1, q);
+    /*word_t addr = eval(p + 1, q);
+    return paddr_read(addr, 4);*/
   } else {
     int op = find_main_op(p, q);
     int val1 = eval(p, op - 1);
