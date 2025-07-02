@@ -33,8 +33,8 @@ enum {
   TK_DIV,
   TK_LP,
   TK_RP,
-  DEREF, // 是*但是是取值的意思
-  TK_REG,
+  DEREF,  // 是*但是是取值的意思
+  TK_REG, // register names (e.g., $eax)
 };
 
 static struct rule {
@@ -252,6 +252,12 @@ word_t expr(char *e, bool *success) {
          tokens[i - 1].type == TK_EQ)) {
       tokens[i].type = DEREF;
     } // 资本你赢了
+    else if (tokens[i].type == TK_REG) {
+      bool reg_success = false;
+      int temp = isa_reg_str2val(tokens[i].str, &reg_success);
+      sprintf(tokens[i].str, "%d", temp);
+      tokens[i].type = TK_NUM; // 将寄存器名转换为数字
+    }
   }
   return eval(0, nr_token - 1);
   TODO();
