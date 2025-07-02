@@ -39,9 +39,8 @@ word_t isa_reg_str2val(const char *s, bool *success) {
     printf("%s\n", s + 1);
     if (strcmp(s + 1, regs[i]) == 0) {
       printf("cpu.gpr[i] = %d\n", cpu.gpr[i]);
-      assert(0 && "accv");
 
-      printf("1");
+      printf("1\n");
 
       return cpu.gpr[i];
     }
