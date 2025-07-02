@@ -13,6 +13,7 @@
  * See the Mulan PSL v2 for more details.
  ***************************************************************************************/
 
+// #include "watchpoint.h"
 #include "sdb.h"
 #include <assert.h>
 
@@ -93,3 +94,17 @@ void display_watchpoints() {
     printf("Watchpoint %d  Address %s  Value  %d\n", p->NO, p->expr, p->value);
   }
 } // info w中 显示监视点信息
+bool check_watchpoints() {
+  int flag = 0;
+  for (WP *p = head; p != NULL; p = p->next) {
+    bool success = false;
+    int current_value = expr(p->expr, &success);
+    if (current_value != p->value) {
+      printf("Watchpoint %d expr: %s changed from %d to %d\n", p->NO, p->expr,
+             p->value, current_value);
+      p->value = current_value; // Update the value
+      flag = 1;                 // A watchpoint was triggered
+    }
+  }
+  return flag; // No watchpoints were triggered
+}

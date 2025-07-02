@@ -13,6 +13,7 @@
  * See the Mulan PSL v2 for more details.
  ***************************************************************************************/
 
+#include </home/cherry/ics2024/nemu/src/monitor/sdb/watchpoint.h>
 #include <cpu/cpu.h>
 #include <cpu/decode.h>
 #include <cpu/difftest.h>
@@ -42,6 +43,12 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
     IFDEF(CONFIG_ITRACE, puts(_this->logbuf));
   }
   IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+  if (check_watchpoints()) {
+    nemu_state.state = NEMU_STOP;
+    nemu_state.halt_pc = _this->pc;
+    nemu_state.halt_ret = 1; // 1表示断点
+    Log("nemu: hit watchpoint at pc = " FMT_WORD, _this->pc);
+  }
 }
 
 static void exec_once(Decode *s, vaddr_t pc) {
