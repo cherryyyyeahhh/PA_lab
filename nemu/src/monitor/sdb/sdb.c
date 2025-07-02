@@ -116,7 +116,8 @@ static int cmd_d(char *args) {
     printf("Watchpoint %d deleted.\n", num);
     return 0;
   }
-  assert(0 && "Watchpoint not found");
+  printf("Watchpoint not found,please try again.\n");
+  return 0;
 }
 static struct {
   const char *name;
