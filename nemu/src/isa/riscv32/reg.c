@@ -36,12 +36,7 @@ word_t isa_reg_str2val(const char *s, bool *success) {
   return val;*/
   success = false; // Default to failure
   for (int i = 0; i < 32; i++) {
-    printf("%s\n", s + 1);
     if (strcmp(s + 1, regs[i]) == 0) {
-      printf("cpu.gpr[i] = %d\n", cpu.gpr[i]);
-
-      printf("1\n");
-
       return cpu.gpr[i];
     }
   }
