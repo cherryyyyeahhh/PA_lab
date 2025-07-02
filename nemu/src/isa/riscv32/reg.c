@@ -40,7 +40,6 @@ word_t isa_reg_str2val(const char *s, bool *success) {
     if (strcmp(s + 1, regs[i]) == 0) {
       assert(0 && "accv");
       printf("1");
-      *success = true;
 
       return cpu.gpr[i];
     }
