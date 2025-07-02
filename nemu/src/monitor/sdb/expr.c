@@ -256,7 +256,8 @@ word_t expr(char *e, bool *success) {
       bool reg_success = false;
       int temp = isa_reg_str2val(tokens[i].str, &reg_success);
       sprintf(tokens[i].str, "%d", temp);
-      tokens[i].type = TK_NUM; // 将寄存器名转换为数字
+      tokens[i].type =
+          TK_NUM; // 将寄存器名转换为数字(寄存器是$0识别的时候出了点问题）
     }
   }
   return eval(0, nr_token - 1);
