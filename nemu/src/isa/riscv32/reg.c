@@ -36,8 +36,9 @@ word_t isa_reg_str2val(const char *s, bool *success) {
   return val;*/
   success = false; // Default to failure
   for (int i = 0; i < 32; i++) {
-    printf("$%s\n", regs[i]);
-    if (strcmp(s, '$' + regs[i]) == 0) {
+    char result[20]; // 新字符串，要足够大以容纳 '$' + 原字符串
+    sprintf(result, "$%s", regs[i]); // 将 '$' 添加到寄存器名
+    if (strcmp(s, result) == 0) {
       *success = true;
       return cpu.gpr[i];
     }
