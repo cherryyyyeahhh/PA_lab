@@ -61,3 +61,18 @@ else
 # Include rules to build NEMU
 include $(NEMU_HOME)/scripts/native.mk
 endif
+
+# Makefile 新增加
+# 目标：统计行数
+count:
+	@echo "Counting lines in .c and .h files..."
+	@find . -type f \( -name "*.c" -o -name "*.h" \) -print0 | xargs -0 cat | wc -l
+
+# 目标：将结果输出到文件
+count-save:
+	@echo "Saving line count to line_count.txt..."
+	@find . -type f \( -name "*.c" -o -name "*.h" \) -print0 | xargs -0 cat | wc -l > line_count.txt
+	@echo "Saved to line_count.txt"
+
+.PHONY: count count-save
+
