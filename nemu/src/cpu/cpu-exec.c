@@ -54,7 +54,7 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 static void exec_once(Decode *s, vaddr_t pc) {
   s->pc = pc;
   s->snpc = pc;
-  isa_exec_once(s);
+  isa_exec_once(s); // 取出s->pc指向的指令并译码执行, 同时更新s->snpc.
   cpu.pc = s->dnpc;
 #ifdef CONFIG_ITRACE
   char *p = s->logbuf;
@@ -88,7 +88,7 @@ static void execute(uint64_t n) {
   Decode s;
   for (; n > 0; n--) {
     exec_once(&s, cpu.pc);
-    g_nr_guest_inst++;
+    g_nr_guest_inst++;              // 用于记录客户指令的计数器
     trace_and_difftest(&s, cpu.pc); // 具体输出指令的函数
     if (nemu_state.state != NEMU_RUNNING)
       break;
