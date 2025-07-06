@@ -28,6 +28,8 @@ enum {
   TYPE_S,
   TYPE_N, // none
   TYPE_J,
+  TYPE_R,
+  TYPE_B,
 };
 
 #define src1R()                                                                \
@@ -56,6 +58,11 @@ enum {
            (SEXT(BITS(i, 19, 12), 8) << 12) | (BITS(i, 20, 20) << 11) |        \
            (BITS(i, 30, 21) << 1);                                             \
   } while (0)
+#define imjB()                                                                 \
+  do {                                                                         \
+    *imm = (SEXT(BITS(i, 31, 31), 1) << 12) | (SEXT(BITS(i, 7, 7), 1) << 11) | \
+           (BITS(i, 30, 25) << 5) | (BITS(i, 11, 8) << 1);                     \
+  } while (0)
 
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
                            word_t *imm, int type) {
@@ -78,6 +85,15 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
     break;
   case TYPE_J:
     immJ();
+    break;
+  case TYPE_R:
+    src1R();
+    src2R();
+    break;
+  case TYPE_B:
+    src1R();
+    src2R();
+    imjB();
     break;
   case TYPE_N:
     break;
@@ -120,6 +136,19 @@ static int decode_exec(Decode *s) {
           s->dnpc = (src1 + imm) & ~1, R(rd) = s->snpc + 4); // 可能有问题
   INSTPAT("??????? ????? ????? ??? ????? 01101 11", lui, U,
           R(rd) = imm); // li
+
+  INSTPAT("0000000 ????? ????? 000 ????? 01100 11", add, R,
+          R(rd) = src1 + src2);
+  INSTPAT("??????? ????? ????? 010 ????? 00000 11", lw, I,
+          R(rd) = Mr(src1 + imm, 4));
+  INSTPAT("0100000 ????? ????? 000 ????? 01100 11", sub, R,
+          R(rd) = src1 - src2);
+  INSTPAT("??????? ????? ????? 001 ????? 11000 11", bne, B,
+          if (src1 != src2) s->dnpc = s->snpc + imm);
+  INSTPAT("??????? ????? ????? 011 ????? 00100 11", sltiu, I,
+          R(rd) = (src1 < imm));
+  INSTPAT("??????? ????? ????? 000 ????? 11000 11", beq, B,
+          if (src1 == src2) s->dnpc = s->snpc + imm);
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N, INV(s->pc));
   INSTPAT_END();
 
