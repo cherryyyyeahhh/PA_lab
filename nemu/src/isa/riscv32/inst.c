@@ -111,6 +111,8 @@ static int decode_exec(Decode *s) {
           s->dnpc = (src1 + imm) & ~1, R(rd) = s->snpc + 4);
   INSTPAT("??????? ????? ????? ??? ????? 01101 11", lui, U,
           R(rd) = imm); // Load Upper Immediate
+  INSTPAT("0000000 00000 ????? 000 ????? 00100 11", mv, I,
+          R(rd) = src1); // mv x0, x1 is a pseudo instruction
   INSTPAT_END();
 
   R(0) = 0; // reset $zero to 0
