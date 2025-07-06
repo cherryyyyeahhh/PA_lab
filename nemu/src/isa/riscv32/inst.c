@@ -27,7 +27,7 @@ enum {
   TYPE_U,
   TYPE_S,
   TYPE_N, // none
-  TYPE_J
+  TYPE_J,
 };
 
 #define src1R()                                                                \
