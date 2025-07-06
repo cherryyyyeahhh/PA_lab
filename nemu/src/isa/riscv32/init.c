@@ -20,7 +20,6 @@
 // but it is ok since we do not access the array directly
 static const uint32_t img[] = {
     0x00000297, // auipc t0,0 设置 t0 = pc + 0，即 t0 = pc
-    0x00000413, // for test
     0x00028823, // sb  zero,16(t0) 将 0 写入 t0 + 16 处内存（清空）
     0x0102c503, // lbu a0,16(t0) 从 t0 + 16 读取字节 → a0
     0x00100073, // ebreak (used as nemu_trap) 触发异常（被 NEMU 用作 trap）
