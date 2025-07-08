@@ -44,7 +44,7 @@ static char *rl_gets() {
   }
 
   return line_read;
-}
+} // 读取指令，并且加入历史指令中
 
 static int cmd_c(char *args) {
   cpu_exec(-1);
