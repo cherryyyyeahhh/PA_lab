@@ -54,6 +54,7 @@ int sprintf(char *out, const char *fmt, ...) {
   out[i] = '\0'; // 添加字符串结束符
 
   va_end(args);
+  return i;
   panic("Not implemented");
 }
 
