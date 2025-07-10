@@ -21,6 +21,7 @@
 #include <memory/paddr.h>
 #include <readline/history.h>
 #include <readline/readline.h>
+#include <stdbool.h>
 
 static int is_batch_mode = false;
 
@@ -167,7 +168,7 @@ static int cmd_help(char *args) {
 void sdb_set_batch_mode() { is_batch_mode = true; }
 
 void sdb_mainloop() {
-  if (is_batch_mode) { // 简单粗暴可以直接改为true
+  if (false) { // 简单粗暴可以直接改为true   is_batch_mode
     cmd_c(NULL);
     return;
   }
