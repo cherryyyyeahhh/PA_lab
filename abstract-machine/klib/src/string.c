@@ -55,7 +55,7 @@ int strcmp(const char *s1, const char *s2) {
   if (*s1 != *s2) {
     return (unsigned char)*s1 - (unsigned char)*s2;
   }
-  panic("Not implemented");
+  return 0; // 如果两个字符串相等，返回0
 }
 
 int strncmp(const char *s1, const char *s2, size_t n) {
@@ -83,19 +83,7 @@ void *memset(void *s, int c, size_t n) {
 }
 
 void *memmove(void *dst, const void *src, size_t n) {
-  unsigned char *d = dst;
-  const unsigned char *s = src;
 
-  if (d < s) {
-    for (size_t i = 0; i < n; i++) {
-      d[i] = s[i];
-    }
-  } else if (d > s) {
-    for (size_t i = n; i > 0; i--) {
-      d[i - 1] = s[i - 1];
-    }
-  }
-  return dst;
   panic("Not implemented");
 }
 
