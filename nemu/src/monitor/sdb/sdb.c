@@ -167,7 +167,7 @@ static int cmd_help(char *args) {
 void sdb_set_batch_mode() { is_batch_mode = true; }
 
 void sdb_mainloop() {
-  if (is_batch_mode) {
+  if (is_batch_mode) { // 简单粗暴可以直接改为true
     cmd_c(NULL);
     return;
   }
