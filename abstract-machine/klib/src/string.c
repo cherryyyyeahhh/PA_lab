@@ -15,11 +15,12 @@ size_t strlen(const char *s) {
 }
 
 char *strcpy(char *dst, const char *src) {
+  char *original_dst = dst; // 保存原始的dst指针
   while (*src != '\0') {
     *dst++ = *src++;
   }
   *dst = '\0';
-  return dst - strlen(src);
+  return original_dst; // 返回原始的dst指针
   panic("Not implemented");
 }
 
@@ -47,7 +48,7 @@ char *strcat(char *dst, const char *src) {
 }
 
 int strcmp(const char *s1, const char *s2) {
-  while (*s1 != '\0' && *s2 != '\0' && (*s1 == *s2)) {
+  while (*s1 && *s2 && (*s1 == *s2)) {
     s1++;
     s2++;
   }
