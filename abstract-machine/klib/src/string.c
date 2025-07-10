@@ -71,15 +71,42 @@ int strncmp(const char *s1, const char *s2, size_t n) {
   panic("Not implemented");
 }
 
-void *memset(void *s, int c, size_t n) { panic("Not implemented"); }
+void *memset(void *s, int c, size_t n) {
+  size_t i;
+  char *ptr = s;
+  for (i = 0; i < n; i++) {
+    ptr[i] = (char)c;
+  }
+  return s;
+  panic("Not implemented");
+}
 
 void *memmove(void *dst, const void *src, size_t n) {
   panic("Not implemented");
 }
 
-void *memcpy(void *out, const void *in, size_t n) { panic("Not implemented"); }
+void *memcpy(void *out, const void *in, size_t n) {
+  size_t i;
+  const char *src = in;
+  char *dst = out;
+  for (i = 0; i < n; i++) {
+    dst[i] = src[i];
+  }
+  return out;
+  panic("Not implemented");
+}
 
 int memcmp(const void *s1, const void *s2, size_t n) {
+  const unsigned char *p1 = s1;
+  const unsigned char *p2 = s2;
+  while (n-- > 0) {
+    if (*p1 != *p2) {
+      return *p1 - *p2;
+    }
+    p1++;
+    p2++;
+  }
+  return 0;
   panic("Not implemented");
 }
 
