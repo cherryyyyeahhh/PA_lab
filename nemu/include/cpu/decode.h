@@ -18,6 +18,10 @@
 
 #include <isa.h>
 
+#define ITRACE_BUF_SIZE 19
+extern char itrace_ringbuf[ITRACE_BUF_SIZE][128];
+extern int itrace_pos; // 用于实现ring buffer
+
 typedef struct Decode {
   vaddr_t pc;
   vaddr_t snpc; // static next pc

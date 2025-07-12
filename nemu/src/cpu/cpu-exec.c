@@ -33,6 +33,9 @@ static bool g_print_step = false;
 
 void device_update();
 
+char itrace_ringbuf[ITRACE_BUF_SIZE][128];
+int itrace_pos = 0;
+
 static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 #ifdef CONFIG_ITRACE_COND
   if (ITRACE_COND) {
@@ -43,11 +46,22 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
     IFDEF(CONFIG_ITRACE, puts(_this->logbuf));
   }
   IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+
   if (check_watchpoints()) {
     nemu_state.state = NEMU_STOP;
     nemu_state.halt_pc = _this->pc;
     nemu_state.halt_ret = 1; // 1表示断点
     Log("nemu: hit watchpoint at pc = " FMT_WORD, _this->pc);
+  }
+
+  strncpy(itrace_ringbuf[itrace_pos], _this->logbuf, sizeof(_this->logbuf));
+  itrace_pos = (itrace_pos + 1) % ITRACE_BUF_SIZE;
+  if (nemu_state.state == NEMU_ABORT) {
+    printf("========== Last %d instructions ==========\n", ITRACE_BUF_SIZE);
+    for (int i = 0; i < ITRACE_BUF_SIZE; i++) {
+      int idx = (itrace_pos + i) % ITRACE_BUF_SIZE;
+      printf("%s\n", itrace_ringbuf[idx]);
+    }
   }
 }
 
