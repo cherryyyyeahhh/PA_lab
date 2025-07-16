@@ -215,3 +215,10 @@ config RT_CHECK
   default y
 
 endmenu
+
+config MTRACE
+  bool "Enable memory access trace (MTrace)"
+  default n
+  help
+    Enable logging of every memory access.
+    Useful for debugging memory-related bugs.
