@@ -125,7 +125,7 @@ void init_monitor(int argc, char *argv[]) {
   init_log(log_file);
 
   /* Open the mtrace file*/
-  init_mtrace("build/mtrace-log.txt");
+  init_mtrace("/am-kernels/tests/cpu-tests/build/mtrace.txt");
 
   /* Initialize memory. */
   init_mem();
