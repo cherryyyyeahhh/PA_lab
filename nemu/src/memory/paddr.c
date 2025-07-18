@@ -71,15 +71,15 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 */
 word_t paddr_read(paddr_t addr, int len) {
 #ifdef CONFIG_MTRACE
-  word_t data;
+  word_t mtrace_data;
 #endif
 
   if (likely(in_pmem(addr))) {
 #ifdef CONFIG_MTRACE
-    data = pmem_read(addr, len);
+    mtrace_data = pmem_read(addr, len);
     mtrace_write("[pc=0x%08x] [Read] addr=0x%08x len=%d data=0x%08x\n", cpu.pc,
-                 addr, len, data);
-    return data;
+                 addr, len, mtrace_data);
+    return mtrace_data;
 #else
     return pmem_read(addr, len);
 #endif

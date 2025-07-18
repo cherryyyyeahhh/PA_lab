@@ -30,7 +30,7 @@ void init_log(const char *log_file) {
   Log("Log is written to %s", log_file ? log_file : "stdout");
 }
 bool log_enable() {
-  return MUXDEF(CONFIG_TRACE,
+  return MUXDEF(CONFIG_ITRACE,
                 (g_nr_guest_inst >= CONFIG_TRACE_START) &&
                     (g_nr_guest_inst <= CONFIG_TRACE_END),
                 false);
@@ -48,11 +48,6 @@ void init_mtrace(const char *mtrace_file) {
   Log("Mtrace is written to %s", mtrace_file ? mtrace_file : "stdout");
 }
 
-bool mtrace_enable() {
-  return MUXDEF(CONFIG_MTRACE,
-                (g_nr_guest_inst >= CONFIG_MTRACE_START) &&
-                    (g_nr_guest_inst <= CONFIG_MTRACE_END),
-                false);
-}
+bool mtrace_enable() { return true; }
 
 #endif
