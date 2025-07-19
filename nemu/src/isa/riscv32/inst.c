@@ -179,7 +179,8 @@ static int decode_exec(Decode *s) {
           R(rd) = (int32_t)src1 >> (imm & 0x1f));
 
   INSTPAT("0000000 ????? ????? 101 ????? 00100 11", srli, I,
-          R(rd) = src1 >> imm); // srli 好像有问题
+          R(rd) = src1 >>
+                  imm); // srli 好像有问题 中文文档有点迷惑的问题，其他无所谓
   INSTPAT("0000000 ????? ????? 001 ????? 00100 11", slli, I,
           R(rd) = src1 << (imm & 0x1f));
 

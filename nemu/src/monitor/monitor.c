@@ -24,6 +24,7 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
 void init_sdb();
 void init_disasm();
+void init_ftrace(const char *ftrace_elf_file);
 
 static void welcome() {
   Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN),
@@ -49,6 +50,7 @@ static char *log_file = NULL;
 static char *diff_so_file = NULL;
 static char *img_file = NULL;
 static int difftest_port = 1234;
+static char *ftrace_elf_file = NULL;
 
 static long load_img() {
   if (img_file == NULL) {
@@ -73,12 +75,14 @@ static long load_img() {
 }
 
 static int parse_args(int argc, char *argv[]) {
+  // 增加fuck ftrace
   const struct option table[] = {
       {"batch", no_argument, NULL, 'b'},
       {"log", required_argument, NULL, 'l'},
       {"diff", required_argument, NULL, 'd'},
       {"port", required_argument, NULL, 'p'},
       {"help", no_argument, NULL, 'h'},
+      {"ftrace", required_argument, NULL, 'f'}, //
       {0, 0, NULL, 0},
   };
   int o;
@@ -96,6 +100,9 @@ static int parse_args(int argc, char *argv[]) {
     case 'd':
       diff_so_file = optarg;
       break;
+    case 'f':
+      ftrace_elf_file = optarg;
+      break;
     case 1:
       img_file = optarg;
       return 0;
@@ -105,6 +112,7 @@ static int parse_args(int argc, char *argv[]) {
       printf("\t-l,--log=FILE           output log to FILE\n");
       printf("\t-d,--diff=REF_SO        run DiffTest with reference REF_SO\n");
       printf("\t-p,--port=PORT          run DiffTest with port PORT\n");
+      printf("\t-f,--ftrace=FILE        output ftrace to FILE\n");
       printf("\n");
       exit(0);
     }
@@ -127,6 +135,10 @@ void init_monitor(int argc, char *argv[]) {
   /* Open the mtrace file*/
   init_mtrace(
       "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/mtrace.txt");
+
+  /* Open the ftrace file */
+  // IFDEF(CONFIG_FTRACE, init_ftrace(ftrace_elf_file));先不管kconfig先实现
+  init_ftrace(ftrace_elf_file);
 
   /* Initialize memory. */
   init_mem();
