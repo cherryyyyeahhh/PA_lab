@@ -140,7 +140,7 @@ void init_monitor(int argc, char *argv[]) {
   // IFDEF(CONFIG_FTRACE, init_ftrace(ftrace_elf_file));先不管kconfig先实现
   init_ftrace(
       ftrace_elf_file,
-      "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/mtrace.txt");
+      "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/ftrace.txt");
 
   /* Initialize memory. */
   init_mem();
