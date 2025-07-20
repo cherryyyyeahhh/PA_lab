@@ -297,15 +297,26 @@ void init_mtrace(const char *mtrace_file) {
     Assert(fp, "Can not open '%s'", mtrace_file);
     mtrace_fp = fp;
   }
-  Log("Mtrace is written to %s", mtrace_file ? mtrace_file : "stdout");
+  Log("Mtrace is written to %s",
+      mtrace_file
+          ? mtrace_file
+          : "stdout"); // 不管开没开mtrace都会生成一个mtrace文件，但是我懒的改
 }
 
 bool mtrace_enable() { return true; }
 
-void init_ftrace(const char *ftrace_elf_file) {
+FILE *ftrace_fp = NULL;
+void init_ftrace(const char *ftrace_elf_file, const char *log_file) {
   if (ftrace_elf_file != NULL) {
     Log("Ftrace is enabled with ELF file: %s", ftrace_elf_file);
     init_elf_funcs(ftrace_elf_file);
+    ftrace_fp = stdout;
+    if (log_file != NULL) {
+      FILE *fp = fopen(log_file, "w");
+      Assert(fp, "Can not open ftrace log '%s'", log_file);
+      ftrace_fp = fp;
+    }
+    Log("Ftrace log is written to %s", log_file ? log_file : "stdout");
   } else {
     Log("Ftrace is disabled");
   }

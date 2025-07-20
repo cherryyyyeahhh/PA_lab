@@ -78,6 +78,15 @@ uint64_t get_time();
         }                                                                      \
       } while (0))
 
+#define ftrace_write(...)                                                      \
+  do {                                                                         \
+    extern FILE *ftrace_fp;                                                    \
+    if (ftrace_fp != NULL) {                                                   \
+      fprintf(ftrace_fp, __VA_ARGS__);                                         \
+      fflush(ftrace_fp);                                                       \
+    }                                                                          \
+  } while (0)
+
 #define _Log(...)                                                              \
   do {                                                                         \
     printf(__VA_ARGS__);                                                       \

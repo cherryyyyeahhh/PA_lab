@@ -121,8 +121,8 @@ void handle_call(vaddr_t pc, vaddr_t target) {
   if (!name)
     name = "???";
   for (int i = 0; i < call_depth; i++)
-    printf("  ");
-  printf("0x%08x: call [%s@0x%08x]\n", pc, name, target);
+    ftrace_write("  ");
+  ftrace_write("0x%08x: call [%s@0x%08x]\n", pc, name, target);
   call_depth++;
 }
 void handle_ret(vaddr_t pc) {
@@ -131,8 +131,9 @@ void handle_ret(vaddr_t pc) {
   if (!name)
     name = "???";
   for (int i = 0; i < call_depth; i++)
-    printf("  ");
-  printf("0x%08x: ret  [%s]\n", pc, name);
+    ftrace_write("  ");
+  ftrace_write("0x%08x: ret [%s]\n", pc, name);
+  call_depth--;
 }
 
 void ftrace_on_exec(int func, Decode *s) {

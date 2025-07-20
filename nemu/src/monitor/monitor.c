@@ -24,7 +24,7 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
 void init_sdb();
 void init_disasm();
-void init_ftrace(const char *ftrace_elf_file);
+void init_ftrace(const char *ftrace_elf_file, const char *log_file);
 
 static void welcome() {
   Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN),
@@ -138,7 +138,9 @@ void init_monitor(int argc, char *argv[]) {
 
   /* Open the ftrace file */
   // IFDEF(CONFIG_FTRACE, init_ftrace(ftrace_elf_file));先不管kconfig先实现
-  init_ftrace(ftrace_elf_file);
+  init_ftrace(
+      ftrace_elf_file,
+      "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/mtrace.txt");
 
   /* Initialize memory. */
   init_mem();
