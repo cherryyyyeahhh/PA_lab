@@ -16,6 +16,7 @@
 #include <assert.h>
 #include <common.h>
 #include <elf.h>
+#include <ftrace.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -147,11 +148,6 @@ void init_elf_funcs(const char *elf_file) {
 }
 */
 #define MAX_FUNC 1024
-typedef struct {
-  char name[64];
-  uint32_t addr;
-  uint32_t size;
-} FuncInfo;
 
 FuncInfo func_table[MAX_FUNC];
 int nr_func = 0;

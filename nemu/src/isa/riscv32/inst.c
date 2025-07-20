@@ -17,6 +17,7 @@
 #include <cpu/cpu.h>
 #include <cpu/decode.h>
 #include <cpu/ifetch.h>
+#include <ftrace.h>
 #include <stdlib.h>
 
 #define R(i) gpr(i)
@@ -104,11 +105,54 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
 } // 进一步译码 译码结果将记录到函数参数rd, src1,
   // src2和imm中,它们分别代表目的操作数的寄存器号码, 两个源操作数和立即数.
 
+int call_depth = 0;
+const char *find_func_name(vaddr_t addr) {
+  for (int i = 0; i < nr_func; i++) {
+    if (addr >= func_table[i].addr &&
+        addr < func_table[i].addr + func_table[i].size) {
+      return func_table[i].name;
+    }
+  }
+  return NULL;
+}
+
+void handle_call(vaddr_t pc, vaddr_t target) {
+  const char *name = find_func_name(target);
+  if (!name)
+    name = "???";
+  for (int i = 0; i < call_depth; i++)
+    printf("  ");
+  printf("0x%08x: call [%s@0x%08x]\n", pc, name, target);
+  call_depth++;
+}
+void handle_ret(vaddr_t pc) {
+  assert(call_depth > 0);
+  const char *name = find_func_name(pc);
+  if (!name)
+    name = "???";
+  for (int i = 0; i < call_depth; i++)
+    printf("  ");
+  printf("0x%08x: ret  [%s]\n", pc, name);
+}
+
+void ftrace_on_exec(int func, Decode *s) {
+  if (func == 0)
+    return;
+  if (func == 1) {
+    handle_call(s->pc, s->dnpc);
+  } else if (func == 2) {
+    if (s->dnpc == cpu.gpr[1]) {
+      handle_ret(s->pc);
+    } else {
+      handle_call(s->pc, s->dnpc);
+    }
+  }
+}
+
 static int decode_exec(Decode *s) {
   // fuck ftrace
-  // int func = 0;
-  // int func_addr;
-
+  int func = 0;
+  //
   s->dnpc = s->snpc;
 
 #define INSTPAT_INST(s) ((s)->isa.inst)
@@ -129,10 +173,10 @@ static int decode_exec(Decode *s) {
           R(rd) = s->pc + imm);
 
   INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, R(rd) = s->snpc,
-          s->dnpc = s->snpc + imm - 4); // j 可能有问题（应该没问题了
+          s->dnpc = s->snpc + imm - 4, func = 1); // j 可能有问题（应该没问题了
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I,
-          s->dnpc = (src1 + imm) & ~1,
-          R(rd) = s->snpc); // 可能有问题(应该没问题了
+          s->dnpc = (src1 + imm) & ~1, R(rd) = s->snpc,
+          func = 2); // 可能有问题(应该没问题了
 
   INSTPAT("??????? ????? ????? 000 ????? 01000 11", sb, S,
           Mw(src1 + imm, 1, src2));
@@ -198,7 +242,7 @@ static int decode_exec(Decode *s) {
   INSTPAT_END();
   // 完成到bit.c test
   R(0) = 0; // reset $zero to 0
-
+  ftrace_on_exec(func, s);
   return 0;
 } // 进行的是译码相关的操作
 
