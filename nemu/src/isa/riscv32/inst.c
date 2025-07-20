@@ -133,7 +133,7 @@ void handle_ret(vaddr_t pc) {
   for (int i = 0; i < call_depth; i++)
     ftrace_write("  ");
   ftrace_write("0x%08x: ret [%s]\n", pc, name);
-  call_depth--;
+  // call_depth--;
 }
 
 void ftrace_on_exec(int func, Decode *s) {
