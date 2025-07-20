@@ -26,8 +26,21 @@ image: image-dep
 	@echo + OBJCOPY "->" $(IMAGE_REL).bin
 	@$(OBJCOPY) -S --set-section-flags .bss=alloc,contents -O binary $(IMAGE).elf $(IMAGE).bin
 
+
+# 如果传入 FTRACE_ELF，就追加 -f 选项
+ifeq ($(FTRACE_ELF),)
+  ARGS := -b $(NEMUFLAGS)
+else
+  ARGS := -b -f $(FTRACE_ELF) $(NEMUFLAGS)
+endif
+
+# 正式运行命令
 run: insert-arg
-	$(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="-b  $(NEMUFLAGS)" IMG=$(IMAGE).bin
+	$(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="$(ARGS)" IMG=$(IMAGE).bin
+
+
+#run: insert-arg
+# $(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="-b  $(NEMUFLAGS)" IMG=$(IMAGE).bin
 #增加了-b用于自动启动fuck
 
 
