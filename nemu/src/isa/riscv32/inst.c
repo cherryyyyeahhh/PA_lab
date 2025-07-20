@@ -106,8 +106,8 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
 
 static int decode_exec(Decode *s) {
   // fuck ftrace
-  int func = 0;
-  int func_addr;
+  // int func = 0;
+  // int func_addr;
 
   s->dnpc = s->snpc;
 
@@ -129,10 +129,10 @@ static int decode_exec(Decode *s) {
           R(rd) = s->pc + imm);
 
   INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, R(rd) = s->snpc,
-          s->dnpc = s->snpc + imm - 4, func = 1); // j 可能有问题（应该没问题了
+          s->dnpc = s->snpc + imm - 4); // j 可能有问题（应该没问题了
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I,
-          s->dnpc = (src1 + imm) & ~1, R(rd) = s->snpc,
-          func = 2); // 可能有问题(应该没问题了
+          s->dnpc = (src1 + imm) & ~1,
+          R(rd) = s->snpc); // 可能有问题(应该没问题了
 
   INSTPAT("??????? ????? ????? 000 ????? 01000 11", sb, S,
           Mw(src1 + imm, 1, src2));
