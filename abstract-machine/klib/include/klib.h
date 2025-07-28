@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-// #define __NATIVE_USE_KLIB__ // 通过宏定义来启用KLIB的本地实现
+#define __NATIVE_USE_KLIB__ // 通过宏定义来启用KLIB的本地实现
 //    否则调用glibc的实现
 
 // string.h
