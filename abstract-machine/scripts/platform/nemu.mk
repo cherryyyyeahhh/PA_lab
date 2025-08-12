@@ -33,6 +33,7 @@ ifeq ($(FTRACE_ELF),)
 else
   ARGS := -b -f $(FTRACE_ELF) $(NEMUFLAGS)
 endif
+#make ARCH=riscv32-nemu ALL=recursion FTRACE_ELF=~/ics2024/am-kernels/tests/cpu-tests/build/recursion-riscv32-nemu.elf run
 
 # 正式运行命令
 run: insert-arg
