@@ -11,6 +11,9 @@ extern "C" {
 
 #define __NATIVE_USE_KLIB__ // 通过宏定义来启用KLIB的本地实现
 //       否则调用glibc的实现
+// 编写后测试代码后, 你可以先在native上用glibc的库函数来测试你编写的测试代码,
+// 然后在native上用这些测试代码来测试你的klib实现,
+// 最后再在NEMU上运行这些测试代码来测试你的NEMU实现
 
 // string.h
 void *memset(void *s, int c, size_t n);
