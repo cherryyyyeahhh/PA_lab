@@ -36,12 +36,12 @@ endif
 #make ARCH=riscv32-nemu ALL=recursion FTRACE_ELF=~/ics2024/am-kernels/tests/cpu-tests/build/recursion-riscv32-nemu.elf run
 
 # 正式运行命令
-run: insert-arg
-	$(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="$(ARGS)" IMG=$(IMAGE).bin
-
-
 #run: insert-arg
-# $(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="-b  $(NEMUFLAGS)" IMG=$(IMAGE).bin
+#	$(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="$(ARGS)" IMG=$(IMAGE).bin
+
+
+run: insert-arg
+ $(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run ARGS="-b  $(NEMUFLAGS)" IMG=$(IMAGE).bin
 #增加了-b用于自动启动fuck
 
 
