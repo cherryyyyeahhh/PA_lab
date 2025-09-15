@@ -29,9 +29,9 @@ image: image-dep
 
 # 如果传入 FTRACE_ELF，就追加 -f 选项
 ifeq ($(FTRACE_ELF),)
-  ARGS := -b $(NEMUFLAGS)
+  ARGS :=  $(NEMUFLAGS)
 else
-  ARGS := -b -f $(FTRACE_ELF) $(NEMUFLAGS)
+  ARGS :=  -f $(FTRACE_ELF) $(NEMUFLAGS)
 endif
 #make ARCH=riscv32-nemu ALL=recursion FTRACE_ELF=~/ics2024/am-kernels/tests/cpu-tests/build/recursion-riscv32-nemu.elf run
 

@@ -164,8 +164,6 @@ static int decode_exec(Decode *s) {
     decode_operand(s, &rd, &src1, &src2, &imm, concat(TYPE_, type));           \
     __VA_ARGS__;                                                               \
   }
-  // 674ec0ef (hex) =   01110110001100111010
-  // 0b           (binary)
   INSTPAT_START();
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak, N,
           NEMUTRAP(s->pc, R(10))); // R(10) is $a0
