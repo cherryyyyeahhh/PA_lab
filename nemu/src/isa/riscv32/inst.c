@@ -59,6 +59,7 @@ enum {
     *imm = (SEXT(BITS(i, 31, 31), 1) << 20) |                                  \
            (SEXT(BITS(i, 19, 12), 8) << 12) | (BITS(i, 20, 20) << 11) |        \
            (BITS(i, 30, 21) << 1);                                             \
+    *imm = SEXT(*imm, 21); /* 对21位立即数整体符号扩展 */           \
   } while (0)
 #define imjB()                                                                 \
   do {                                                                         \
