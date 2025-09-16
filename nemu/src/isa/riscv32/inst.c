@@ -54,11 +54,11 @@ enum {
   do {                                                                         \
     *imm = (SEXT(BITS(i, 31, 25), 7) << 5) | BITS(i, 11, 7);                   \
   } while (0)
-#define immJ()                                                                 \
-  do {                                                                         \
-    *imm = ((BITS(i, 31, 31) << 20)) | ((BITS(i, 19, 12) << 12)) |             \
-           (BITS(i, 20, 20) << 11) | (BITS(i, 30, 21) << 1);                   \
-    *imm = SEXT(*imm, 21); /* 对21位立即数整体符号扩展 */           \
+#define immJ()                                                                     \
+  do {                                                                             \
+    *imm = ((BITS(i, 31, 31) << 20)) | ((BITS(i, 19, 12) << 12)) |                 \
+           (BITS(i, 20, 20) << 11) | (BITS(i, 30, 21) << 1);                       \
+    *imm = SEXT(*imm, 21); /* 对21位立即数整体符号扩展 maybe Question*/ \
   } while (0)
 #define imjB()                                                                 \
   do {                                                                         \

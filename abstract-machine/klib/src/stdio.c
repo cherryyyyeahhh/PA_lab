@@ -10,29 +10,77 @@
 int printf(const char *fmt, ...) {
   va_list args;
   va_start(args, fmt);
-  char buffer[1024]; // 假设输出不会超过1024字符
+
+  char buffer[1024]; // 输出缓冲区
   char *traverse = (char *)fmt;
-  int i = 0; // 用于追踪写入位置
+  int i = 0; // 缓冲区下标
 
   while (*traverse) {
     if (*traverse != '%') {
       buffer[i++] = *traverse++;
     } else {
-      traverse++;             // 跳过'%'
+      traverse++; // 跳过 '%'
+
+      // ---- 解析标志和宽度 ----
+      char pad_char = ' '; // 默认空格补齐
+      int width = 0;
+
+      // 检查补零标志
+      if (*traverse == '0') {
+        pad_char = '0';
+        traverse++;
+      }
+
+      // 解析宽度
+      while (*traverse >= '0' && *traverse <= '9') {
+        width = width * 10 + (*traverse - '0');
+        traverse++;
+      }
+
+      // ---- 解析类型 ----
       if (*traverse == 'd') { // 整数
         int num = va_arg(args, int);
-        int start_index = i;
-        // 简单地将数字转为字符串（未处理负数和0的情况）
-        do {
-          buffer[i++] = num % 10 + '0';
-          num /= 10;
-        } while (num > 0);
-        // 反转数字字符
-        for (int j = start_index, k = i - 1; j < k; j++, k--) {
-          char temp = buffer[j];
-          buffer[j] = buffer[k];
-          buffer[k] = temp;
+        char numbuf[32];
+        int numlen = 0;
+        int is_negative = 0;
+
+        if (num == 0) {
+          numbuf[numlen++] = '0';
+        } else {
+          if (num < 0) {
+            is_negative = 1;
+            num = -num;
+          }
+          while (num > 0) {
+            numbuf[numlen++] = (num % 10) + '0';
+            num /= 10;
+          }
         }
+
+        if (is_negative) {
+          numbuf[numlen++] = '-';
+        }
+
+        // 反转数字（当前是倒序的）
+        for (int j = 0, k = numlen - 1; j < k; j++, k--) {
+          char tmp = numbuf[j];
+          numbuf[j] = numbuf[k];
+          numbuf[k] = tmp;
+        }
+
+        // 计算需要的补齐长度
+        int padding = (width > numlen) ? (width - numlen) : 0;
+
+        // 先补 pad_char
+        for (int j = 0; j < padding; j++) {
+          buffer[i++] = pad_char;
+        }
+
+        // 写入数字
+        for (int j = 0; j < numlen; j++) {
+          buffer[i++] = numbuf[j];
+        }
+
         traverse++;
       } else if (*traverse == 's') { // 字符串
         char *s = va_arg(args, char *);
@@ -41,19 +89,20 @@ int printf(const char *fmt, ...) {
         }
         traverse++;
       } else {
-        // 对于其他格式说明符，直接复制
+        // 其他符号，原样输出
         buffer[i++] = *traverse++;
       }
     }
   }
+
   va_end(args);
-  buffer[i] = '\0'; // 添加字符串结束符
+  buffer[i] = '\0'; // 结尾符号
+
   // 输出到控制台
   for (int j = 0; j < i; j++) {
     putch(buffer[j]);
   }
-  return i;
-  panic("Not implemented");
+  return i; // 返回写入的字符数
 }
 
 int vsprintf(char *out, const char *fmt, va_list ap) {
