@@ -14,7 +14,7 @@ void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
   uint64_t hi_now = inl(RTC_ADDR);
   uint64_t lo_now = inl(RTC_ADDR + 4);
   uint64_t now_us = (hi_now << 32) | lo_now;
-  uptime->us = (now_us - boot_us) * 1000000;
+  uptime->us = (now_us - boot_us);
 }
 
 void __am_timer_rtc(AM_TIMER_RTC_T *rtc) {
