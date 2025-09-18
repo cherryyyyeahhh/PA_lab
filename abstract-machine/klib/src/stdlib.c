@@ -7,8 +7,6 @@
                                  // nemu中直接使用klib
 static unsigned long int next = 1;
 
-void *lastMalloc = NULL;
-
 int rand(void) {
   // RAND_MAX assumed to be 32767
   next = next * 1103515245 + 12345;
@@ -35,19 +33,10 @@ void *malloc(size_t size) {
   // On native, malloc() will be called during initializaion of C runtime.
   // Therefore do not call panic() here, else it will yield a dead recursion:
   //   panic() -> putchar() -> (glibc) -> malloc() -> panic()
-  // #if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
-  //   panic("Not implemented");
-  // #endif
-  //  return NULL;
-  if ((size & 0b11) != 0) {
-    size += (4 - (size & 0b11));
-  }
-  if (lastMalloc == NULL) {
-    lastMalloc = heap.start;
-  }
-  void *space = lastMalloc;
-  lastMalloc += size;
-  return space;
+#if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
+  panic("Not implemented");
+#endif
+  return NULL;
 }
 
 void free(void *ptr) {}
