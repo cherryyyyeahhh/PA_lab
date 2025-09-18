@@ -24,11 +24,6 @@ SECTIONS {
     *(.sbss*)
     *(.scommon)
   }
-
-  _heap_start = ALIGN(0x1000);
-  . = _heap_start + 64M;   /* 给堆分配 64MB 空间，足够跑 huge */
-  _heap_end = .;
-
   _stack_top = ALIGN(0x1000);
   . = _stack_top + 0x8000;
   _stack_pointer = .;
