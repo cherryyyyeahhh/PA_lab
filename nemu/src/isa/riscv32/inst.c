@@ -115,7 +115,6 @@ const char *find_func_name(vaddr_t addr) {
   }
   return NULL;
 }
-
 void handle_call(vaddr_t pc, vaddr_t target) {
   const char *name = find_func_name(target);
   if (!name)
@@ -135,7 +134,6 @@ void handle_ret(vaddr_t pc) {
   ftrace_write("0x%08x: ret [%s]\n", pc, name);
   call_depth--;
 }
-
 void ftrace_on_exec(int func, Decode *s) {
   if (func == 0)
     return;
