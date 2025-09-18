@@ -252,22 +252,62 @@ static int decode_exec(Decode *s) {
   INSTPAT("0000000 ????? ????? 001 ????? 00100 11", slli, I,
           R(rd) = src1 << (imm & 0x1f)); // 1111
 
-  INSTPAT("0000001 ????? ????? 110 ????? 01100 11", rem, R,
-          R(rd) = (int32_t)src1 % (int32_t)src2);
-
   INSTPAT("0000001 ????? ????? 000 ????? 01100 11", mul, R,
           R(rd) = (int32_t)src1 * (int32_t)src2);
   INSTPAT("0000001 ????? ????? 001 ????? 01100 11", mulh, R,
           R(rd) = (int64_t)(int32_t)src1 * (int64_t)(int32_t)src2 >> 32);
-  INSTPAT("0000001 ????? ????? 100 ????? 01100 11", div, R,
-          R(rd) = (int32_t)src1 / (int32_t)src2);
+
   INSTPAT("0000001 ????? ????? 011 ????? 01100 11", mulhu, R,
           R(rd) =
               (uint64_t)(uint32_t)src1 * (uint64_t)(uint32_t)src2 >> 32); // 111
-  INSTPAT("0000001 ????? ????? 101 ????? 01100 11", divu, R,
-          R(rd) = (uint32_t)src1 / (uint32_t)src2);
-  INSTPAT("0000001 ????? ????? 111 ????? 01100 11", remu, R,
-          R(rd) = (uint32_t)src1 % (uint32_t)src2);
+
+  // div (signed)
+  INSTPAT("0000001 ????? ????? 100 ????? 01100 11", div, R, {
+    int32_t a = (int32_t)src1;
+    int32_t b = (int32_t)src2;
+    if (b == 0) {
+      R(rd) = -1; // 除数=0，结果=-1
+    } else if (a == INT32_MIN && b == -1) {
+      R(rd) = INT32_MIN; // 溢出情况
+    } else {
+      R(rd) = a / b;
+    }
+  });
+
+  // divu (unsigned)
+  INSTPAT("0000001 ????? ????? 101 ????? 01100 11", divu, R, {
+    uint32_t a = (uint32_t)src1;
+    uint32_t b = (uint32_t)src2;
+    if (b == 0) {
+      R(rd) = 0xFFFFFFFFu; // 除数=0，结果=全1
+    } else {
+      R(rd) = a / b;
+    }
+  });
+
+  // rem (signed remainder)
+  INSTPAT("0000001 ????? ????? 110 ????? 01100 11", rem, R, {
+    int32_t a = (int32_t)src1;
+    int32_t b = (int32_t)src2;
+    if (b == 0) {
+      R(rd) = a; // 除数=0，结果=被除数
+    } else if (a == INT32_MIN && b == -1) {
+      R(rd) = 0; // 特殊情况
+    } else {
+      R(rd) = a % b;
+    }
+  });
+
+  // remu (unsigned remainder)
+  INSTPAT("0000001 ????? ????? 111 ????? 01100 11", remu, R, {
+    uint32_t a = (uint32_t)src1;
+    uint32_t b = (uint32_t)src2;
+    if (b == 0) {
+      R(rd) = a; // 除数=0，结果=被除数
+    } else {
+      R(rd) = a % b;
+    }
+  });
 
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N, INV(s->pc));
   INSTPAT_END();
