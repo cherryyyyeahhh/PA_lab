@@ -222,3 +222,10 @@ config MTRACE
   help
     Enable logging of every memory access.
     Useful for debugging memory-related bugs.
+
+config FTRACE
+  bool "Enable function trace (FTrace)"
+  default n
+  help
+    Enable logging of function calls and returns.
+    Useful for tracking control flow and debugging.

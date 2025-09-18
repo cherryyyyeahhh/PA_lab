@@ -52,7 +52,7 @@ enum {
   } while (0)
 #define immS()                                                                 \
   do {                                                                         \
-    *imm = (SEXT(BITS(i, 31, 25), 7) << 5) | BITS(i, 11, 7);                   \
+    *imm = SEXT(BITS(i, 31, 25) << 5 | BITS(i, 11, 7), 12);                    \
   } while (0)
 #define immJ()                                                                     \
   do {                                                                             \
@@ -173,7 +173,7 @@ static int decode_exec(Decode *s) {
           R(rd) = s->pc + imm);
 
   INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal, J, R(rd) = s->snpc,
-          s->dnpc = s->snpc + imm - 4, func = 1); // j 可能有问题（应该没问题了
+          s->dnpc = s->pc + imm, func = 1); // j 可能有问题（应该没问题了
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr, I,
           s->dnpc = (src1 + imm) & ~1, R(rd) = s->snpc,
           func = 2); // 可能有问题(应该没问题了
@@ -273,6 +273,7 @@ static int decode_exec(Decode *s) {
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N, INV(s->pc));
   INSTPAT_END();
   R(0) = 0; // reset $zero to 0
+
   ftrace_on_exec(func, s);
   return 0;
 } // 进行的是译码相关的操作
