@@ -147,6 +147,8 @@ void init_monitor(int argc, char *argv[]) {
   init_ftrace(ftrace_elf_file,
               "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/"
               "ftrace.txt"); // 好像可以改成类似于 -b 模式那样，但是我懒的改了
+                             // ftrace也可以改成mtrace类型，但是我现在懒得改
+                             // 怕调试出问题
 #endif
   /* Initialize memory. */
   init_mem();
