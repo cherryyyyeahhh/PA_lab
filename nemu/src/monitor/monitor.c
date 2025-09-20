@@ -52,8 +52,6 @@ static char *img_file = NULL;
 static int difftest_port = 1234;
 static char *ftrace_elf_file = NULL;
 
-static char *mtrace_log_file = NULL;
-
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -136,7 +134,7 @@ void init_monitor(int argc, char *argv[]) {
 
 #ifdef CONFIG_MTRACE
   /* Open the mtrace file*/
-  init_mtrace(mtrace_log_file);
+  init_mtrace("./build/dtrace.txt");
 #endif
 
   /* Open the ftrace file */
