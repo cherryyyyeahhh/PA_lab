@@ -7,6 +7,8 @@
                                  // nemu中直接使用klib
 static unsigned long int next = 1;
 
+void *addr = NULL;
+
 int rand(void) {
   // RAND_MAX assumed to be 32767
   next = next * 1103515245 + 12345;
@@ -30,13 +32,23 @@ int atoi(const char *nptr) {
 }
 
 void *malloc(size_t size) {
+  if (addr == NULL) {
+    addr = heap.start; // 初始内存地址
+  }
+  size = (size + 3) / 4 * 4; // 4字节对齐
+  void *ret = addr;
+  addr += size;
+  return ret;
+
   // On native, malloc() will be called during initializaion of C runtime.
   // Therefore do not call panic() here, else it will yield a dead recursion:
   //   panic() -> putchar() -> (glibc) -> malloc() -> panic()
-#if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
-  panic("Not implemented");
-#endif
-  return NULL;
+  /*
+  #if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
+    panic("Not implemented");
+  #endif
+    return NULL;
+  */
 }
 
 void free(void *ptr) {}
