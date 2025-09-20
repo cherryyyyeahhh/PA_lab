@@ -83,7 +83,14 @@ void *memset(void *s, int c, size_t n) {
 }
 
 void *memmove(void *dst, const void *src, size_t n) {
-
+  unsigned char p[n];
+  unsigned char *t = p, *d = dst, *s = (unsigned char *)src;
+  for (int i = 0; i < n; i++, t++, s++)
+    *t = *s;
+  t = p;
+  for (int i = 0; i < n; i++, d++, t++)
+    *d = *t;
+  return dst;
   panic("Not implemented");
 }
 
