@@ -19,6 +19,7 @@
 void init_rand();
 void init_log(const char *log_file);
 void init_mtrace(const char *mtrace_file);
+void init_dtrace(const char *dtrace_file);
 void init_mem();
 void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
@@ -52,6 +53,7 @@ static char *img_file = NULL;
 static int difftest_port = 1234;
 static char *ftrace_elf_file = NULL;
 static char *mtrace_file = NULL;
+static char *dtrace_file = NULL;
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -84,10 +86,11 @@ static int parse_args(int argc, char *argv[]) {
       {"help", no_argument, NULL, 'h'},
       {"ftrace", required_argument, NULL, 'f'}, //
       {"mtrace", required_argument, NULL, 'm'}, //
+      {"dtrace", required_argument, NULL, 'D'}, //
       {0, 0, NULL, 0},
   };
   int o;
-  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:m:", table, NULL)) != -1) {
+  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:m:D:", table, NULL)) != -1) {
     switch (o) {
     case 'b':
       sdb_set_batch_mode();
@@ -107,6 +110,9 @@ static int parse_args(int argc, char *argv[]) {
     case 'm':
       mtrace_file = optarg;
       break;
+    case 'D':
+      dtrace_file = optarg;
+      break;
     case 1:
       img_file = optarg;
       return 0;
@@ -117,6 +123,8 @@ static int parse_args(int argc, char *argv[]) {
       printf("\t-d,--diff=REF_SO        run DiffTest with reference REF_SO\n");
       printf("\t-p,--port=PORT          run DiffTest with port PORT\n");
       printf("\t-f,--ftrace=FILE        output ftrace to FILE\n");
+      printf("\t-m,--mtrace=FILE        output mtrace to FILE\n");
+      printf("\t-D,--dtrace=FILE        output dtrace to FILE\n");
       printf("\n");
       exit(0);
     }
@@ -141,15 +149,20 @@ void init_monitor(int argc, char *argv[]) {
   init_mtrace(mtrace_file);
 #endif
 
-  /* Open the ftrace file */
-  // IFDEF(CONFIG_FTRACE, init_ftrace(ftrace_elf_file));先不管kconfig先实现
 #ifdef CONFIG_FTRACE
+  /* Open the ftrace file */
   init_ftrace(ftrace_elf_file,
               "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/"
               "ftrace.txt"); // 好像可以改成类似于 -b 模式那样，但是我懒的改了
                              // ftrace也可以改成mtrace类型，但是我现在懒得改
                              // 怕调试出问题
 #endif
+
+#ifdef CONFIG_DTRACE
+  /* Open the dtrace file*/
+  init_dtrace(dtrace_file);
+#endif
+
   /* Initialize memory. */
   init_mem();
 

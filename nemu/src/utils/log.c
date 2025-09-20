@@ -271,7 +271,6 @@ extern uint64_t g_nr_guest_inst;
 
 #ifndef CONFIG_TARGET_AM
 FILE *log_fp = NULL;
-
 void init_log(const char *log_file) {
   log_fp = stdout;
   if (log_file != NULL) {
@@ -297,12 +296,8 @@ void init_mtrace(const char *mtrace_file) {
     Assert(fp, "Can not open '%s'", mtrace_file);
     mtrace_fp = fp;
   }
-  Log("Mtrace is written to %s",
-      mtrace_file
-          ? mtrace_file
-          : "stdout"); // 不管开没开mtrace都会生成一个mtrace文件，但是我懒的改
+  Log("Mtrace is written to %s", mtrace_file ? mtrace_file : "stdout");
 }
-
 bool mtrace_enable() { return true; }
 
 FILE *ftrace_fp = NULL;
@@ -321,4 +316,16 @@ void init_ftrace(const char *ftrace_elf_file, const char *log_file) {
     Log("Ftrace is disabled");
   }
 }
+
+FILE *dtrace_fp = NULL;
+void init_dtrace(const char *dtrace_file) {
+  dtrace_fp = stdout;
+  if (dtrace_file != NULL) {
+    FILE *fp = fopen(dtrace_file, "w");
+    Assert(fp, "Can not open '%s'", dtrace_file);
+    dtrace_fp = fp;
+  }
+  Log("Dtrace is written to %s", dtrace_file ? dtrace_file : "stdout");
+}
+bool dtrace_enable() { return true; }
 #endif

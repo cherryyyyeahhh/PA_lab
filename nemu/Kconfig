@@ -229,3 +229,10 @@ config FTRACE
   help
     Enable logging of function calls and returns.
     Useful for tracking control flow and debugging.
+
+config DTRACE
+  bool "Enable device trace (DTrace)"
+  default n
+  help
+    Enable logging of device I/O operations.
+    Useful for debugging device-related issues.

@@ -78,6 +78,17 @@ uint64_t get_time();
         }                                                                      \
       } while (0))
 
+#define dtrace_write(...)                                                      \
+  IFDEF(                                                                       \
+      CONFIG_DTRACE, do {                                                      \
+        extern FILE *dtrace_fp;                                                \
+        extern bool dtrace_enable();                                           \
+        if (dtrace_enable() && dtrace_fp != NULL) {                            \
+          fprintf(dtrace_fp, __VA_ARGS__);                                     \
+          fflush(dtrace_fp);                                                   \
+        }                                                                      \
+      } while (0))
+
 #define ftrace_write(...)                                                      \
   do {                                                                         \
     extern FILE *ftrace_fp;                                                    \
