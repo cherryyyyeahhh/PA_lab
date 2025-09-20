@@ -134,8 +134,7 @@ void init_monitor(int argc, char *argv[]) {
 
 #ifdef CONFIG_MTRACE
   /* Open the mtrace file*/
-  init_mtrace(
-      "/home/cherry/ics2024/am-kernels/tests/cpu-tests/build/mtrace.txt");
+  init_mtrace(log_file);
 #endif
 
   /* Open the ftrace file */
