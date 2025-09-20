@@ -34,11 +34,6 @@ else
   ARGS := -b -f $(FTRACE_ELF) $(NEMUFLAGS)
 endif
 
-# 如果传入 MTRACE_FILE，就追加 -m 选项
-ifdef CONFIG_MTRACE
-  ARGS := -m $(BUILD_DIR)/mtrace-log.txt $(ARGS)
-endif
-
 #make ARCH=riscv32-nemu ALL=recursion FTRACE_ELF=~/ics2024/am-kernels/tests/cpu-tests/build/recursion-riscv32-nemu.elf run
 
 # 正式运行命令
