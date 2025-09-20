@@ -121,6 +121,7 @@ static void statistic() {
   else
     Log("Finish running in less than 1 us and can not calculate the simulation "
         "frequency");
+  Log("不赖^_^");
 }
 
 void assert_fail_msg() {
