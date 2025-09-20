@@ -35,8 +35,7 @@ else
 endif
 
 # 如果传入 MTRACE_FILE，就追加 -m 选项
-ifeq ($(MTRACE_FILE),)
-else
+ifdef CONFIG_MTRACE
   ARGS := -m $(BUILD_DIR)/mtrace-log.txt $(ARGS)
 endif
 
