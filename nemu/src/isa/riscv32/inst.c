@@ -60,10 +60,18 @@ enum {
            (BITS(i, 20, 20) << 11) | (BITS(i, 30, 21) << 1);                       \
     *imm = SEXT(*imm, 21); /* 对21位立即数整体符号扩展 maybe Question*/ \
   } while (0)
+/*
 #define imjB()                                                                 \
   do {                                                                         \
     *imm = (SEXT(BITS(i, 31, 31), 1) << 12) | (SEXT(BITS(i, 7, 7), 1) << 11) | \
            (BITS(i, 30, 25) << 5) | (BITS(i, 11, 8) << 1);                     \
+  } while (0)
+*/
+#define immB()                                                                 \
+  do {                                                                         \
+    *imm = SEXT((BITS(i, 31, 31) << 12) | (BITS(i, 30, 25) << 5) |             \
+                    (BITS(i, 11, 8) << 1) | (BITS(i, 7, 7) << 11),             \
+                13);                                                           \
   } while (0)
 
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
@@ -95,7 +103,7 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
   case TYPE_B:
     src1R();
     src2R();
-    imjB();
+    immB();
     break;
   case TYPE_N:
     break;
