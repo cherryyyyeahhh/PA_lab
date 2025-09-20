@@ -134,7 +134,7 @@ void init_monitor(int argc, char *argv[]) {
 
 #ifdef CONFIG_MTRACE
   /* Open the mtrace file*/
-  init_mtrace("mtrace.txt");
+  init_mtrace("dtrace.txt");
 #endif
 
   /* Open the ftrace file */
