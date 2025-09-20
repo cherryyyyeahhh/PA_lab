@@ -51,7 +51,7 @@ static char *diff_so_file = NULL;
 static char *img_file = NULL;
 static int difftest_port = 1234;
 static char *ftrace_elf_file = NULL;
-
+static char *mtrace_file = NULL;
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -83,10 +83,11 @@ static int parse_args(int argc, char *argv[]) {
       {"port", required_argument, NULL, 'p'},
       {"help", no_argument, NULL, 'h'},
       {"ftrace", required_argument, NULL, 'f'}, //
+      {"mtrace", required_argument, NULL, 'm'}, //
       {0, 0, NULL, 0},
   };
   int o;
-  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:", table, NULL)) != -1) {
+  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:m:", table, NULL)) != -1) {
     switch (o) {
     case 'b':
       sdb_set_batch_mode();
@@ -102,6 +103,9 @@ static int parse_args(int argc, char *argv[]) {
       break;
     case 'f':
       ftrace_elf_file = optarg;
+      break;
+    case 'm':
+      mtrace_file = optarg;
       break;
     case 1:
       img_file = optarg;
@@ -134,7 +138,7 @@ void init_monitor(int argc, char *argv[]) {
 
 #ifdef CONFIG_MTRACE
   /* Open the mtrace file*/
-  init_mtrace("dtrace.txt");
+  init_mtrace(mtrace_file);
 #endif
 
   /* Open the ftrace file */
