@@ -3,11 +3,15 @@
 
 #define SYNC_ADDR (VGACTL_ADDR + 4)
 
-static AM_GPU_CONFIG_T gpuConfig;
-
-void __am_gpu_config(AM_GPU_CONFIG_T *cfg);
-
-void __am_gpu_init() { __am_gpu_config(&gpuConfig); }
+void __am_gpu_init() {
+  int i;
+  int w = 32; // TODO: get the correct width
+  int h = 32; // TODO: get the correct height
+  uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
+  for (i = 0; i < w * h; i++)
+    fb[i] = i;
+  outl(SYNC_ADDR, 1);
+}
 
 void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
   uint32_t config = inl(VGACTL_ADDR);
@@ -23,14 +27,6 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
 void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   if (ctl->sync) {
     outl(SYNC_ADDR, 1);
-  }
-  int width = gpuConfig.width;
-  uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
-  uint32_t *pixels = (uint32_t *)ctl->pixels;
-  for (int y = 0; y < ctl->h; y++) {
-    for (int x = 0; x < ctl->w; x++) {
-      *(fb + width * (ctl->y + y) + (ctl->x + x)) = *(pixels + y * ctl->w + x);
-    }
   }
 }
 
