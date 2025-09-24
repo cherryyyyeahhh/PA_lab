@@ -26,9 +26,8 @@ void __am_audio_ctrl(AM_AUDIO_CTRL_T *ctrl) {
 }
 
 void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
-  stat->count = inl(AUDIO_COUNT_ADDR);
+  stat->count = *(uint32_t *)AUDIO_COUNT_ADDR;
 }
-
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   uint32_t len = ctl->buf.end - ctl->buf.start;
   volatile uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR;
