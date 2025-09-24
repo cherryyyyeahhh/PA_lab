@@ -20,9 +20,9 @@ void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {
 
 void __am_audio_ctrl(AM_AUDIO_CTRL_T *ctrl) {
   *(uint32_t *)AUDIO_INIT_ADDR = 1;
-  ctrl->freq = inl(AUDIO_FREQ_ADDR);
-  ctrl->channels = inl(AUDIO_CHANNELS_ADDR);
-  ctrl->samples = inl(AUDIO_SAMPLES_ADDR);
+  outl(AUDIO_FREQ_ADDR, ctrl->freq);
+  outl(AUDIO_CHANNELS_ADDR, ctrl->channels);
+  outl(AUDIO_SAMPLES_ADDR, ctrl->samples);
 }
 
 void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
