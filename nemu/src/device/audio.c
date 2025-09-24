@@ -36,6 +36,8 @@ static uint32_t temp_buf_len = 0;
 static uint32_t temp_head = 0;
 static uint32_t temp_tail = 0;
 
+static SDL_AudioSpec s = {};
+
 static void set_count(uint32_t count) {
   temp_buf_len = count;
   audio_base[reg_count] = count;
@@ -51,7 +53,7 @@ static void audio_callback(void *userdata, uint8_t *stream, int len) {
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
-  SDL_AudioSpec s = {};
+
   s.format = AUDIO_S16SYS; // 假设系统中音频数据的格式总是使用16位有符号数来表示
   s.userdata = NULL; // 不使用
 
