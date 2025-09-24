@@ -89,6 +89,7 @@ void init_audio() {
 
   sbuf = (uint8_t *)new_space(
       CONFIG_SB_SIZE); // 对音频缓冲区的读写应该调用缓冲区处理函数
+  set_count(0);
   add_mmio_map("audio-sbuf", CONFIG_SB_ADDR, sbuf, CONFIG_SB_SIZE,
                audio_sbuf_io_handler);
 }
