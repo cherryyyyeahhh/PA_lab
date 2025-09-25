@@ -16,6 +16,7 @@ void __am_audio_init() { bufsize = *(uint32_t *)AUDIO_SBUF_SIZE_ADDR; }
 void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {
   cfg->present = true;
   cfg->bufsize = inl(AUDIO_SBUF_SIZE_ADDR);
+  printf("config");
 }
 
 void __am_audio_ctrl(AM_AUDIO_CTRL_T *ctrl) {
