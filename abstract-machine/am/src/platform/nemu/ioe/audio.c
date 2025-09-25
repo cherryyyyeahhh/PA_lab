@@ -37,6 +37,7 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   }
   printf("222");
   uint8_t *dst = (uint8_t *)AUDIO_SBUF_ADDR;
+  printf("333");
   uint8_t *src = (uint8_t *)ctl->buf.start;
   memcpy(dst, src, len);
 }
