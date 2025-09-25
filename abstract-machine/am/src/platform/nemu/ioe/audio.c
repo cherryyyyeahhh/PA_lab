@@ -9,9 +9,7 @@
 #define AUDIO_INIT_ADDR (AUDIO_ADDR + 0x10)
 #define AUDIO_COUNT_ADDR (AUDIO_ADDR + 0x14)
 
-static uint32_t bufsize = 0;
-
-void __am_audio_init() { bufsize = *(uint32_t *)AUDIO_SBUF_SIZE_ADDR; }
+void __am_audio_init() {}
 
 void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {
   cfg->present = true;
@@ -31,6 +29,7 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   printf("play1");
   uint32_t len = ctl->buf.end - ctl->buf.start;
+  uint32_t bufsize = inl(AUDIO_SBUF_SIZE_ADDR);
   uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR; // 剩余可用空间
   printf("left=%d,bufsize=%d", left, bufsize);
   while (left < len) {
