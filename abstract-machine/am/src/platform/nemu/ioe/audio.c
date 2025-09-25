@@ -29,6 +29,7 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   uint32_t len = ctl->buf.end - ctl->buf.start;
   uint32_t bufsize = *(uint32_t *)AUDIO_SBUF_SIZE_ADDR;
+  printf("000");
   uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR; // 剩余可用空间
   printf("111");
   while (left < len) {
