@@ -95,6 +95,7 @@ static void audio_sbuf_io_handler(uint32_t offset, int len, bool is_write) {
 void init_audio() {
   uint32_t space_size = sizeof(uint32_t) * nr_reg;
   audio_base = (uint32_t *)new_space(space_size);
+  audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
 #ifdef CONFIG_HAS_PORT_IO
   add_pio_map("audio", CONFIG_AUDIO_CTL_PORT, audio_base, space_size,
               audio_io_handler);
@@ -106,7 +107,7 @@ void init_audio() {
 
   sbuf = (uint8_t *)new_space(
       CONFIG_SB_SIZE); // 对音频缓冲区的读写应该调用缓冲区处理函数
-  audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
+
   set_count(0);
   add_mmio_map("audio-sbuf", CONFIG_SB_ADDR, sbuf, CONFIG_SB_SIZE,
                audio_sbuf_io_handler);
