@@ -14,6 +14,7 @@ void __am_audio_init() {}
 void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {
   cfg->present = true;
   cfg->bufsize = *(uint32_t *)AUDIO_SBUF_SIZE_ADDR;
+  printf("bufsize = %d\n", cfg->bufsize);
 }
 
 void __am_audio_ctrl(AM_AUDIO_CTRL_T *ctrl) {
@@ -27,7 +28,6 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
   stat->count = *(uint32_t *)AUDIO_COUNT_ADDR;
 }
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
-  printf("play1");
   uint32_t len = ctl->buf.end - ctl->buf.start;
   uint32_t bufsize = *(uint32_t *)AUDIO_SBUF_SIZE_ADDR;
   uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR; // 剩余可用空间
@@ -38,5 +38,4 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   uint8_t *dst = (uint8_t *)AUDIO_SBUF_ADDR;
   uint8_t *src = (uint8_t *)ctl->buf.start;
   memcpy(dst, src, len);
-  printf("play2");
 }
