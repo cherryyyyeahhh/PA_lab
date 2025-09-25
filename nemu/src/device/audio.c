@@ -70,7 +70,6 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
 static void audio_sbuf_io_handler(uint32_t offset, int len, bool is_write) {
   // 创建一个中转缓冲区 AM_AUDIO_PLAY, AM声卡播放寄存器, 可将[buf.start,
   // buf.end)这个内容在nemu的体现就是写入sbuf返回offset和len
-  printf("sbuf");
   assert(is_write);
   assert(offset + len <= CONFIG_SB_SIZE);
   memcpy(temp_buf + temp_tail, sbuf + offset, len);
