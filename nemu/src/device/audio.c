@@ -68,7 +68,6 @@ static void audio_callback(void *userdata, uint8_t *stream, int len) {
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
-  // printf("yes");
   int reg = offset / 4;
   if (reg == reg_init && is_write && audio_base[reg_init] == 1) {
     s.format =
