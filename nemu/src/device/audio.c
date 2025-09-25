@@ -45,11 +45,26 @@ static void set_count(uint32_t count) {
 
 static void audio_callback(void *userdata, uint8_t *stream, int len) {
   int i = 0;
-  for (; i < len && i < temp_buf_len; i++) {
-    stream[i] = temp_buf[temp_head];
-    temp_head = (temp_head + 1) % CONFIG_SB_SIZE;
+  if (temp_buf_len >= len) {
+    for (i = 0; i < len; i++) {
+      stream[i] = temp_buf[(temp_head + i) % CONFIG_SB_SIZE];
+    }
+    temp_head = (temp_head + len) % CONFIG_SB_SIZE;
+    set_count(temp_buf_len - len);
+  } else if (temp_buf_len > 0) {
+    for (i = 0; i < temp_buf_len; i++) {
+      stream[i] = temp_buf[(temp_head + i) % CONFIG_SB_SIZE];
+    }
+    for (; i < len; i++) {
+      stream[i] = 0;
+    }
+    temp_head = (temp_head + temp_buf_len) % CONFIG_SB_SIZE;
+    set_count(0);
+  } else {
+    for (i = 0; i < len; i++) {
+      stream[i] = 0;
+    }
   }
-  set_count(temp_buf_len - i);
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
