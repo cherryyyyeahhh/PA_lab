@@ -58,7 +58,7 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
   s.userdata = NULL; // 不使用
 
   s.freq = audio_base[reg_freq];
-  s.channels = audio_base[reg_channels]; // 用io_read读？
+  s.channels = audio_base[reg_channels];
   s.samples = audio_base[reg_samples];
   s.callback = audio_callback;
 

@@ -30,15 +30,11 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 }
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) { // 完成缓冲区写入判断
   uint32_t len = ctl->buf.end - ctl->buf.start;
-  volatile uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR;
-  // printf("WAITING %u %u\n", left, len);
+  uint32_t left = bufsize - *(uint32_t *)AUDIO_COUNT_ADDR; // 剩余可用空间
   while (left < len) {
-    volatile uint32_t count = *(uint32_t *)AUDIO_COUNT_ADDR;
+    uint32_t count = *(uint32_t *)AUDIO_COUNT_ADDR;
     left = bufsize - count;
-    // printf("A\n");
   }
-  // printf("DONE\n");
-
   uint8_t *dst = (uint8_t *)AUDIO_SBUF_ADDR;
   uint8_t *src = (uint8_t *)ctl->buf.start;
   memcpy(dst, src, len);
