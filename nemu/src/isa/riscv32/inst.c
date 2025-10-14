@@ -34,6 +34,7 @@ enum {
   TYPE_J,
   TYPE_R,
   TYPE_B,
+  TYPE_C,
 };
 
 #define src1R()                                                                \
@@ -47,6 +48,10 @@ enum {
 #define immI()                                                                 \
   do {                                                                         \
     *imm = SEXT(BITS(i, 31, 20), 12);                                          \
+  } while (0)
+#define immC()                                                                 \
+  do {                                                                         \
+    *imm = BITS(i, 31, 20);                                                    \
   } while (0)
 #define immU()                                                                 \
   do {                                                                         \
@@ -86,6 +91,10 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
   case TYPE_I:
     src1R();
     immI();
+    break;
+  case TYPE_C:
+    src1R();
+    immC();
     break;
   case TYPE_U:
     immU();
@@ -319,11 +328,12 @@ static int decode_exec(Decode *s) {
     }
   });
 
-  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs, I, {
+  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs, C, {
     word_t t = Cr(imm);
     R(rd) = t;
     Cw(imm, t | src1);
   });
+
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv, N, INV(s->pc));
   INSTPAT_END();
   R(0) = 0; // reset $zero to 0
