@@ -19,9 +19,9 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   /* TODO: Trigger an interrupt/exception with ``NO''.
    * Then return the address of the interrupt/exception vector.
    */
-  cpu.mepc = epc;
-  cpu.mcause = NO;
-  cpu.pc = cpu.mtvec;
+  cpu.csr[CSR_MEPC] = epc;
+  cpu.csr[CSR_MSTATUS] = NO;
+  cpu.pc = cpu.csr[CSR_MTVEC];
   return cpu.pc;
 }
 

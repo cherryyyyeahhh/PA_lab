@@ -15,6 +15,7 @@
 
 #include "local-include/reg.h"
 #include "/home/cherry/ics2024/nemu/include/memory/paddr.h"
+#include "common.h"
 #include <isa.h>
 
 const char *regs[] = {"$0", "ra", "sp",  "gp",  "tp", "t0", "t1", "t2",
@@ -30,10 +31,6 @@ void isa_reg_display() {
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
-  /*paddr_t addr;
-  sscanf(s, "%x", &addr);
-  word_t val = paddr_read(addr, 4);
-  return val;*/
   success = false; // Default to failure
   for (int i = 0; i < 32; i++) {
     if (strcmp(s + 1, regs[i]) == 0) {
@@ -45,3 +42,7 @@ word_t isa_reg_str2val(const char *s, bool *success) {
   }
   assert(0 && "Invalid register name");
 }
+
+void csr_write(int idx, word_t val) { cpu.csr[idx] = val; }
+
+word_t csr_read(int idx) { return cpu.csr[idx]; }
