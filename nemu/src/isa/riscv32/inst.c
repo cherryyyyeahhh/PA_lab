@@ -76,11 +76,14 @@ enum {
                 13);                                                           \
   } while (0)
 
+static bool rs1_is_x0 = false;
+
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2,
                            word_t *imm, int type) {
   uint32_t i = s->isa.inst;
   int rs1 = BITS(i, 19, 15);
   int rs2 = BITS(i, 24, 20);
+  rs1_is_x0 = (rs1 == 0);
   *rd = BITS(i, 11, 7);
   switch (type) {
   case TYPE_I:
@@ -324,7 +327,8 @@ static int decode_exec(Decode *s) {
   INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs, I, {
     word_t t = Cr(imm & 0xfff);
     R(rd) = t;
-    Cw(imm, t | src1);
+    if (!rs1_is_x0)
+      Cw(imm, t | src1);
   });
   INSTPAT("?????? ????? ????? 001 ????? 11100 11", csrrw, I, {
     word_t t = Cr(imm & 0xfff);
