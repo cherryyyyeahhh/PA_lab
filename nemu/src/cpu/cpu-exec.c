@@ -28,7 +28,7 @@
  */
 #define MAX_INST_TO_PRINT 10
 
-CPU_state cpu = {};
+CPU_state cpu = {.csr[CSR_MSTATUS] = 0x1800};
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
@@ -72,7 +72,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->snpc = pc;
   isa_exec_once(s); // 取出s->pc指向的指令并译码执行, 同时更新s->snpc.
   if (nemu_state.state == NEMU_INTR) {
-    s->dnpc = isa_raise_intr(0, s->snpc);
+    s->dnpc = isa_raise_intr(11, s->snpc);
     nemu_state.state = NEMU_RUNNING;
   }
   cpu.pc = s->dnpc;
