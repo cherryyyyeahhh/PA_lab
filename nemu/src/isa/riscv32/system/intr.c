@@ -21,8 +21,7 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
    */
   cpu.csr[CSR_MEPC] = epc;
   cpu.csr[CSR_MCAUSE] = NO;
-  cpu.pc = cpu.csr[CSR_MTVEC];
-  return cpu.pc;
+  return cpu.csr[CSR_MTVEC];
 }
 
 word_t isa_query_intr() { return INTR_EMPTY; }

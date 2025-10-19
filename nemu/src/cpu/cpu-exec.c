@@ -72,7 +72,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->snpc = pc;
   isa_exec_once(s); // 取出s->pc指向的指令并译码执行, 同时更新s->snpc.
   if (nemu_state.state == NEMU_INTR) {
-    s->dnpc = isa_raise_intr(nemu_state.halt_ret, s->snpc);
+    s->dnpc = isa_raise_intr(0, s->snpc);
     nemu_state.state = NEMU_RUNNING;
   }
   cpu.pc = s->dnpc;
