@@ -20,6 +20,7 @@ void init_rand();
 void init_log(const char *log_file);
 void init_mtrace(const char *mtrace_file);
 void init_dtrace(const char *dtrace_file);
+void init_etrace(const char *etrace_file);
 void init_mem();
 void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
@@ -54,6 +55,7 @@ static int difftest_port = 1234;
 static char *ftrace_elf_file = NULL;
 static char *mtrace_file = NULL;
 static char *dtrace_file = NULL;
+static char *etrace_file = NULL;
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -84,13 +86,15 @@ static int parse_args(int argc, char *argv[]) {
       {"diff", required_argument, NULL, 'd'},
       {"port", required_argument, NULL, 'p'},
       {"help", no_argument, NULL, 'h'},
-      {"ftrace", required_argument, NULL, 'f'}, //
-      {"mtrace", required_argument, NULL, 'm'}, //
-      {"dtrace", required_argument, NULL, 'D'}, //
+      {"ftrace", required_argument, NULL, 'f'},
+      {"mtrace", required_argument, NULL, 'm'},
+      {"dtrace", required_argument, NULL, 'D'},
+      {"etrace", required_argument, NULL, 'e'},
       {0, 0, NULL, 0},
   };
   int o;
-  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:m:D:", table, NULL)) != -1) {
+  while ((o = getopt_long(argc, argv, "-bhl:d:p:f:m:D:e:", table, NULL)) !=
+         -1) {
     switch (o) {
     case 'b':
       sdb_set_batch_mode();
@@ -113,6 +117,9 @@ static int parse_args(int argc, char *argv[]) {
     case 'D':
       dtrace_file = optarg;
       break;
+    case 'e':
+      etrace_file = optarg;
+      break;
     case 1:
       img_file = optarg;
       return 0;
@@ -125,6 +132,7 @@ static int parse_args(int argc, char *argv[]) {
       printf("\t-f,--ftrace=FILE        output ftrace to FILE\n");
       printf("\t-m,--mtrace=FILE        output mtrace to FILE\n");
       printf("\t-D,--dtrace=FILE        output dtrace to FILE\n");
+      printf("\t-e,--etrace=FILE        output etrace to FILE\n");
       printf("\n");
       exit(0);
     }
@@ -161,6 +169,11 @@ void init_monitor(int argc, char *argv[]) {
 #ifdef CONFIG_DTRACE
   /* Open the dtrace file*/
   init_dtrace(dtrace_file);
+#endif
+
+#ifdef CONFIG_ETRACE
+  /* Open the etrace file*/
+  init_etrace(etrace_file);
 #endif
 
   /* Initialize memory. */

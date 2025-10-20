@@ -14,7 +14,8 @@ LDFLAGS   += --defsym=_pmem_start=0x80000000 --defsym=_entry_offset=0x0
 LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt \
              -m $(shell dirname $(IMAGE).elf)/mtrace.txt  \
-             -D $(shell dirname $(IMAGE).elf)/dtrace.txt  #增加了dtrace的日志输出
+             -D $(shell dirname $(IMAGE).elf)/dtrace.txt \
+             -e $(shell dirname $(IMAGE).elf)/etrace.txt
 
 MAINARGS_MAX_LEN = 64
 MAINARGS_PLACEHOLDER = the_insert-arg_rule_in_Makefile_will_insert_mainargs_here

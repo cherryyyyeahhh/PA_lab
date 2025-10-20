@@ -236,3 +236,10 @@ config DTRACE
   help
     Enable logging of device I/O operations.
     Useful for debugging device-related issues.
+
+config ETRACE
+  bool "Enable exception trace (ETrace)"
+  default n
+  help
+    Enable logging of exceptions and interrupts.
+    Useful for debugging control flow related to exceptions.
