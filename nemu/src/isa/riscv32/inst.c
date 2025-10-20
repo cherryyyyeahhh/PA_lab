@@ -182,8 +182,10 @@ static int decode_exec(Decode *s) {
           NEMUTRAP(s->pc, R(10))); // R(10) is $a0
   INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall, N,
           NEMUINTR(s->pc, R(17))); // R(17) is $a7
-  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, I,
-          s->dnpc = cpu.csr[CSR_MEPC] + 4);
+  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret, I, {
+    s->dnpc = cpu.csr[CSR_MEPC] + 4;
+    cpu.pc = cpu.csr[CSR_MEPC];
+  });
   INSTPAT("??????? ????? ????? 100 ????? 00000 11", lbu, I,
           R(rd) = Mr(src1 + imm, 1));
   INSTPAT("??????? ????? ????? ??? ????? 00101 11", auipc, U,
