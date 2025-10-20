@@ -328,4 +328,16 @@ void init_dtrace(const char *dtrace_file) {
   Log("Dtrace is written to %s", dtrace_file ? dtrace_file : "stdout");
 }
 bool dtrace_enable() { return true; }
+
+FILE *etrace_fp = NULL;
+void init_etrace(const char *etrace_file) {
+  etrace_fp = stdout;
+  if (etrace_file != NULL) {
+    FILE *fp = fopen(etrace_file, "w");
+    Assert(fp, "Can not open '%s'", etrace_file);
+    etrace_fp = fp;
+  }
+  Log("Etrace is written to %s", etrace_file ? etrace_file : "stdout");
+}
+bool etrace_enable() { return true; }
 #endif

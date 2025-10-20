@@ -98,6 +98,17 @@ uint64_t get_time();
     }                                                                          \
   } while (0)
 
+#define etrace_write(...)                                                      \
+  IFDEF(                                                                       \
+      CONFIG_ETRACE, do {                                                      \
+        extern FILE *etrace_fp;                                                \
+        extern bool etrace_enable();                                           \
+        if (etrace_enable() && etrace_fp != NULL) {                            \
+          fprintf(etrace_fp, __VA_ARGS__);                                     \
+          fflush(etrace_fp);                                                   \
+        }                                                                      \
+      } while (0))
+
 #define _Log(...)                                                              \
   do {                                                                         \
     printf(__VA_ARGS__);                                                       \
