@@ -73,6 +73,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   isa_exec_once(s); // 取出s->pc指向的指令并译码执行, 同时更新s->snpc.
   if (nemu_state.state == NEMU_INTR) {
     s->dnpc = isa_raise_intr(11, nemu_state.halt_pc); // 11是机器模式软件中断
+    cpu.csr[CSR_MEPC] += 4;
 #ifdef CONFIG_ETRACE
     etrace_write("intr  at pc = " FMT_WORD "\n", s->pc);
     etrace_write("macause = " FMT_WORD ", mepc = " FMT_WORD
