@@ -47,7 +47,6 @@ __am_asm_trap:
   csrr t0, mcause
   csrr t1, mstatus
   csrr t2, mepc
-  addi t2, t2, 8        # skip ecall instruction
 
   STORE t0, OFFSET_CAUSE(sp)
   STORE t1, OFFSET_STATUS(sp)
@@ -63,6 +62,7 @@ __am_asm_trap:
 
   LOAD t1, OFFSET_STATUS(sp)
   LOAD t2, OFFSET_EPC(sp)
+  addi t2, t2, 4      # next instruction
   csrw mstatus, t1
   csrw mepc, t2
 
