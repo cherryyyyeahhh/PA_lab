@@ -30,6 +30,6 @@ static inline const char *reg_name(int idx) {
   return regs[check_reg_idx(idx)];
 }
 
-#define csr(idx) (cpu.csr) // todo
+#define csr(idx) (cpu.csr) // todo maybe notodo wozijijiadewusuowei
 
 #endif

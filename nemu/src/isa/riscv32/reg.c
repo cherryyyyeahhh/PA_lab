@@ -28,6 +28,9 @@ void isa_reg_display() {
     printf("%s: " FMT_WORD "\n", regs[i], cpu.gpr[i]);
   }
   printf("pc: " FMT_WORD "\n", cpu.pc);
+  printf("mstatus: " FMT_WORD "\n", cpu.csr[CSR_MSTATUS]);
+  printf("mepc: " FMT_WORD "\n", cpu.csr[CSR_MEPC]);
+  printf("mcause: " FMT_WORD "\n", cpu.csr[CSR_MCAUSE]);
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
