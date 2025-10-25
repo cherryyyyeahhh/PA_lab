@@ -6,7 +6,9 @@ static Context *do_event(Event e, Context *c) {
     printf("Yield event received in IRQ handler.\n");
     break;
   default:
-    panic("Unhandled event ID = %d", e.event);
+    // panic("Unhandled event ID = %d", e.event);
+    printf("Unhandled event ID = %d\n", e.event);
+    break;
   }
   return c;
 }
