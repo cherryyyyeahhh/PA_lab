@@ -47,6 +47,7 @@ int vsnprintf(char *str, size_t size, const char *format, va_list ap);
 #ifdef NDEBUG
 #define assert(ignore) ((void)0)
 #else
+#undef assert // 先取消可能已有的宏定义fuck
 #define assert(cond)                                                           \
   do {                                                                         \
     if (!(cond)) {                                                             \
