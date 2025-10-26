@@ -45,7 +45,7 @@
       halt(1);                                                                 \
     }                                                                          \
   })
-#undef panic // 先取消可能已有的宏定义fuck
+// #undef panic // 先取消可能已有的宏定义fuck
 #define panic(s) panic_on(1, s)
 
 #endif
