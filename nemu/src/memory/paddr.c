@@ -24,8 +24,12 @@ static uint8_t *pmem = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 #endif
 
-uint8_t *guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+uint8_t *guest_to_host(paddr_t paddr) {
+  return pmem + paddr - CONFIG_MBASE;
+} // 把guest(nemu) 的物理地址映射成 host 内存指针
+paddr_t host_to_guest(uint8_t *haddr) {
+  return haddr - pmem + CONFIG_MBASE;
+} // 把 host 内存指针映射成 guest(nemu) 的物理地址
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);

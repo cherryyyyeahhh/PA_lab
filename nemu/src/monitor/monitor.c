@@ -71,7 +71,9 @@ static long load_img() {
   Log("The image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
-  int ret = fread(guest_to_host(RESET_VECTOR), size, 1, fp);
+  int ret = fread(
+      guest_to_host(RESET_VECTOR), size, 1,
+      fp); // img写入host硬盘的关键，一共写入两次，第一次在init_isa里写入内置img，第二次在这里写入外部img
   assert(ret == 1);
 
   fclose(fp);
