@@ -3,7 +3,7 @@
 static Context *do_event(Event e, Context *c) {
   switch (e.event) {
   case EVENT_YIELD:
-    Log("Yield event received in IRQ handler.\n");
+    Log("Yield event received in IRQ handler.");
     break;
   default:
     panic("Unhandled event ID = %d", e.event);
