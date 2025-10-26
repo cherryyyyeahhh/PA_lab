@@ -3,12 +3,10 @@
 static Context *do_event(Event e, Context *c) {
   switch (e.event) {
   case EVENT_YIELD:
-    printf("Yield event received in IRQ handler.\n");
+    Log("Yield event received in IRQ handler.\n");
     break;
   default:
-    // panic("Unhandled event ID = %d", e.event);
-    printf("Unhandled event ID = %d\n", e.event);
-    break;
+    panic("Unhandled event ID = %d", e.event);
   }
   return c;
 }
