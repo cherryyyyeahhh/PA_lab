@@ -1,22 +1,47 @@
 #include <proc.h>
+// cnm 别改位置
 #include <elf.h>
 
 #ifdef __LP64__
-# define Elf_Ehdr Elf64_Ehdr
-# define Elf_Phdr Elf64_Phdr
+#define Elf_Ehdr Elf64_Ehdr
+#define Elf_Phdr Elf64_Phdr
 #else
-# define Elf_Ehdr Elf32_Ehdr
-# define Elf_Phdr Elf32_Phdr
+#define Elf_Ehdr Elf32_Ehdr
+#define Elf_Phdr Elf32_Phdr
 #endif
 
+// size_t get_ramdisk_size();
+// size_t ramdisk_read(void *buf, size_t offset, size_t len);
+
 static uintptr_t loader(PCB *pcb, const char *filename) {
-  TODO();
+  /*
+  size_t elf_size = get_ramdisk_size();
+  uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
+  ramdisk_read(elf_buf, 0, elf_size);
+  Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
+  assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
+         elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+  size_t phoff = elf->e_phoff;
+  size_t phnum = elf->e_phnum;
+  Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
+  for (size_t i = 0; i < phnum; i++) {
+    if (ph[i].p_type == PT_LOAD) {
+      void *va = (void *)(ph[i].p_vaddr);
+      size_t memsz = ph[i].p_memsz;
+      size_t filesz = ph[i].p_filesz;
+      size_t offset = ph[i].p_offset;
+      // load segment into memory
+      memcpy(va, elf_buf + offset, filesz);
+      // zero the rest bytes
+      memset(va + filesz, 0, memsz - filesz);
+    }
+  }
+  free(elf_buf);*/
   return 0;
 }
 
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
   Log("Jump to entry = %p", entry);
-  ((void(*)())entry) ();
+  ((void (*)())entry)();
 }
-
