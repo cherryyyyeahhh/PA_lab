@@ -28,6 +28,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
       void *va = (void *)(ph[i].p_vaddr);
+      printf("Loading segment %d to va = %p\n", i, va);
       size_t memsz = ph[i].p_memsz;
       size_t filesz = ph[i].p_filesz;
       size_t offset = ph[i].p_offset;
