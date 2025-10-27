@@ -1,6 +1,6 @@
-#include <elf.h>
 #include <proc.h>
 // cnm 别改位置
+#include <elf.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
