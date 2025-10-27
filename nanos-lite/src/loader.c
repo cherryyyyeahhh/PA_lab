@@ -1,6 +1,6 @@
-#include <elf.h>
 #include <proc.h>
 // cnm 别改位置
+#include <elf.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -10,11 +10,11 @@
 #define Elf_Phdr Elf32_Phdr
 #endif
 
-// size_t get_ramdisk_size();
-// size_t ramdisk_read(void *buf, size_t offset, size_t len);
+size_t get_ramdisk_size();
+size_t ramdisk_read(void *buf, size_t offset, size_t len);
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
-  /*
+
   size_t elf_size = get_ramdisk_size();
   uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
   ramdisk_read(elf_buf, 0, elf_size);
@@ -36,7 +36,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       memset(va + filesz, 0, memsz - filesz);
     }
   }
-  free(elf_buf);*/
+  free(elf_buf);
   return 0;
 }
 
