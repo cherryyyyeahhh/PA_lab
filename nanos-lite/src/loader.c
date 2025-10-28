@@ -1,6 +1,7 @@
 #include <proc.h>
 // cnm 别改位置
 #include <elf.h>
+#include <stdio.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -22,8 +23,10 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
          elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
   size_t entry = elf->e_entry;
+  printf("elf entry point = %p\n", (void *)entry);
   size_t phoff = elf->e_phoff;
   size_t phnum = elf->e_phnum;
+  printf("elf program header offset = %p, number = %d\n", (void *)phoff, phnum);
   Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
@@ -43,6 +46,6 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
-  Log("Jump to entry = %p", entry);
+  Log("Jump to entry = %p", (void *)entry);
   ((void (*)())entry)();
 }
