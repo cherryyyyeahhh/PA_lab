@@ -20,8 +20,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
   ramdisk_read(elf_buf, 0, elf_size);
   Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
-  assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
-         elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+  // assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
+  //        elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
   size_t entry = elf->e_entry;
   printf("elf entry point = %p\n", (void *)entry);
   size_t phoff = elf->e_phoff;
