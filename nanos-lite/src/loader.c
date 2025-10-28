@@ -19,16 +19,15 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
   ramdisk_read(elf_buf, 0, elf_size);
   Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
-  printf("elf entry point: 0x%lx\n", elf->e_entry);
-  // assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
-  //        elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+  assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
+         elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+  size_t entry = elf->e_entry;
   size_t phoff = elf->e_phoff;
   size_t phnum = elf->e_phnum;
   Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
       void *va = (void *)(ph[i].p_vaddr);
-      printf("Loading segment %d to va = %p\n", i, va);
       size_t memsz = ph[i].p_memsz;
       size_t filesz = ph[i].p_filesz;
       size_t offset = ph[i].p_offset;
@@ -39,7 +38,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
     }
   }
   free(elf_buf);
-  return 0;
+  return entry;
 }
 
 void naive_uload(PCB *pcb, const char *filename) {
