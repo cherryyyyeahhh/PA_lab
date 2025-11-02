@@ -11,7 +11,7 @@ int printf(const char *fmt, ...) {
   va_list args;
   va_start(args, fmt);
 
-  char buffer[2048]; // 输出缓冲区
+  char buffer[1024]; // 输出缓冲区
   char *traverse = (char *)fmt;
   int i = 0; // 缓冲区下标
 
