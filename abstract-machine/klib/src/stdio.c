@@ -20,23 +20,19 @@ int printf(const char *fmt, ...) {
       buffer[i++] = *traverse++;
     } else {
       traverse++; // 跳过 '%'
-
       // ---- 解析标志和宽度 ----
       char pad_char = ' '; // 默认空格补齐
       int width = 0;
-
       // 检查补零标志
       if (*traverse == '0') {
         pad_char = '0';
         traverse++;
       }
-
       // 解析宽度
       while (*traverse >= '0' && *traverse <= '9') {
         width = width * 10 + (*traverse - '0');
         traverse++;
       }
-
       // ---- 解析类型 ----
       if (*traverse == 'd') { // 整数
         int num = va_arg(args, int);
@@ -86,6 +82,33 @@ int printf(const char *fmt, ...) {
         char *s = va_arg(args, char *);
         while (*s) {
           buffer[i++] = *s++;
+        }
+        traverse++;
+      } else if (*traverse == 'p') {
+        void *ptr = va_arg(args, void *);
+        if (ptr == NULL) {
+          const char *nil = "(nil)";
+          for (const char *s = nil; *s; s++)
+            buffer[i++] = *s;
+          traverse++;
+          continue;
+        }
+        uintptr_t addr = (uintptr_t)ptr;
+        char hexbuf[32];
+        int hexlen = 0;
+        while (addr > 0) {
+          int digit = addr % 16;
+          hexbuf[hexlen++] = (digit < 10) ? ('0' + digit) : ('a' + digit - 10);
+          addr /= 16;
+        }
+        if (hexlen == 0)
+          hexbuf[hexlen++] = '0';
+        // 输出 0x 前缀
+        buffer[i++] = '0';
+        buffer[i++] = 'x';
+        // 反转并写入
+        for (int j = hexlen - 1; j >= 0; j--) {
+          buffer[i++] = hexbuf[j];
         }
         traverse++;
       } else {
