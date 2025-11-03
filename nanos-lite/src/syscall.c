@@ -12,7 +12,6 @@ void do_syscall(Context *c) {
     halt(a[0]);
     break;
   case SYS_yield:
-    printf("11\n");
     yield();
     c->GPRx = 0;
     break;
