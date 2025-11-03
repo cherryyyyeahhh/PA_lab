@@ -7,7 +7,6 @@ void do_syscall(Context *c) {
   switch (a[0]) {
   default:
     panic("Unhandled syscall ID = %d", a[0]);
-    // printf("Unhandled syscall ID = %d\n", a[0]);
     break;
   }
 }
