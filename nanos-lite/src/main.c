@@ -23,9 +23,7 @@ int main() {
 #ifdef HAS_CTE
   init_irq();
 #endif
-  printf("1\n");
   init_fs();
-  printf("2\n");
   init_proc();
   printf("3\n");
   Log("Finish initialization");
