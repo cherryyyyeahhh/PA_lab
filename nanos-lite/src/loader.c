@@ -1,7 +1,6 @@
 #include <proc.h>
 // cnm 别改位置
 #include <elf.h>
-#include <stdio.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -9,6 +8,18 @@
 #else
 #define Elf_Ehdr Elf32_Ehdr
 #define Elf_Phdr Elf32_Phdr
+#endif
+
+#if defined(__ISA_AM_NATIVE__)
+#define EXPECT_TYPE EM_X86_64
+#elif defined(__ISA_X86__)
+#define EXPECT_TYPE EM_386
+#elif defined(__ISA_MIPS32__)
+#define EXPECT_TYPE EM_MIPS
+#elif defined(__ISA_RISCV32__)
+#define EXPECT_TYPE EM_RISCV
+#else
+#error Unsupported ISA
 #endif
 
 size_t get_ramdisk_size();
@@ -22,11 +33,13 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
   assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
          elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+  if (elf->e_machine != EXPECT_TYPE) {
+    panic("ELF architecture mismatch! Expect %d but got %d", EXPECT_TYPE,
+          elf->e_machine);
+  }
   size_t entry = elf->e_entry;
-  printf("elf entry point = %p\n", (void *)entry);
   size_t phoff = elf->e_phoff;
   size_t phnum = elf->e_phnum;
-  printf("elf program header offset = %p, number = %d\n", (void *)phoff, phnum);
   Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
