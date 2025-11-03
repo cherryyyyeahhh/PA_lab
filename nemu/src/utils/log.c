@@ -341,15 +341,4 @@ void init_etrace(const char *etrace_file) {
 }
 bool etrace_enable() { return true; }
 
-FILE *strace_fp = NULL;
-void init_strace(const char *strace_file) {
-  strace_fp = stdout;
-  if (strace_file != NULL) {
-    FILE *fp = fopen(strace_file, "w");
-    Assert(fp, "Can not open '%s'", strace_file);
-    strace_fp = fp;
-  }
-  Log("Strace is written to %s", strace_file ? strace_file : "stdout");
-}
-bool strace_enable() { return true; }
 #endif

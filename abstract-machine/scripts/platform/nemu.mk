@@ -15,8 +15,7 @@ LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt \
              -m $(shell dirname $(IMAGE).elf)/mtrace.txt  \
              -D $(shell dirname $(IMAGE).elf)/dtrace.txt \
-             -e $(shell dirname $(IMAGE).elf)/etrace.txt \
-             -s $(shell dirname $(IMAGE).elf)/strace.txt
+             -e $(shell dirname $(IMAGE).elf)/etrace.txt
 
 MAINARGS_MAX_LEN = 64
 MAINARGS_PLACEHOLDER = the_insert-arg_rule_in_Makefile_will_insert_mainargs_here

@@ -244,9 +244,3 @@ config ETRACE
     Enable logging of exceptions and interrupts.
     Useful for debugging control flow related to exceptions.
 
-config STRACE
-  bool "Enable system call trace (STrace)"
-  default n
-  help
-    Enable logging of system calls.
-    Useful for debugging system call related issues.
