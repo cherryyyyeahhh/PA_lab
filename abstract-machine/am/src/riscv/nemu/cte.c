@@ -14,6 +14,10 @@ Context *__am_irq_handle(Context *c) {
       ev.event = EVENT_YIELD;
       if (c->GPR1 != -1) {
         ev.event = EVENT_SYSCALL;
+#ifdef CONFIG_STRACE
+        strace_write("syscall %d called with args [%d, %d, %d] at pc %d\n",
+                     c->GPR1, c->GPR2, c->GPR3, c->GPR4, c->mepc);
+#endif
       }
       break;
     default:

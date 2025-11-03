@@ -109,6 +109,17 @@ uint64_t get_time();
         }                                                                      \
       } while (0))
 
+#define strace_write(...)                                                      \
+  IFDEF(                                                                       \
+      CONFIG_STRACE, do {                                                      \
+        extern FILE *strace_fp;                                                \
+        extern bool strace_enable();                                           \
+        if (strace_enable() && strace_fp != NULL) {                            \
+          fprintf(strace_fp, __VA_ARGS__);                                     \
+          fflush(strace_fp);                                                   \
+        }                                                                      \
+      } while (0))
+
 #define _Log(...)                                                              \
   do {                                                                         \
     printf(__VA_ARGS__);                                                       \
