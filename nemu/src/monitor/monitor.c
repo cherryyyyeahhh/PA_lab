@@ -21,7 +21,7 @@ void init_log(const char *log_file);
 void init_mtrace(const char *mtrace_file);
 void init_dtrace(const char *dtrace_file);
 void init_etrace(const char *etrace_file);
-void init_dtrace(const char *dtrace_file);
+void init_strace(const char *dtrace_file);
 void init_mem();
 void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
@@ -187,7 +187,7 @@ void init_monitor(int argc, char *argv[]) {
 
 #ifdef CONFIG_STRACE
   /* Open the strace file*/
-  init_dtrace(strace_file);
+  init_strace(strace_file);
 #endif
   /* Initialize memory. */
   init_mem();
