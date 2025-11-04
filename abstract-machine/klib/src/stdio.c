@@ -131,8 +131,10 @@ int printf(const char *fmt, ...) {
           numbuf[j] = numbuf[k];
           numbuf[k] = tmp;
         }
+        buffer[i++] = '0';
+        buffer[i++] = 'x';
         // 计算补齐宽度
-        int padding = (width > numlen) ? (width - numlen) : 0;
+        int padding = (width > numlen + 2) ? (width - numlen - 2) : 0;
         for (int j = 0; j < padding; j++) {
           buffer[i++] = pad_char;
         }
