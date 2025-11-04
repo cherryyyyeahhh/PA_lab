@@ -16,8 +16,24 @@ void do_syscall(Context *c) {
     yield();
     c->GPRx = 0;
     break;
+  case SYS_write:
+    if (a[1] == 1 || a[1] == 2) {
+      c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
+    } else {
+      panic("Only stdout/stderr are supported now!");
+    }
+    break;
   default:
     panic("Unhandled syscall ID = %d", a[0]);
     break;
   }
+}
+
+int sys_write(int fd, void *buf, size_t len) {
+  int ret = 0;
+  for (size_t i = 0; i < len; i++) {
+    putch(((char *)buf)[i]);
+    ret++;
+  }
+  return ret;
 }
