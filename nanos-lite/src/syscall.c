@@ -6,7 +6,7 @@ void do_syscall(Context *c) {
   a[1] = c->GPR2;
   a[2] = c->GPR3;
   a[3] = c->GPR4;
-  printf("strace: syscall %d called at pc = %d with args [%d  %d  %d]\n", a[0],
+  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n", a[0],
          c->mepc, a[1], a[2], a[3]);
   switch (a[0]) {
   case SYS_exit:

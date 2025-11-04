@@ -111,6 +111,36 @@ int printf(const char *fmt, ...) {
           buffer[i++] = hexbuf[j];
         }
         traverse++;
+      } else if (*traverse == 'x') {
+        unsigned int num = va_arg(args, unsigned int);
+        char numbuf[32];
+        int numlen = 0;
+        if (num == 0) {
+          numbuf[numlen++] = '0';
+        } else {
+          while (num > 0) {
+            int digit = num % 16;
+            numbuf[numlen++] =
+                (digit < 10) ? ('0' + digit) : ('a' + digit - 10);
+            num /= 16;
+          }
+        }
+        // 反转数字（当前是倒序的）
+        for (int j = 0, k = numlen - 1; j < k; j++, k--) {
+          char tmp = numbuf[j];
+          numbuf[j] = numbuf[k];
+          numbuf[k] = tmp;
+        }
+        // 计算补齐宽度
+        int padding = (width > numlen) ? (width - numlen) : 0;
+        for (int j = 0; j < padding; j++) {
+          buffer[i++] = pad_char;
+        }
+        // 写入数字
+        for (int j = 0; j < numlen; j++) {
+          buffer[i++] = numbuf[j];
+        }
+        traverse++;
       } else {
         // 其他符号，原样输出
         buffer[i++] = *traverse++;
