@@ -24,6 +24,9 @@ void do_syscall(Context *c) {
       panic("Only stdout/stderr are supported now!");
     }
     break;
+  case SYS_brk:
+    c->GPRx = sys_brk();
+    break;
   default:
     panic("Unhandled syscall ID = %d", a[0]);
     break;
@@ -38,3 +41,5 @@ int sys_write(int fd, void *buf, size_t len) {
   }
   return ret;
 }
+
+int sys_brk() { return 0; }
