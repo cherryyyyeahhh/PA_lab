@@ -1,7 +1,11 @@
+#include <dlfcn.h>
 #include <fs.h>
 
-typedef size_t (*ReadFn) (void *buf, size_t offset, size_t len);
-typedef size_t (*WriteFn) (const void *buf, size_t offset, size_t len);
+typedef size_t (*ReadFn)(void *buf, size_t offset, size_t len);
+typedef size_t (*WriteFn)(const void *buf, size_t offset, size_t len);
+
+size_t ramdisk_read(void *buf, size_t offset, size_t len);
+size_t ramdisk_write(const void *buf, size_t offset, size_t len);
 
 typedef struct {
   char *name;
@@ -9,9 +13,10 @@ typedef struct {
   size_t disk_offset;
   ReadFn read;
   WriteFn write;
+  size_t open_offset;
 } Finfo;
 
-enum {FD_STDIN, FD_STDOUT, FD_STDERR, FD_FB};
+enum { FD_STDIN, FD_STDOUT, FD_STDERR, FD_FB };
 
 size_t invalid_read(void *buf, size_t offset, size_t len) {
   panic("should not reach here");
@@ -25,12 +30,59 @@ size_t invalid_write(const void *buf, size_t offset, size_t len) {
 
 /* This is the information about all files in disk. */
 static Finfo file_table[] __attribute__((used)) = {
-  [FD_STDIN]  = {"stdin", 0, 0, invalid_read, invalid_write},
-  [FD_STDOUT] = {"stdout", 0, 0, invalid_read, invalid_write},
-  [FD_STDERR] = {"stderr", 0, 0, invalid_read, invalid_write},
+    [FD_STDIN] = {"stdin", 0, 0, invalid_read, invalid_write},
+    [FD_STDOUT] = {"stdout", 0, 0, invalid_read, invalid_write},
+    [FD_STDERR] = {"stderr", 0, 0, invalid_read, invalid_write},
 #include "files.h"
 };
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
 }
+
+int fs_open(const char *pathname, int flags, int mode) {
+  for (size_t i = 0; i < sizeof(file_table) / sizeof(Finfo); i++) {
+    if (strcmp(pathname, file_table[i].name) == 0) {
+      return i;
+    }
+  }
+  panic("File %s not found!", pathname);
+  return -1;
+}
+size_t fs_read(int fd, void *buf, size_t len) {
+  Finfo *f = &file_table[fd];
+  size_t read_len =
+      (f->open_offset + len > f->size) ? (f->size - f->open_offset) : len;
+  size_t offset = f->disk_offset + f->open_offset;
+  ramdisk_read(buf, offset, read_len);
+  return read_len;
+}
+size_t fs_write(int fd, const void *buf, size_t len) {
+  Finfo *f = &file_table[fd];
+  size_t write_len =
+      (f->open_offset + len > f->size) ? (f->size - f->open_offset) : len;
+  size_t offset = f->disk_offset + f->open_offset;
+  ramdisk_write(buf, offset, write_len);
+  return write_len;
+}
+size_t fs_lseek(int fd, size_t offset, int whence) {
+  Finfo *f = &file_table[fd];
+  size_t new_offset;
+  switch (whence) {
+  case SEEK_SET:
+    new_offset = offset;
+    break;
+  case SEEK_CUR:
+    new_offset = f->open_offset + offset;
+    break;
+  case SEEK_END:
+    new_offset = f->size + offset;
+    break;
+  default:
+    panic("Invalid whence: %d", whence);
+  }
+  assert(new_offset <= f->size);
+  f->open_offset = new_offset;
+  return f->open_offset;
+}
+int fs_close(int fd) { return 0; }

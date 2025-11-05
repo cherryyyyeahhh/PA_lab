@@ -1,6 +1,9 @@
+#include <dlfcn.h>
 #include <proc.h>
 // cnm 别改位置
 #include <elf.h>
+#include <fs.h>
+#include <string.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -26,34 +29,62 @@ size_t get_ramdisk_size();
 size_t ramdisk_read(void *buf, size_t offset, size_t len);
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
-
-  size_t elf_size = get_ramdisk_size();
-  uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
-  ramdisk_read(elf_buf, 0, elf_size);
-  Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
-  assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
-         elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
-  if (elf->e_machine != EXPECT_TYPE) {
+  /*
+    size_t elf_size = get_ramdisk_size();
+    uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
+    ramdisk_read(elf_buf, 0, elf_size);
+    Elf_Ehdr *elf = (Elf_Ehdr *)elf_buf;
+    assert(elf->e_ident[0] == 0x7f && elf->e_ident[1] == 'E' &&
+           elf->e_ident[2] == 'L' && elf->e_ident[3] == 'F');
+    if (elf->e_machine != EXPECT_TYPE) {
+      panic("ELF architecture mismatch! Expect %d but got %d", EXPECT_TYPE,
+            elf->e_machine);
+    }
+    size_t entry = elf->e_entry;
+    size_t phoff = elf->e_phoff;
+    size_t phnum = elf->e_phnum;
+    Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
+    for (size_t i = 0; i < phnum; i++) {
+      if (ph[i].p_type == PT_LOAD) {
+        void *va = (void *)(ph[i].p_vaddr);
+        size_t memsz = ph[i].p_memsz;
+        size_t filesz = ph[i].p_filesz;
+        size_t offset = ph[i].p_offset;
+        // load segment into memory
+        memcpy(va, elf_buf + offset, filesz);
+        // zero the rest bytes
+        memset(va + filesz, 0, memsz - filesz);
+      }
+    }
+    free(elf_buf);
+    return entry;
+    */
+  int fd = fs_open(filename, 0, 0);
+  Elf_Ehdr elf;
+  fs_read(fd, &elf, sizeof(elf));
+  assert(elf.e_ident[0] == 0x7f && elf.e_ident[1] == 'E' &&
+         elf.e_ident[2] == 'L' && elf.e_ident[3] == 'F');
+  if (elf.e_machine != EXPECT_TYPE) {
     panic("ELF architecture mismatch! Expect %d but got %d", EXPECT_TYPE,
-          elf->e_machine);
+          elf.e_machine);
   }
-  size_t entry = elf->e_entry;
-  size_t phoff = elf->e_phoff;
-  size_t phnum = elf->e_phnum;
-  Elf_Phdr *ph = (Elf_Phdr *)(elf_buf + phoff);
+  size_t entry = elf.e_entry;
+  size_t phoff = elf.e_phoff;
+  size_t phnum = elf.e_phnum;
+  Elf_Phdr ph[phnum];
+  fs_lseek(fd, phoff, SEEK_SET);
+  fs_read(fd, ph, sizeof(Elf_Phdr) * phnum);
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
       void *va = (void *)(ph[i].p_vaddr);
       size_t memsz = ph[i].p_memsz;
       size_t filesz = ph[i].p_filesz;
       size_t offset = ph[i].p_offset;
-      // load segment into memory
-      memcpy(va, elf_buf + offset, filesz);
-      // zero the rest bytes
+      fs_lseek(fd, offset, SEEK_SET);
+      fs_read(fd, va, filesz);
       memset(va + filesz, 0, memsz - filesz);
     }
   }
-  free(elf_buf);
   return entry;
 }
 
