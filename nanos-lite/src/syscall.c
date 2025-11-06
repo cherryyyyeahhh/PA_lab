@@ -7,7 +7,7 @@ static int sys_open(const char *path, int flags, int mode);
 static size_t sys_read(int fd, void *buf, size_t len);
 static size_t sys_close(int fd);
 static size_t sys_lseek(int fd, size_t offset, int whence);
-
+static size_t sys_gettimeofday();
 void do_syscall(Context *c) {
   uintptr_t a[4];
   a[0] = c->GPR1;
@@ -46,6 +46,9 @@ void do_syscall(Context *c) {
   case SYS_lseek:
     c->GPRx = sys_lseek((int)a[1], (size_t)a[2], (int)a[3]);
     break;
+  case SYS_gettimeofday:
+    c->GPRx = sys_gettimeofday();
+    break;
   default:
     panic("Unhandled syscall ID = %d", a[0]);
     break;
@@ -64,5 +67,6 @@ static int sys_open(const char *path, int flags, int mode) {
 static size_t sys_lseek(int fd, size_t offset, int whence) {
   return fs_lseek(fd, offset, whence);
 }
+static size_t sys_gettimeofday() { return 0; }
 static size_t sys_close(int fd) { return fs_close(fd); }
 static int sys_brk() { return 0; }
