@@ -1,9 +1,7 @@
-#include <dlfcn.h>
 #include <proc.h>
 // cnm 别改位置
 #include <elf.h>
 #include <fs.h>
-#include <string.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr

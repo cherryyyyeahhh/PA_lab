@@ -1,6 +1,5 @@
 #include "syscall.h"
 #include <common_2.h>
-#include <dlfcn.h>
 #include <fs.h>
 static int sys_write(int fd, void *buf, size_t len);
 static int sys_brk();
