@@ -17,7 +17,7 @@ void do_syscall(Context *c) {
   // printf("\n");
   // printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n",
   // a[0],
-  //       c->mepc, a[1], a[2], a[3]);
+  //       c->mepc, a[1], a[2], a[3]); //利用fd文件名strace
   switch (a[0]) {
   case SYS_exit:
     halt(a[0]);
@@ -52,6 +52,8 @@ void do_syscall(Context *c) {
     panic("Unhandled syscall ID = %d", a[0]);
     break;
   }
+  char *name = fs_name((int)a[1]);
+  printf("%s", name);
 }
 
 static int sys_write(int fd, void *buf, size_t len) {
