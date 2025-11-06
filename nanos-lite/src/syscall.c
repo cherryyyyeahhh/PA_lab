@@ -1,6 +1,7 @@
 #include "syscall.h"
 #include <common_2.h>
 #include <fs.h>
+size_t serial_write(const void *buf, size_t offset, size_t len);
 static int sys_write(int fd, void *buf, size_t len);
 static int sys_brk();
 static int sys_open(const char *path, int flags, int mode);
@@ -15,10 +16,11 @@ void do_syscall(Context *c) {
   a[2] = c->GPR3;
   a[3] = c->GPR4;
   // printf("\n");
-  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n", a[0],
-         c->mepc, a[1], a[2], a[3]); // 利用fd文件名strace
-  char *name = fs_name((int)a[1]);
-  printf("%s\n", name);
+  // printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n",
+  // a[0],
+  //       c->mepc, a[1], a[2], a[3]); // 利用fd文件名strace
+  // char *name = fs_name((int)a[1]);
+  // printf("%s\n", name);
   switch (a[0]) {
   case SYS_exit:
     halt(a[0]);
@@ -28,11 +30,7 @@ void do_syscall(Context *c) {
     c->GPRx = 0;
     break;
   case SYS_write:
-    if (a[1] == 1 || a[1] == 2) {
-      c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
-    } else {
-      c->GPRx = fs_write((int)a[1], (void *)a[2], (size_t)a[3]);
-    }
+    c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
     break;
   case SYS_brk:
     c->GPRx = sys_brk();
@@ -56,12 +54,11 @@ void do_syscall(Context *c) {
 }
 
 static int sys_write(int fd, void *buf, size_t len) {
-  int ret = 0;
-  for (size_t i = 0; i < len; i++) {
-    putch(((char *)buf)[i]);
-    ret++;
+  if (fd == 1 || fd == 2) {
+    return serial_write(buf, 0, len);
+  } else {
+    return fs_write(fd, buf, len);
   }
-  return ret;
 }
 static size_t sys_read(int fd, void *buf, size_t len) {
   return fs_read(fd, buf, len);

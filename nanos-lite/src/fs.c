@@ -96,5 +96,5 @@ char *fs_name(int fd) {
     return file_table[fd].name;
   } else {
     return "qqq";
-  }
+  } // 具体到时候要用新增传参数a[0] 先判断系统调用类型然后再看是否需要打印文件名
 }
