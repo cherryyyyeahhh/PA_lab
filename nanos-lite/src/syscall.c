@@ -1,7 +1,6 @@
 #include "syscall.h"
 #include <common_2.h>
 #include <fs.h>
-size_t serial_write(const void *buf, size_t offset, size_t len);
 static int sys_write(int fd, void *buf, size_t len);
 static int sys_brk();
 static int sys_open(const char *path, int flags, int mode);
@@ -54,11 +53,7 @@ void do_syscall(Context *c) {
 }
 
 static int sys_write(int fd, void *buf, size_t len) {
-  if (fd == 1 || fd == 2) {
-    return serial_write(buf, 0, len);
-  } else {
-    return fs_write(fd, buf, len);
-  }
+  return fs_write(fd, buf, len);
 }
 static size_t sys_read(int fd, void *buf, size_t len) {
   return fs_read(fd, buf, len);
