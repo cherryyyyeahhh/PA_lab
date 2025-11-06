@@ -55,6 +55,7 @@ size_t fs_read(int fd, void *buf, size_t len) {
       (f->open_offset + len > f->size) ? (f->size - f->open_offset) : len;
   size_t offset = f->disk_offset + f->open_offset;
   ramdisk_read(buf, offset, read_len);
+  f->open_offset += read_len;
   return read_len;
 }
 
@@ -64,6 +65,7 @@ size_t fs_write(int fd, const void *buf, size_t len) {
       (f->open_offset + len > f->size) ? (f->size - f->open_offset) : len;
   size_t offset = f->disk_offset + f->open_offset;
   ramdisk_write(buf, offset, write_len);
+  f->open_offset += write_len;
   return write_len;
 }
 
