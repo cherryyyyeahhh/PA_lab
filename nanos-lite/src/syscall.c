@@ -27,11 +27,7 @@ void do_syscall(Context *c) {
     c->GPRx = 0;
     break;
   case SYS_write:
-    if (a[1] == 1 || a[1] == 2) {
-      c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
-    } else {
-      panic("Only stdout/stderr are supported now!");
-    }
+    c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
     break;
   case SYS_brk:
     c->GPRx = sys_brk();
@@ -55,12 +51,7 @@ void do_syscall(Context *c) {
 }
 
 static int sys_write(int fd, void *buf, size_t len) {
-  int ret = 0;
-  for (size_t i = 0; i < len; i++) {
-    putch(((char *)buf)[i]);
-    ret++;
-  }
-  return ret;
+  return fs_write(fd, buf, len);
 }
 static size_t sys_read(int fd, void *buf, size_t len) {
   return fs_read(fd, buf, len);
