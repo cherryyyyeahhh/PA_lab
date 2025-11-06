@@ -30,7 +30,7 @@ void do_syscall(Context *c) {
     if (a[1] == 1 || a[1] == 2) {
       c->GPRx = sys_write((int)a[1], (void *)a[2], (size_t)a[3]);
     } else {
-      panic("Only stdout/stderr are supported now!");
+      c->GPRx = fs_write((int)a[1], (void *)a[2], (size_t)a[3]);
     }
     break;
   case SYS_brk:
