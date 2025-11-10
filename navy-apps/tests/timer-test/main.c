@@ -8,7 +8,7 @@ int main() {
     printf("Current time: %ld seconds\n", tv.tv_sec);
     struct timeval start, now;
     gettimeofday(&start, NULL);
-    long long target_time = start.tv_sec * 1000000 + start.tv_usec + 500000;
+    long long target_time = start.tv_sec * 1000000 + start.tv_usec + 5000000;
     while (1) {
       gettimeofday(&now, NULL);
       long long current_time = now.tv_sec * 1000000 + now.tv_usec;
