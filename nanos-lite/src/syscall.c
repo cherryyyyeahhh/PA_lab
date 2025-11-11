@@ -19,10 +19,9 @@ void do_syscall(Context *c) {
   a[1] = c->GPR2;
   a[2] = c->GPR3;
   a[3] = c->GPR4;
-  // printf("\n");
-  // printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n",
-  // a[0],
-  //       c->mepc, a[1], a[2], a[3]); // 利用fd文件名strace
+  printf("\n");
+  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]\n", a[0],
+         c->mepc, a[1], a[2], a[3]); // 利用fd文件名strace
   // char *name = fs_name((int)a[1]);
   // printf("%s\n", name);
   switch (a[0]) {
