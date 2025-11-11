@@ -54,6 +54,20 @@ static Finfo file_table[] __attribute__((used)) = {
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+  char buf[64];
+  dispinfo_read(buf, 0, 64);
+  int i = 0;
+  int w = 0;
+  int h = 0;
+  const char *p = buf;
+  for (; p[i] != ' '; i++) {
+    w = w * 10 + p[i] - '0';
+  }
+  i++;
+  for (; i < 64 && p[i] != '\0'; i++) {
+    h = h * 10 + p[i] - '0';
+  }
+  file_table[FD_DEV_FB].size = w * h * 4;
 }
 
 int fs_open(const char *pathname, int flags, int mode) {

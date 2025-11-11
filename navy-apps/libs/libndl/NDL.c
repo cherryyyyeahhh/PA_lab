@@ -9,6 +9,10 @@ static int evtdev = -1;
 static int fbdev = -1;
 static int screen_w = 0, screen_h = 0;
 
+#define FD_DEV_FBCTL 4
+#define FD_DEV_DB 5
+#define FD_PROC_DISPINFO 6
+
 uint32_t NDL_GetTicks() {
   struct timeval t;
   gettimeofday(&t, NULL);
@@ -19,14 +23,18 @@ int NDL_PollEvent(char *buf, int len) { return read(3, buf, len); }
 
 void NDL_OpenCanvas(int *w, int *h) {
   if (getenv("NWM_APP")) {
-    int fbctl = 4;
-    fbdev = 5;
-    screen_w = *w;
-    screen_h = *h;
     char buf[64];
+    if (*w == 0 && *h == 0) {
+      read(FD_PROC_DISPINFO, buf, sizeof(buf));
+      close(FD_PROC_DISPINFO);
+      sscanf(buf, "%d %d", &screen_w, &screen_h);
+    } else {
+      screen_w = *w;
+      screen_h = *h;
+    }
     int len = sprintf(buf, "%d %d", screen_w, screen_h);
     // let NWM resize the window and create the frame buffer
-    write(fbctl, buf, len);
+    write(FD_DEV_FBCTL, buf, len);
     while (1) {
       // 3 = evtdev
       int nread = read(3, buf, sizeof(buf) - 1);
@@ -36,11 +44,18 @@ void NDL_OpenCanvas(int *w, int *h) {
       if (strcmp(buf, "mmap ok") == 0)
         break;
     }
-    close(fbctl);
+    close(FD_DEV_FBCTL);
   }
 }
 
-void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {}
+void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
+  for (int i = 0; i < h; i++) {
+    int offset = screen_w * (y + i) + x;
+    lseek(FD_DEV_DB, offset, SEEK_SET);
+    write(FD_DEV_DB, pixels, w);
+    pixels += w;
+  }
+}
 
 void NDL_OpenAudio(int freq, int channels, int samples) {}
 
