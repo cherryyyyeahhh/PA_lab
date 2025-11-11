@@ -15,7 +15,7 @@ uint32_t NDL_GetTicks() {
   return t.tv_sec * 1000000 + t.tv_usec;
 }
 
-int NDL_PollEvent(char *buf, int len) { return 0; }
+int NDL_PollEvent(char *buf, int len) { return read(3, buf, len); }
 
 void NDL_OpenCanvas(int *w, int *h) {
   if (getenv("NWM_APP")) {
