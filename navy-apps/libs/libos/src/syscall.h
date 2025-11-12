@@ -2,15 +2,15 @@
 #define __SYSCALL_H__
 
 enum {
-  SYS_exit,
+  SYS_exit, // 0
   SYS_yield,
-  SYS_open,
+  SYS_open, // 2
   SYS_read,
-  SYS_write,
+  SYS_write, // 4
   SYS_kill,
-  SYS_getpid,
+  SYS_getpid, // 6
   SYS_close,
-  SYS_lseek,
+  SYS_lseek, // 8
   SYS_brk,
   SYS_fstat,
   SYS_time,
