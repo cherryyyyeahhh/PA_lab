@@ -81,7 +81,6 @@ static size_t sys_close(int fd) { return fs_close(fd); }
 static int sys_brk() { return 0; }
 void strace_printf(int a0, int a1, int a2, int a3, Context *c, char *name) {
   printf("\n");
-  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]", a0,
-         c->mepc, a1, a2, a3); // 利用fd文件名strace
-  printf(" %s", name);
+  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d] %s\n", a0,
+         c->mepc, a1, a2, a3, name); // 利用fd文件名strace
 }
