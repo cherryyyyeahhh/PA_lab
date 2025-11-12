@@ -32,7 +32,7 @@ void NDL_OpenCanvas(int *w, int *h) {
   } else {
     screen_w = *w;
     screen_h = *h;
-    printf("2");
+    printf("%d %d\n", &screen_h, &screen_w);
   }
   printf("3\n");
   int len = sprintf(buf, "%d %d", screen_w, screen_h);
