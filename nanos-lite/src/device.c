@@ -60,11 +60,15 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
-  int x = offset % screen_w + screen_w / 2 - len / 2;
+  AM_GPU_CONFIG_T c = io_read(AM_GPU_CONFIG);
+  int x_ = (c.width - screen_w) / 2;
+  int y_ = (c.height - screen_h) / 2;
+  int x = offset % screen_w;
   int y = offset / screen_w;
   int count = len;
   for (int i = 0; i < count; i++) {
-    io_write(AM_GPU_FBDRAW, x, y, &(((uint32_t *)buf)[i]), 1, 1, false);
+    io_write(AM_GPU_FBDRAW, x_ + x, y_ + y, &(((uint32_t *)buf)[i]), 1, 1,
+             false);
     x++;
     y = y + x / screen_w;
     x = x % screen_w;
