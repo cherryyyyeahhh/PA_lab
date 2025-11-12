@@ -25,6 +25,7 @@ void NDL_OpenCanvas(int *w, int *h) {
   if (getenv("NWM_APP")) {
     char buf[64];
     if (*w == 0 && *h == 0) {
+      printf("0\n");
       read(FD_PROC_DISPINFO, buf, sizeof(buf));
       close(FD_PROC_DISPINFO);
       printf("1\n");
