@@ -130,7 +130,7 @@ size_t fs_lseek(int fd, size_t offset, int whence) {
 
 int fs_close(int fd) { return 0; }
 char *fs_name(int fd) {
-  if (fd > 2 && fd < 23) {
+  if (fd > -1 && fd < 23) {
     return file_table[fd].name;
   } else {
     return "qqq";
