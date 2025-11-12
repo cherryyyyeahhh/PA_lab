@@ -65,11 +65,12 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   int count = len;
   for (int i = 0; i < count; i++) {
     io_write(AM_GPU_FBDRAW, x, y, &(((uint32_t *)buf)[i]), 1, 1, false);
+    io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
     x++;
     y = y + x / screen_w;
     x = x % screen_w;
   }
-  io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
+
   return 0;
 }
 
