@@ -13,17 +13,16 @@ static size_t sys_read(int fd, void *buf, size_t len);
 static size_t sys_close(int fd);
 static size_t sys_lseek(int fd, size_t offset, int whence);
 static int sys_gettimeofday(struct timeval *tv);
+
+void strace_printf(int a0, int a1, int a2, int a3, Context *c);
+
 void do_syscall(Context *c) {
   uintptr_t a[4];
   a[0] = c->GPR1;
   a[1] = c->GPR2;
   a[2] = c->GPR3;
   a[3] = c->GPR4;
-  printf("\n");
-  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]", a[0],
-         c->mepc, a[1], a[2], a[3]); // 利用fd文件名strace
-  char *name = fs_name((int)a[1]);
-  printf("   %s\n", name);
+  strace_printf(a[0], a[1], a[2], a[3], c);
   switch (a[0]) {
   case SYS_exit:
     halt(a[0]);
@@ -79,3 +78,10 @@ static int sys_gettimeofday(struct timeval *restrict tv) {
 }
 static size_t sys_close(int fd) { return fs_close(fd); }
 static int sys_brk() { return 0; }
+void strace_printf(int a0, int a1, int a2, int a3, Context *c) {
+  printf("\n");
+  printf("strace: syscall %d called at pc = %x with args [%d  %d  %d]", a0,
+         c->mepc, a1, a2, a3); // 利用fd文件名strace
+  char *name = fs_name((int)a1);
+  printf(" %s", name);
+}
