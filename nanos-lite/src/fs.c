@@ -130,9 +130,9 @@ size_t fs_lseek(int fd, size_t offset, int whence) {
 
 int fs_close(int fd) { return 0; }
 char *fs_name(int fd) {
-  if (fd < 100) {
+  if (fd > 2 && fd < 23) {
     return file_table[fd].name;
   } else {
     return "qqq";
-  }
+  } // 具体到时候要用新增传参数a[0] 先判断系统调用类型然后再看是否需要打印文件名
 }
