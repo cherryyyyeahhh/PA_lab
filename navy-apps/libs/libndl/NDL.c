@@ -50,6 +50,7 @@ void NDL_OpenCanvas(int *w, int *h) {
     }
     close(FD_DEV_FBCTL);
   }
+  printf("0\n");
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {

@@ -13,7 +13,7 @@ int main() {
   printf("111\n");
   NDL_OpenCanvas(&w, &h);
   printf("222\n");
-  NDL_DrawRect(bmp, 0, 0, w, h);
+  NDL_DrawRect(bmp, 0, 0, w, h); // 这里开始有问题
   printf("333");
   free(bmp);
   NDL_Quit();
