@@ -22,7 +22,7 @@ void do_syscall(Context *c) {
   a[1] = c->GPR2;
   a[2] = c->GPR3;
   a[3] = c->GPR4;
-  // strace_printf(a[0], a[1], a[2], a[3], c);
+  strace_printf(a[0], a[1], a[2], a[3], c);
   switch (a[0]) {
   case SYS_exit:
     halt(a[0]);
