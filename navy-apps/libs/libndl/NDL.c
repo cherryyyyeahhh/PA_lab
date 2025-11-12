@@ -22,35 +22,32 @@ uint32_t NDL_GetTicks() {
 int NDL_PollEvent(char *buf, int len) { return read(3, buf, len); }
 
 void NDL_OpenCanvas(int *w, int *h) {
-  if (getenv("NWM_APP")) {
-    char buf[64];
-    if (*w == 0 && *h == 0) {
-      printf("0\n");
-      read(FD_PROC_DISPINFO, buf, sizeof(buf));
-      close(FD_PROC_DISPINFO);
-      printf("1\n");
-      sscanf(buf, "%d %d", &screen_w, &screen_h);
-      printf("2\n");
-    } else {
-      screen_w = *w;
-      screen_h = *h;
-    }
-    printf("3\n");
-    int len = sprintf(buf, "%d %d", screen_w, screen_h);
-    // let NWM resize the window and create the frame buffer
-    write(FD_DEV_FBCTL, buf, len);
-    while (1) {
-      // 3 = evtdev
-      int nread = read(3, buf, sizeof(buf) - 1);
-      if (nread <= 0)
-        continue;
-      buf[nread] = '\0';
-      if (strcmp(buf, "mmap ok") == 0)
-        break;
-    }
-    close(FD_DEV_FBCTL);
+  char buf[64];
+  if (*w == 0 && *h == 0) {
+    printf("0\n");
+    read(FD_PROC_DISPINFO, buf, sizeof(buf));
+    close(FD_PROC_DISPINFO);
+    printf("1\n");
+    sscanf(buf, "%d %d", &screen_w, &screen_h);
+    printf("2\n");
+  } else {
+    screen_w = *w;
+    screen_h = *h;
   }
-  printf("0\n");
+  printf("3\n");
+  int len = sprintf(buf, "%d %d", screen_w, screen_h);
+  // let NWM resize the window and create the frame buffer
+  write(FD_DEV_FBCTL, buf, len);
+  while (1) {
+    // 3 = evtdev
+    int nread = read(3, buf, sizeof(buf) - 1);
+    if (nread <= 0)
+      continue;
+    buf[nread] = '\0';
+    if (strcmp(buf, "mmap ok") == 0)
+      break;
+  }
+  close(FD_DEV_FBCTL);
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
