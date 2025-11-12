@@ -27,11 +27,14 @@ void NDL_OpenCanvas(int *w, int *h) {
     if (*w == 0 && *h == 0) {
       read(FD_PROC_DISPINFO, buf, sizeof(buf));
       close(FD_PROC_DISPINFO);
+      printf("1\n");
       sscanf(buf, "%d %d", &screen_w, &screen_h);
+      printf("2\n");
     } else {
       screen_w = *w;
       screen_h = *h;
     }
+    printf("3\n");
     int len = sprintf(buf, "%d %d", screen_w, screen_h);
     // let NWM resize the window and create the frame buffer
     write(FD_DEV_FBCTL, buf, len);
