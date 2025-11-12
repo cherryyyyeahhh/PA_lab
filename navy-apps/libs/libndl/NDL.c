@@ -24,17 +24,13 @@ int NDL_PollEvent(char *buf, int len) { return read(3, buf, len); }
 void NDL_OpenCanvas(int *w, int *h) {
   char buf[64];
   if (*w == 0 && *h == 0) {
-    printf("0\n");
     read(FD_PROC_DISPINFO, buf, sizeof(buf));
     close(FD_PROC_DISPINFO);
     sscanf(buf, "%d %d", &screen_w, &screen_h);
-    printf("1\n");
   } else {
     screen_w = *w;
     screen_h = *h;
-    printf("%d %d\n", &screen_h, &screen_w);
   }
-  printf("3\n");
   int len = sprintf(buf, "%d %d", screen_w, screen_h);
   // let NWM resize the window and create the frame buffer
   write(FD_DEV_FBCTL, buf, len);
