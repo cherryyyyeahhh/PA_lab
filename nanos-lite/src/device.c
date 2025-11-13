@@ -9,7 +9,7 @@
 #define NAME(key) [AM_KEY_##key] = #key,
 
 static int screen_w = 0;
-static int screen_h = 0; // 目前先不管画布大小
+static int screen_h = 0;
 
 static const char *keyname[256]
     __attribute__((used)) = {[AM_KEY_NONE] = "NONE", AM_KEYS(NAME)};
@@ -53,10 +53,11 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T config = io_read(AM_GPU_CONFIG);
   char temp[64];
   sprintf(temp, "%d %d", config.width, config.height);
-  for (int i = 0; i < len; i++) {
+  int i = 0;
+  for (; i < len; i++) {
     ((char *)buf)[i] = temp[i];
   }
-  return 0;
+  return i;
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
@@ -66,7 +67,8 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   int x = offset % screen_w;
   int y = offset / screen_w;
   int count = len;
-  for (int i = 0; i < count; i++) {
+  int i = 0;
+  for (; i < count; i++) {
     io_write(AM_GPU_FBDRAW, x_ + x, y_ + y, &(((uint32_t *)buf)[i]), 1, 1,
              false);
     x++;
@@ -74,7 +76,7 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
     x = x % screen_w;
   }
   io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
-  return 0;
+  return i;
 }
 
 size_t fbctl_write(const void *buf, size_t offset, size_t len) {
