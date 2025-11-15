@@ -6,8 +6,8 @@
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
                      SDL_Rect *dstrect) {
   assert(dst && src);
+  printf("SDL_BlitSurface called\n");
   assert(dst->format->BitsPerPixel == src->format->BitsPerPixel);
-  /*
   int height, width, sx, sy;
   if (srcrect == NULL) {
     height = src->h;
@@ -32,49 +32,12 @@ void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
           *((uint32_t *)src->pixels + (sy + i) * src->w + sx + j);
     }
   }
-  */
-  if (srcrect == NULL && dstrect == NULL) {
-    memcpy(dst->pixels, src->pixels, src->h * src->w * sizeof(uint32_t));
-  } else {
-    int height, width, sx, sy, dx, dy;
-    if (srcrect == NULL) {
-      height = src->h;
-      width = src->w;
-      sx = 0;
-      sy = 0;
-    } else {
-      height = srcrect->h;
-      width = srcrect->w;
-      sx = srcrect->x;
-      sy = srcrect->y;
-    }
-    if (dstrect == NULL) {
-      dx = 0;
-      dy = 0;
-    } else {
-      dx = dstrect->x;
-      dy = dstrect->y;
-    }
-    for (int h = 0; h < height; h++) {
-      for (int w = 0; w < width; w++) {
-        *((uint32_t *)dst->pixels + (dy + h) * dst->w + (dx + w)) =
-            *((uint32_t *)src->pixels + (sy + h) * src->w + (sx + w));
-      }
-    }
-  }
 }
 
 void SDL_FillRect(SDL_Surface *dst, SDL_Rect *dstrect, uint32_t color) {}
 
 void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
-  // NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
-  if (x == 0 && y == 0 && w == 0 && h == 0) {
-    NDL_DrawRect((uint32_t *)s->pixels, 0, 0, 0, 0);
-  } else {
-    for (int i = y; i < y + h; i++) {
-      NDL_DrawRect((uint32_t *)s->pixels + y * w + x, x, i, w, 1);
-    }
-  }
+  NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
 }
 
 // APIs below are already implemented.
