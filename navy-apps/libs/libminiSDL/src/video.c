@@ -3,19 +3,6 @@
 #include <sdl-video.h>
 #include <stdlib.h>
 #include <string.h>
-/*
-struct SDL_Surface
-{
-    SDL_SurfaceFlags flags;
-    SDL_PixelFormat format;
-    int w;
-    int h;
-    int pitch;
-    void *pixels;
-    int refcount;
-    void *reserved;
-};
-*/
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
                      SDL_Rect *dstrect) {
   assert(dst && src);
@@ -49,7 +36,14 @@ void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
 void SDL_FillRect(SDL_Surface *dst, SDL_Rect *dstrect, uint32_t color) {}
 
 void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
-  NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
+  // NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
+  if (x == 0 && y == 0 && w == 0 && h == 0) {
+    NDL_DrawRect((uint32_t *)s->pixels, 0, 0, 0, 0);
+  } else {
+    for (int i = y; i < y + h; i++) {
+      NDL_DrawRect((uint32_t *)s->pixels + y * w + x, x, i, w, 1);
+    }
+  }
 }
 
 // APIs below are already implemented.
