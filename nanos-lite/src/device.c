@@ -48,7 +48,6 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     return len;
   }
 }
-
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T config = io_read(AM_GPU_CONFIG);
   char temp[64];
