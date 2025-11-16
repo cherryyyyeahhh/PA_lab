@@ -36,15 +36,12 @@ void NDL_OpenCanvas(int *w, int *h) {
   int len = sprintf(buf, "%d %d", screen_w, screen_h);
   // let NWM resize the window and create the frame buffer
   write(FD_DEV_FBCTL, buf, len);
-
   while (1) {
     // 3 = evtdev
     int nread = read(3, buf, sizeof(buf) - 1);
-    printf("1");
     if (nread <= 0)
       continue;
     buf[nread] = '\0';
-
     if (strcmp(buf, "mmap ok") == 0)
       break;
   }

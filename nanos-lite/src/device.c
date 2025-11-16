@@ -33,7 +33,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     } else {
       sprintf((char *)buf, "ku %s\n", keyname[ev.keycode]);
     }
-    return 1;
+    return l1 + 4;
   } else {
     size_t l2 = len - 4;
     char real_name[l2];
@@ -45,7 +45,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     } else {
       sprintf((char *)buf, "ku %s\n", real_name);
     }
-    return 1;
+    return len;
   }
 }
 
