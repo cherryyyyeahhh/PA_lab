@@ -6,11 +6,12 @@
 
 int main() {
   NDL_Init(0);
-  int w, h, w1, h1;
+  int w, h;
   void *bmp = BMP_Load("/share/pictures/projectn.bmp", &w, &h);
   assert(bmp);
-  NDL_OpenCanvas(&w1, &h1);
-  NDL_DrawRect(bmp, 0, 0, w1, h1);
+  NDL_OpenCanvas(&w, &h);
+  NDL_DrawRect(bmp, 0, 0, w, h);
+  printf("1\n");
   free(bmp);
   NDL_Quit();
   printf("Test ends! Spinning...\n");
