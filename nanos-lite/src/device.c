@@ -54,7 +54,7 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   char temp[64];
   sprintf(temp, "%d %d", config.width, config.height);
   int i = 0;
-  for (; i < len; i++) {
+  for (; i < len && temp[i] != '\0'; i++) {
     ((char *)buf)[i] = temp[i];
   }
   return i;
