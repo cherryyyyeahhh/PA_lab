@@ -14,20 +14,17 @@ void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
     width = src->w;
     sx = 0;
     sy = 0;
-    printf("1\n");
   } else {
     height = srcrect->h;
     width = srcrect->w;
     sx = srcrect->x;
     sy = srcrect->y;
-    printf("2\n");
   }
   int dx = 0;
   int dy = 0;
   if (dstrect != NULL) {
     dx = dstrect->x;
     dy = dstrect->y;
-    printf("3\n");
   }
   for (int i = 0; i < height; i++) {
     for (int j = 0; j < width; j++) {

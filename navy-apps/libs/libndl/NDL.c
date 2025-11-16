@@ -27,6 +27,8 @@ void NDL_OpenCanvas(int *w, int *h) {
     read(FD_PROC_DISPINFO, buf, sizeof(buf));
     close(FD_PROC_DISPINFO);
     sscanf(buf, "%d %d", &screen_w, &screen_h);
+    *w = screen_w;
+    *h = screen_h;
   } else {
     screen_w = *w;
     screen_h = *h;
