@@ -29,16 +29,13 @@ void NDL_OpenCanvas(int *w, int *h) {
     sscanf(buf, "%d %d", &screen_w, &screen_h);
     *w = screen_w;
     *h = screen_h;
-    printf("1\n");
   } else {
     screen_w = *w;
     screen_h = *h;
-    printf("2\n");
   }
   int len = sprintf(buf, "%d %d", screen_w, screen_h);
   // let NWM resize the window and create the frame buffer
   write(FD_DEV_FBCTL, buf, len);
-  printf("3\n");
   /*
   while (1) {
     // 3 = evtdev
