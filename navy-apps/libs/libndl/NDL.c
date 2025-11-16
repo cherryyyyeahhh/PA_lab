@@ -43,6 +43,7 @@ void NDL_OpenCanvas(int *w, int *h) {
     if (nread <= 0)
       continue;
     buf[nread] = '\0';
+    printf("1");
     if (strcmp(buf, "mmap ok") == 0)
       break;
   }
