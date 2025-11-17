@@ -25,7 +25,7 @@ void init_proc() {
 
   // load program here
   // naive_uload(NULL, "/bin/nterm");
-  naive_uload(NULL, "/bin/coremark");
+  naive_uload(NULL, "/bin/fceux");
 }
 
 Context *schedule(Context *prev) { return NULL; }
