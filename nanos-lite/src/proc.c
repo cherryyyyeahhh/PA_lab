@@ -24,8 +24,7 @@ void init_proc() {
   Log("Initializing processes...");
 
   // load program here
-  // naive_uload(NULL, "/bin/nterm");
-  naive_uload(NULL, "/share/games/nes/f1.nes");
+  naive_uload(NULL, "/bin/nslider");
 }
 
 Context *schedule(Context *prev) { return NULL; }
