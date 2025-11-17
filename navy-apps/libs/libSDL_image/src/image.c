@@ -1,7 +1,4 @@
-#include <assert.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <unistd.h>
 
 #define SDL_malloc malloc
 #define SDL_free free
