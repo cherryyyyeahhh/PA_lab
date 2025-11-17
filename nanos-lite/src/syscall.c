@@ -13,6 +13,8 @@ static size_t sys_read(int fd, void *buf, size_t len);
 static size_t sys_close(int fd);
 static size_t sys_lseek(int fd, size_t offset, int whence);
 static int sys_gettimeofday(struct timeval *tv);
+static int sys_ioe_read(int reg, void *buf);
+static int sys_ioe_write(int reg, void *buf);
 
 void strace_printf(int a0, int a1, int a2, int a3, Context *c);
 
@@ -52,6 +54,12 @@ void do_syscall(Context *c) {
   case SYS_gettimeofday:
     c->GPRx = sys_gettimeofday((struct timeval *)a[1]);
     break;
+  case SYS_ioe_read:
+    c->GPRx = sys_ioe_read(a[1], (void *)a[2]);
+    break;
+  case SYS_ioe_write:
+    c->GPRx = sys_ioe_write(a[1], (void *)a[2]);
+    break;
   default:
     panic("Unhandled syscall ID = %d", a[0]);
     break;
@@ -74,6 +82,14 @@ static int sys_gettimeofday(struct timeval *restrict tv) {
   uint64_t time = io_read(AM_TIMER_UPTIME).us;
   tv->tv_sec = time / 1000000;
   tv->tv_usec = time % 1000000;
+  return 0;
+}
+static int sys_ioe_read(int reg, void *buf) {
+  ioe_read(reg, buf);
+  return 0;
+}
+static int sys_ioe_write(int reg, void *buf) {
+  ioe_write(reg, buf);
   return 0;
 }
 static size_t sys_close(int fd) { return fs_close(fd); }
