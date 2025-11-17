@@ -25,7 +25,7 @@ void init_proc() {
 
   // load program here
   // naive_uload(NULL, "/bin/nterm");
-  naive_uload(NULL, "/bin/fceux");
+  naive_uload(NULL, "/share/games/nes/f1.nes");
 }
 
 Context *schedule(Context *prev) { return NULL; }
