@@ -88,6 +88,12 @@ size_t fbctl_write(const void *buf, size_t offset, size_t len) {
   }
   return i;
 }
+
+void init_device() {
+  Log("Initializing devices...");
+  ioe_init();
+}
+/* 未实现的音频相关函数
 size_t sbctl_write(const void *buf, size_t offset, size_t len) {
   if (len < 12)
     return 0;
@@ -106,8 +112,4 @@ size_t sb_write(const void *buf, size_t offset, size_t len) {
   audio_buf.end = (void *)buf + len;
   io_write(AM_AUDIO_PLAY, audio_buf);
   return len;
-}
-void init_device() {
-  Log("Initializing devices...");
-  ioe_init();
-}
+}*/

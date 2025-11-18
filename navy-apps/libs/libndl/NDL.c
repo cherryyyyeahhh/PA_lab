@@ -12,8 +12,8 @@ static int screen_w = 0, screen_h = 0;
 #define FD_DEV_FBCTL 4
 #define FD_DEV_DB 5
 #define FD_PROC_DISPINFO 6
-#define FD_DEV_SBCTL 7
-#define FD_DEV_SB 8
+// #define FD_DEV_SBCTL 7
+// #define FD_DEV_SB 8
 
 uint32_t NDL_GetTicks() {
   struct timeval t;
@@ -61,18 +61,24 @@ void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
 }
 
 void NDL_OpenAudio(int freq, int channels, int samples) {
-  uint32_t buf[3];
+  /*uint32_t buf[3];
   buf[0] = freq;
   buf[1] = channels;
   buf[2] = samples;
-  write(FD_DEV_SBCTL, buf, sizeof(buf));
+  write(FD_DEV_SBCTL, buf, sizeof(buf));*/
 }
 
 void NDL_CloseAudio() {}
 
-int NDL_PlayAudio(void *buf, int len) { return write(FD_DEV_SB, buf, len); }
+int NDL_PlayAudio(void *buf, int len) {
+  return 0;
+  // write(FD_DEV_SB, buf, len);
+}
 
-int NDL_QueryAudio() { return read(FD_DEV_SBCTL, NULL, 0); }
+int NDL_QueryAudio() {
+  return 0;
+  // read(FD_DEV_SBCTL, NULL, 0);
+}
 
 int NDL_Init(uint32_t flags) {
   if (getenv("NWM_APP")) {

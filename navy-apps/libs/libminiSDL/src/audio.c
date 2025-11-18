@@ -1,7 +1,7 @@
 #include <NDL.h>
 #include <SDL.h>
-#include <stdint.h>
 /*
+#include <stdint.h>
 static void (*callback)(void *userdata, uint8_t *stream, int len) = NULL;
 static uint32_t length_needed = 0;
 static int16_t *buf = NULL;
