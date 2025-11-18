@@ -68,13 +68,12 @@ void init_fs() {
   int i = 0;
   int w = 0;
   int h = 0;
-  const char *p = buf;
-  for (; p[i] != ' '; i++) {
-    w = w * 10 + p[i] - '0';
+  for (; buf[i] != ' '; i++) {
+    w = w * 10 + buf[i] - '0';
   }
   i++;
-  for (; i < 64 && p[i] != '\0'; i++) {
-    h = h * 10 + p[i] - '0';
+  for (; buf[i] != '\0'; i++) {
+    h = h * 10 + buf[i] - '0';
   }
   file_table[FD_DEV_FB].size = w * h * 4;
 }
@@ -82,6 +81,7 @@ void init_fs() {
 int fs_open(const char *pathname, int flags, int mode) {
   for (size_t i = 0; i < sizeof(file_table) / sizeof(Finfo); i++) {
     if (strcmp(pathname, file_table[i].name) == 0) {
+      file_table[i].open_offset = 0;
       return i;
     }
   }
@@ -107,7 +107,9 @@ size_t fs_write(int fd, const void *buf, size_t len) {
   if (f->write != NULL) {
     return f->write(buf, f->open_offset, len);
   }
-
+  if (f->size - f->open_offset == 0) {
+    return 0;
+  }
   size_t write_len =
       (f->open_offset + len > f->size) ? (f->size - f->open_offset) : len;
   size_t offset = f->disk_offset + f->open_offset;
@@ -118,7 +120,7 @@ size_t fs_write(int fd, const void *buf, size_t len) {
 
 size_t fs_lseek(int fd, size_t offset, int whence) {
   Finfo *f = &file_table[fd];
-  size_t new_offset;
+  size_t new_offset = 0;
   switch (whence) {
   case SEEK_SET:
     new_offset = offset;
