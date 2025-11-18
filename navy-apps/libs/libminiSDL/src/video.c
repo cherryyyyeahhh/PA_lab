@@ -121,6 +121,7 @@ void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
     // }
     NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
     assert(1);
+    assert(0);
   }
 }
 
