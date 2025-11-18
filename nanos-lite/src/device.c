@@ -58,7 +58,6 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   }
   return i;
 }
-
 size_t fb_write(const void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T c = io_read(AM_GPU_CONFIG);
   int x_ = (c.width - screen_w) / 2;
@@ -77,7 +76,6 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
   return i;
 }
-
 size_t fbctl_write(const void *buf, size_t offset, size_t len) {
   int i = 0;
   const char *p = buf;
@@ -89,6 +87,25 @@ size_t fbctl_write(const void *buf, size_t offset, size_t len) {
     screen_h = screen_h * 10 + p[i] - '0';
   }
   return i;
+}
+size_t sbctl_write(const void *buf, size_t offset, size_t len) {
+  if (len < 12)
+    return 0;
+  uint32_t freq = *((uint32_t *)buf + 0);
+  uint32_t channels = *((uint32_t *)buf + 1);
+  uint32_t samples = *((uint32_t *)buf + 2);
+  io_write(AM_AUDIO_CTRL, freq, channels, samples);
+  return 12;
+}
+size_t sbctl_read(void *buf, size_t offset, size_t len) {
+  return io_read(AM_AUDIO_CONFIG).bufsize - io_read(AM_AUDIO_STATUS).count;
+}
+size_t sb_write(const void *buf, size_t offset, size_t len) {
+  Area audio_buf;
+  audio_buf.start = (void *)buf;
+  audio_buf.end = (void *)buf + len;
+  io_write(AM_AUDIO_PLAY, audio_buf);
+  return len;
 }
 void init_device() {
   Log("Initializing devices...");

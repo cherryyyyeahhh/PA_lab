@@ -8,6 +8,8 @@
 
 static const char *keyname[] = {"NONE", _KEYS(keyname)};
 
+extern void CallbackHelper();
+
 int SDL_PushEvent(SDL_Event *ev) { return 0; }
 
 int SDL_PollEvent(SDL_Event *event) {
@@ -30,6 +32,7 @@ int SDL_PollEvent(SDL_Event *event) {
       return 1;
     }
   }
+  CallbackHelper();
   return 0;
 }
 
@@ -54,6 +57,7 @@ int SDL_WaitEvent(SDL_Event *event) {
       }
     }
   }
+  CallbackHelper();
 }
 
 int SDL_PeepEvents(SDL_Event *ev, int numevents, int action, uint32_t mask) {
