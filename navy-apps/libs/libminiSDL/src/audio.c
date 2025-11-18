@@ -1,13 +1,12 @@
 #include <NDL.h>
 #include <SDL.h>
 #include <stdint.h>
-
+/*
 static void (*callback)(void *userdata, uint8_t *stream, int len) = NULL;
 static uint32_t length_needed = 0;
 static int16_t *buf = NULL;
 static uint32_t start_time = 0;
 static uint32_t time = 0;
-
 void CallbackHelper() {
   uint32_t current_time = NDL_GetTicks();
   if (current_time - start_time < time) {
@@ -20,7 +19,7 @@ void CallbackHelper() {
       NDL_PlayAudio(buf, length_needed);
     }
   }
-}
+}*/
 
 int SDL_OpenAudio(SDL_AudioSpec *desired, SDL_AudioSpec *obtained) {
   /*NDL_OpenAudio(desired->freq, desired->channels, desired->samples);
