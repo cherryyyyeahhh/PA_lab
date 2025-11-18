@@ -23,7 +23,7 @@ void CallbackHelper() {
 }
 
 int SDL_OpenAudio(SDL_AudioSpec *desired, SDL_AudioSpec *obtained) {
-  NDL_OpenAudio(desired->freq, desired->channels, desired->samples);
+  /*NDL_OpenAudio(desired->freq, desired->channels, desired->samples);
   time = desired->samples * 1000 / desired->freq;
   start_time = NDL_GetTicks();
   obtained->freq = desired->freq;
@@ -31,13 +31,13 @@ int SDL_OpenAudio(SDL_AudioSpec *desired, SDL_AudioSpec *obtained) {
   obtained->samples = desired->samples;
   callback = desired->callback;
   length_needed = desired->samples * desired->channels * sizeof(int16_t);
-  buf = malloc(length_needed);
+  buf = malloc(length_needed);*/
   return 0;
 }
 
 void SDL_CloseAudio() {
-  length_needed = 0;
-  free(buf);
+  /*length_needed = 0;
+  free(buf);*/
 }
 
 void SDL_PauseAudio(int pause_on) {}
