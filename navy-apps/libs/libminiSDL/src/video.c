@@ -4,8 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern void CallbackHelper();
-
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
                      SDL_Rect *dstrect) {
   assert(dst && src);
@@ -36,7 +34,6 @@ void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
     }
   }
   // printf("SDL_BlitSurface finished\n");
-  CallbackHelper();
 }
 
 void SDL_FillRect(SDL_Surface *dst, SDL_Rect *dstrect, uint32_t color) {
@@ -52,7 +49,6 @@ void SDL_FillRect(SDL_Surface *dst, SDL_Rect *dstrect, uint32_t color) {
       }
     }
   }
-  CallbackHelper();
 }
 
 void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
@@ -64,7 +60,6 @@ void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
   }
   NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
   // printf("SDL_UpdateRect finished\n");
-  CallbackHelper();
 }
 
 // APIs below are already implemented.
