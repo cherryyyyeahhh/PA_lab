@@ -120,7 +120,7 @@ void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
     //   NDL_DrawRect((uint32_t *)s->pixels + y * w + x, x, i, w, 1);
     // }
     NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
-    printf("aaa");
+    assert(0);
   }
 }
 
@@ -181,9 +181,6 @@ SDL_Surface *SDL_CreateRGBSurface(uint32_t flags, int width, int height,
   s->w = width;
   s->h = height;
   s->pitch = width * depth / 8;
-  printf("pitch = %d\n", s->pitch);
-  printf("width = %d, depth = %d\n", width, depth);
-  printf("bytePerPixel = %d\n", s->format->BytesPerPixel);
   assert(s->pitch == width * s->format->BytesPerPixel);
 
   if (!(flags & SDL_PREALLOC)) {
