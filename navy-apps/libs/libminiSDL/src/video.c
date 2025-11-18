@@ -3,7 +3,7 @@
 #include <sdl-video.h>
 #include <stdlib.h>
 #include <string.h>
-
+/*
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
                      SDL_Rect *dstrect) {
   assert(dst && src);
@@ -60,8 +60,8 @@ void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
   NDL_DrawRect((uint32_t *)s->pixels + s->w * y + x, x, y, w, h);
   // printf("SDL_UpdateRect finished\n");
 }
+*/
 
-/*
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst,
                      SDL_Rect *dstrect) {
   assert(dst && src);
@@ -120,7 +120,7 @@ void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
       NDL_DrawRect((uint32_t *)s->pixels + y * w + x, x, i, w, 1);
     }
   }
-}*/
+}
 
 // APIs below are already implemented.
 
@@ -179,11 +179,11 @@ SDL_Surface *SDL_CreateRGBSurface(uint32_t flags, int width, int height,
   s->w = width;
   s->h = height;
   s->pitch = width * depth / 8;
-  // assert(s->pitch == width * s->format->BytesPerPixel);
+  assert(s->pitch == width * s->format->BytesPerPixel);
 
   if (!(flags & SDL_PREALLOC)) {
     s->pixels = malloc(s->pitch * height);
-    // assert(s->pixels);
+    assert(s->pixels);
   }
 
   return s;
