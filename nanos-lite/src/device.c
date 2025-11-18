@@ -10,6 +10,7 @@
 
 static int screen_w = 0;
 static int screen_h = 0;
+static int canvas_ready = 0;
 
 static const char *keyname[256]
     __attribute__((used)) = {[AM_KEY_NONE] = "NONE", AM_KEYS(NAME)};
@@ -23,6 +24,15 @@ size_t serial_write(const void *buf, size_t offset, size_t len) {
   return ret;
 }
 size_t events_read(void *buf, size_t offset, size_t len) {
+  if (canvas_ready) {
+    const char *s = "mmap ok";
+    size_t l = strlen(s);
+    size_t p = 0;
+    for (; p < l && p <= len; p++)
+      ((char *)buf)[p] = s[p];
+    canvas_ready = false;
+    return p;
+  }
   AM_INPUT_KEYBRD_T ev = io_read(AM_INPUT_KEYBRD);
   if (ev.keycode == 0)
     return 0;
@@ -86,6 +96,7 @@ size_t fbctl_write(const void *buf, size_t offset, size_t len) {
   for (; i < len && p[i] != '\0'; i++) {
     screen_h = screen_h * 10 + p[i] - '0';
   }
+  canvas_ready = 1;
   return i;
 }
 
