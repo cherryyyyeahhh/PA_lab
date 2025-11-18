@@ -79,7 +79,6 @@ int SDL_PollEvent(SDL_Event *event) {
       }
     }
   }
-  CallbackHelper();
   return 1;
 }
 
