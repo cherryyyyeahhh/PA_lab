@@ -172,8 +172,8 @@ SDL_Surface *SDL_CreateRGBSurface(uint32_t flags, int width, int height,
   s->w = width;
   s->h = height;
   s->pitch = width * depth / 8;
-  printf("%d\n", s->pitch);
-  printf("%d\n", s->format->BytesPerPixel);
+  printf("a1 = %d\n", s->pitch);
+  printf("a2 = %d\n", width * s->format->BytesPerPixel);
   assert(s->pitch == width * s->format->BytesPerPixel);
 
   if (!(flags & SDL_PREALLOC)) {
