@@ -1,4 +1,5 @@
 #include "syscall.h"
+#include "proc.h"
 #include <common_2.h>
 #include <fs.h>
 #include <stdint.h>
@@ -15,6 +16,7 @@ static size_t sys_lseek(int fd, size_t offset, int whence);
 static int sys_gettimeofday(struct timeval *tv);
 static int sys_ioe_read(int reg, void *buf);
 static int sys_ioe_write(int reg, void *buf);
+static int sys_execve(const char *path, char *const argv[], char *const envp[]);
 
 void strace_printf(int a0, int a1, int a2, int a3, Context *c);
 
@@ -60,6 +62,9 @@ void do_syscall(Context *c) {
   case SYS_ioe_write:
     c->GPRx = sys_ioe_write(a[1], (void *)a[2]);
     break;
+  case SYS_execve:
+    c->GPRx = sys_execve((const char *)a[1], NULL, NULL);
+    break;
   default:
     panic("Unhandled syscall ID = %d", a[0]);
     break;
@@ -92,6 +97,12 @@ static int sys_ioe_write(int reg, void *buf) {
   ioe_write(reg, buf);
   return 0;
 }
+static int sys_execve(const char *path, char *const argv[],
+                      char *const envp[]) {
+  naive_uload(NULL, path);
+  return 0;
+}
+
 static size_t sys_close(int fd) { return fs_close(fd); }
 static int sys_brk() { return 0; }
 void strace_printf(int a0, int a1, int a2, int a3, Context *c) {
