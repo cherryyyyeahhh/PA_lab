@@ -25,7 +25,7 @@ void init_proc() {
 
   // load program here
   // naive_uload(NULL, "/bin/bmp-test");
-  naive_uload(NULL, "/bin/161220016");
+  naive_uload(NULL, "/bin/menu");
 }
 
 Context *schedule(Context *prev) { return NULL; }
