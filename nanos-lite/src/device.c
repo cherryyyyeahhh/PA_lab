@@ -44,15 +44,15 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   if (ev.keycode == 0)
     return 0;
   size_t l1 = strlen(keyname[ev.keycode]);
-  if (len >= l1 + 4) {
+  if (len >= l1 + 3) {
     if (ev.keydown) {
-      sprintf((char *)buf, "kd %s\n", keyname[ev.keycode]);
+      sprintf((char *)buf, "kd %s", keyname[ev.keycode]);
     } else {
-      sprintf((char *)buf, "ku %s\n", keyname[ev.keycode]);
+      sprintf((char *)buf, "ku %s", keyname[ev.keycode]);
     }
-    return l1 + 4;
+    return l1 + 3;
   } else {
-    size_t l2 = len - 4;
+    size_t l2 = len - 3;
     char real_name[l2];
     for (size_t i = 0; i < l2; i++) {
       real_name[i] = keyname[ev.keycode][i];
@@ -141,7 +141,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     ((char *)buf)[p++] = 0;
 
   return p;
-}
+} // todo
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T config = io_read(AM_GPU_CONFIG);
@@ -167,7 +167,7 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   }
   io_write(AM_GPU_FBDRAW, 0, 0, NULL, 0, 0, true);
   return i * 4;
-}
+} // todo
 
 size_t fbctl_write(const void *buf, size_t offset, size_t len) {
   int width = 0;
