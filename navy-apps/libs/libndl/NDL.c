@@ -22,7 +22,7 @@ uint32_t NDL_GetTicks() {
 }
 
 int NDL_PollEvent(char *buf, int len) { return read(3, buf, len); }
-/*
+
 void NDL_OpenCanvas(int *w, int *h) {
   char buf[64];
   if (*w == 0 && *h == 0) {
@@ -49,6 +49,7 @@ void NDL_OpenCanvas(int *w, int *h) {
   }
   close(FD_DEV_FBCTL);
 }
+/*
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   for (int i = 0; i < h; i++) {
     int offset = screen_w * (y + i) + x;
@@ -58,32 +59,6 @@ void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   }
 }
 */
-
-void NDL_OpenCanvas(int *w, int *h) {
-  char buf[64];
-  if (*w == 0 && *h == 0) {
-    read(FD_PROC_DISPINFO, buf, sizeof(buf));
-    close(FD_PROC_DISPINFO);
-    sscanf(buf, "%d %d", &screen_w, &screen_h);
-    *w = screen_w;
-    *h = screen_h;
-  } else {
-    screen_w = *w;
-    screen_h = *h;
-  }
-  int len = sprintf(buf, "%d %d", screen_w, screen_h);
-  // let NWM resize the window and create the frame buffer
-  write(FD_DEV_FBCTL, buf, len);
-  while (1) {
-    int nread = read(3, buf, sizeof(buf) - 1);
-    if (nread <= 0)
-      continue;
-    buf[nread] = '\0';
-    if (strcmp(buf, "mmap ok") == 0)
-      break;
-  }
-  close(FD_DEV_FBCTL);
-}
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   if (x == 0 && y == 0 && w == 0 && h == 0) {
