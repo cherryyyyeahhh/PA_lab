@@ -49,24 +49,14 @@ void NDL_OpenCanvas(int *w, int *h) {
   }
   close(FD_DEV_FBCTL);
 }
-/*
-void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
-  for (int i = 0; i < h; i++) {
-    int offset = screen_w * (y + i) + x;
-    lseek(FD_DEV_DB, offset, SEEK_SET);
-    write(FD_DEV_DB, pixels, w);
-    pixels += w;
-  }
-}
-*/
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   if (x == 0 && y == 0 && w == 0 && h == 0) {
     write(5, pixels, screen_w * screen_h);
   } else {
     printf("else");
-    for (int x_ = 0; x_ < h; x_++) {
-      int offset = ((x + x_) * screen_w + y);
+    for (int i = 0; i < h; i++) {
+      int offset = ((x + i) * screen_w + y);
       lseek(5, offset, SEEK_SET);
       write(5, pixels, w);
       pixels += w;
