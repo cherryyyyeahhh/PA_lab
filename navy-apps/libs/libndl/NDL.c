@@ -62,12 +62,14 @@ void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   if (x == 0 && y == 0 && w == 0 && h == 0) {
-    write(5, pixels, screen_w * screen_h * 4);
+    printf("0 0 0 0");
+    write(5, pixels, screen_w * screen_h);
   } else {
+    printf("else");
     for (int x_ = 0; x_ < h; x_++) {
-      int offset = ((x + x_) * screen_w + y) * 4;
+      int offset = ((x + x_) * screen_w + y);
       lseek(5, offset, SEEK_SET);
-      write(5, pixels, w * 4);
+      write(5, pixels, w);
       pixels += w;
     }
   }
