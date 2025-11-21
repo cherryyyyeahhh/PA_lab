@@ -29,8 +29,9 @@ size_t serial_write(const void *buf, size_t offset, size_t len) {
   }
   return ret;
 }
-/*
+
 size_t events_read(void *buf, size_t offset, size_t len) {
+  printf("111\n");
   if (canvas_ready) {
     const char *s = "mmap ok";
     size_t l = strlen(s);
@@ -65,6 +66,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     return len;
   }
 }
+/*
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T config = io_read(AM_GPU_CONFIG);
   char temp[64];
@@ -107,7 +109,7 @@ size_t fbctl_write(const void *buf, size_t offset, size_t len) {
   return i;
 }
 */
-size_t events_read(void *buf, size_t offset, size_t len) {
+/*size_t events_read(void *buf, size_t offset, size_t len) {
   if (canvas_ready) {
     const char *s = "mmap ok";
     size_t l = strlen(s);
@@ -141,7 +143,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     ((char *)buf)[p++] = 0;
 
   return p;
-} // todo
+} // todo*/
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   AM_GPU_CONFIG_T config = io_read(AM_GPU_CONFIG);
