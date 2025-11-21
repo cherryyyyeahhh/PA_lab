@@ -11,6 +11,7 @@ static const char *keyname[] = {"NONE", _KEYS(keyname)};
 int SDL_PushEvent(SDL_Event *ev) { return 0; }
 
 int SDL_PollEvent(SDL_Event *event) {
+  printf("Called SDL_PollEvent\n");
   char buf[64];
   char type[32], arg[32];
   int ret = NDL_PollEvent(buf, sizeof(buf));
@@ -29,7 +30,6 @@ int SDL_PollEvent(SDL_Event *event) {
   for (int i = 0; i < sizeof(keyname) / sizeof(keyname[0]); i++) {
     if (strcmp(arg, keyname[i]) == 0) {
       event->key.keysym.sym = i;
-      printf("Yes\n");
       return 1;
     }
   }
