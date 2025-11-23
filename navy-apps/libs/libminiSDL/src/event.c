@@ -11,7 +11,6 @@ static const char *keyname[] = {"NONE", _KEYS(keyname)};
 int SDL_PushEvent(SDL_Event *ev) { return 0; }
 
 int SDL_PollEvent(SDL_Event *event) {
-  printf("Called SDL_PollEvent\n");
   char buf[64];
   char type[32], arg[32];
   int ret = NDL_PollEvent(buf, sizeof(buf));
@@ -34,7 +33,7 @@ int SDL_PollEvent(SDL_Event *event) {
     }
   }
   return 0;
-}
+} // maybe wrong
 
 int SDL_WaitEvent(SDL_Event *event) {
   while (1) {
