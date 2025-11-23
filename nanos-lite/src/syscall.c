@@ -29,7 +29,7 @@ void do_syscall(Context *c) {
   // strace_printf(a[0], a[1], a[2], a[3], c);
   switch (a[0]) {
   case SYS_exit:
-    halt(a[0]);
+    naive_uload(NULL, "/bin/menu");
     break;
   case SYS_yield:
     yield();
