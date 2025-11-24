@@ -45,17 +45,16 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   memset(c, 0, sizeof(Context));
   c->mepc = (uintptr_t)entry - 4;
   c->mstatus = 0x1800;
-  // printf("kcontext mepc: %p\n", c->mepc);
   return c;
 }
 
 void yield() {
+  printf("yield called\n");
 #ifdef __riscv_e
   asm volatile("li a5, -1; ecall");
 #else
   asm volatile("li a7, -1; ecall");
 #endif
-  printf("yield called\n");
 }
 
 bool ienabled() { return false; }
