@@ -44,6 +44,7 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   Context *c = (Context *)(kstack.end - sizeof(Context));
   memset(c, 0, sizeof(Context));
   c->mepc = (uintptr_t)entry - 4;
+  c->mstatus = 0x1800;
   printf("kcontext mepc: %p\n", c->mepc);
   return c;
 }
