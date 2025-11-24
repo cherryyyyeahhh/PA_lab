@@ -53,6 +53,7 @@ void yield() {
 #else
   asm volatile("li a7, -1; ecall");
 #endif
+  printf("yield called\n");
 }
 
 bool ienabled() { return false; }
