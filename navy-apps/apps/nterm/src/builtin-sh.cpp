@@ -1,7 +1,7 @@
+#include <SDL.h>
 #include <nterm.h>
 #include <stdarg.h>
 #include <unistd.h>
-#include <SDL.h>
 
 char handle_key(SDL_Event *ev);
 
@@ -18,11 +18,23 @@ static void sh_banner() {
   sh_printf("Built-in Shell in NTerm (NJU Terminal)\n\n");
 }
 
-static void sh_prompt() {
-  sh_printf("sh> ");
-}
+static void sh_prompt() { sh_printf("sh> "); }
 
 static void sh_handle_cmd(const char *cmd) {
+  if (cmd == nullptr || cmd[0] == '\0')
+    return;
+  // 这里简单去掉换行
+  char prog[128];
+  strncpy(prog, cmd, sizeof(prog));
+  prog[sizeof(prog) - 1] = '\0';
+  if (prog[strlen(prog) - 1] == '\n') {
+    prog[strlen(prog) - 1] = '\0';
+  }
+  if (strcmp(prog, "exit") == 0) {
+    sh_printf("Bye!\n");
+    exit(0);
+  }
+  execve(prog, NULL, NULL);
 }
 
 void builtin_sh_run() {

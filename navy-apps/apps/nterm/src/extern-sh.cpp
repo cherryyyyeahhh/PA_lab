@@ -1,5 +1,5 @@
-#include <nterm.h>
 #include <fcntl.h>
+#include <nterm.h>
 #include <unistd.h>
 
 static int read_fd, write_fd, nterm_to_app[2], app_to_nterm[2]; // file desc
@@ -16,17 +16,14 @@ static void poll_terminal() {
 
 static void fork_child(const char *nterm_proc) {
   const char *argv[] = {
-    nterm_proc,
-    NULL,
+      nterm_proc,
+      NULL,
   };
-  char env_lines[32]; sprintf(env_lines, "LINES=%d", H);
-  char env_columns[32]; sprintf(env_columns, "COLUMNS=%d", W);
-  const char *envp[] = {
-    env_lines,
-    env_columns,
-    "TERM=ansi",
-    NULL
-  };
+  char env_lines[32];
+  sprintf(env_lines, "LINES=%d", H);
+  char env_columns[32];
+  sprintf(env_columns, "COLUMNS=%d", W);
+  const char *envp[] = {env_lines, env_columns, "TERM=ansi", NULL};
 
   assert(0 == pipe(nterm_to_app));
   assert(0 == pipe(app_to_nterm));
@@ -44,11 +41,15 @@ static void fork_child(const char *nterm_proc) {
 
   pid_t p = vfork();
   if (p == 0) {
-    execve(argv[0], (char**)argv, (char**)envp);
+    execve(argv[0], (char **)argv, (char **)envp);
     assert(0);
   } else {
-    dup2(stdin_fd, 0); dup2(stdout_fd, 1); dup2(stderr_fd, 2);
-    close(stdin_fd); close(stdout_fd); close(stderr_fd);
+    dup2(stdin_fd, 0);
+    dup2(stdout_fd, 1);
+    dup2(stderr_fd, 2);
+    close(stdin_fd);
+    close(stdout_fd);
+    close(stderr_fd);
   }
 }
 
@@ -61,8 +62,9 @@ void extern_app_run(const char *app_path) {
     poll_terminal();
     char buf[256], *p = buf, ch;
     while ((ch = getc(stdin)) != -1) {
-      *p ++ = ch;
-      if (ch == '\n') break;
+      *p++ = ch;
+      if (ch == '\n')
+        break;
     }
     *p = '\0';
 
