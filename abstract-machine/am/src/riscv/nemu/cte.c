@@ -21,6 +21,7 @@ Context *__am_irq_handle(Context *c) {
       break;
     }
     c = user_handler(ev, c);
+    printf("scheduled\n");
     assert(c != NULL);
   }
 
