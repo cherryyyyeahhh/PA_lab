@@ -1,5 +1,6 @@
+#include "am.h"
+#include "common_2.h"
 #include <proc.h>
-
 #define MAX_NR_PROC 4
 
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
@@ -17,8 +18,7 @@ void hello_fun(void *arg) {
     yield();
   }
 }
-
-void init_proc() {
+/*void init_proc() {
   switch_boot_pcb();
 
   Log("Initializing processes...");
@@ -26,6 +26,21 @@ void init_proc() {
   // load program here
   naive_uload(NULL, "/bin/nterm");
   // naive_uload(NULL, "/bin/nslider");
+}*/
+
+Context *schedule(Context *prev) {
+  current->cp = prev;
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  return current->cp;
 }
 
-Context *schedule(Context *prev) { return NULL; }
+void context_kload(PCB *p, void (*entry)(void *), void *arg) {
+  Area kstack = {.start = p->stack, .end = p + 1};
+  p->cp = kcontext(kstack, entry, arg);
+}
+
+void init_proc() {
+  context_kload(&pcb[0], hello_fun, "aaa");
+  context_kload(&pcb[1], hello_fun, "bbb");
+  switch_boot_pcb();
+}
