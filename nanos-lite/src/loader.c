@@ -91,3 +91,8 @@ void naive_uload(PCB *pcb, const char *filename) {
   Log("Jump to entry = %p", (void *)entry);
   ((void (*)())entry)();
 }
+void context_uload(PCB *p, const char *filename) {
+  uintptr_t entry = loader(p, filename);
+  Area kstack = {.start = p->stack, .end = p + 1};
+  p->cp = ucontext(&p->as, kstack, (void *)entry);
+}
