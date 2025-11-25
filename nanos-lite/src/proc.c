@@ -18,6 +18,7 @@ void hello_fun(void *arg) {
     yield();
   }
 }
+/*
 void init_proc() {
   switch_boot_pcb();
 
@@ -27,6 +28,7 @@ void init_proc() {
   naive_uload(NULL, "/bin/bmp-test");
   // naive_uload(NULL, "/bin/nslider");
 }
+*/
 
 Context *schedule(Context *prev) {
   current->cp = prev;
@@ -38,11 +40,10 @@ void context_kload(PCB *p, void (*entry)(void *), void *arg) {
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = kcontext(kstack, entry, arg);
 }
-/*
+
 void init_proc() {
   context_kload(&pcb[0], hello_fun, (void *)1L);
   // context_kload(&pcb[1], hello_fun, (void *)2L);
   context_uload(&pcb[1], "/bin/bmp-test");
   switch_boot_pcb();
 }
-*/
