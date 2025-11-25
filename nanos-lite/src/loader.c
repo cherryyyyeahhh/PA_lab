@@ -95,4 +95,5 @@ void context_uload(PCB *p, const char *filename) {
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
+  p->cp->GPRx = (unsigned int)heap.end;
 }
