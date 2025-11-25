@@ -1,3 +1,4 @@
+#include "am.h"
 #include "klib.h"
 #include <common_2.h>
 #if defined(MULTIPROGRAM) && !defined(TIME_SHARING)
@@ -16,6 +17,7 @@ static const char *keyname[256]
     __attribute__((used)) = {[AM_KEY_NONE] = "NONE", AM_KEYS(NAME)};
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
+  yield();
   int ret = 0;
   for (size_t i = 0; i < len; i++) {
     putch(((char *)buf)[i]);
@@ -25,6 +27,7 @@ size_t serial_write(const void *buf, size_t offset, size_t len) {
 }
 
 size_t events_read(void *buf, size_t offset, size_t len) {
+  yield();
   if (canvas_ready) {
     const char *s = "mmap ok";
     size_t l = strlen(s);
@@ -72,6 +75,7 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
+  yield();
   AM_GPU_CONFIG_T c = io_read(AM_GPU_CONFIG);
   int x_ = (c.width - screen_w) / 2;
   int y_ = (c.height - screen_h) / 2;

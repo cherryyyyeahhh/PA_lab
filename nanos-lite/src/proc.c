@@ -42,8 +42,13 @@ void context_kload(PCB *p, void (*entry)(void *), void *arg) {
 }
 
 void init_proc() {
+  /*
+  switch_boot_pcb();
+  Log("Initializing processes...");
+  naive_uload(NULL, "/bin/bmp-test");
+  */
+  switch_boot_pcb();
   context_kload(&pcb[0], hello_fun, (void *)1L);
   // context_kload(&pcb[1], hello_fun, (void *)2L);
-  context_uload(&pcb[1], "/bin/bmp-test");
-  switch_boot_pcb();
+  context_uload(&pcb[1], "/bin/nterm");
 }
