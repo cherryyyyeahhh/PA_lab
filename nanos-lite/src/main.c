@@ -25,7 +25,6 @@ int main() {
 #endif
   init_fs();
   init_proc();
-  printf("3\n");
   Log("Finish initialization");
 
 #ifdef HAS_CTE
