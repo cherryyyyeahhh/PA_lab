@@ -48,8 +48,8 @@ void init_proc() {
   naive_uload(NULL, "/bin/bmp-test");
   */
   switch_boot_pcb();
-  // context_kload(&pcb[0], hello_fun, (void *)1L);
+  context_kload(&pcb[0], hello_fun, (void *)1L);
   //  context_kload(&pcb[1], hello_fun, (void *)2L);
-  context_uload(&pcb[0], "/bin/bmp-test");
+  // ontext_uload(&pcb[0], "/bin/bmp-test");
   context_uload(&pcb[1], "/bin/nterm");
 }
