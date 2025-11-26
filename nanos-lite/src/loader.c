@@ -95,5 +95,28 @@ void context_uload(PCB *p, const char *filename) {
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-  p->cp->GPRx = (unsigned int)heap.end;
+  p->cp->GPRx = (unsigned int)heap.start;
 }
+/*
+void context_uload2(PCB *p, const char *filename, char *const argv[],
+                    char *const envp[]) {
+  uintptr_t entry = loader(p, filename);
+  Area kstack = {.start = p->stack, .end = p + 1};
+  p->cp = ucontext(NULL, kstack, (void *)entry);
+  p->cp->GPRx = (unsigned int)heap.start;
+  char **p_argv = (char **)heap.start;
+  char **p_envp;
+  int argc = 0;
+  while (argv[argc] != NULL) {
+    p_argv[argc + 1] = argv[argc];
+    argc++;
+  }
+  p_argv[0] = (char *)argc;
+  p_envp = p_argv + argc + 1;
+  int envc = 0;
+  while (envp[envc] != NULL) {
+    p_envp[envc] = envp[envc];
+    envc++;
+  }
+}
+*/
