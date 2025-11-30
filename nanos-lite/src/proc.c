@@ -42,7 +42,6 @@ void init_proc() {
   // ontext_uload(&pcb[0], "/bin/bmp-test");
   // char *const argv[] = {"success", NULL};
   char *const envp[] = {NULL};
-  printf("AAA\n");
   context_uload(&pcb[1], "/bin/menu", NULL, envp);
 }
 

@@ -103,7 +103,6 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argv = (char *[]){NULL};
   if (envp == NULL)
     envp = (char *[]){NULL};
-
   int envc = 0;
   int argvc = 0;
   while (envp[envc])
