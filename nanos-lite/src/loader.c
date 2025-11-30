@@ -109,6 +109,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   printf("111\n");
   int envc = 0;
   int argvc = 0;
+  printf("222\n");
   while (envp[envc])
     envc++;
   printf("333\n");
@@ -116,7 +117,6 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argvc++;
   char *envp_addrs[envc];
   char *argv_addrs[argvc];
-  printf("222\n");
   for (int i = envc - 1; i >= 0; i--) {
     size_t len = strlen(envp[i]) + 1;
     sp -= len;
