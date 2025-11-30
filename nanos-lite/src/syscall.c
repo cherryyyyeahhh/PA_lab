@@ -1,4 +1,5 @@
 #include "syscall.h"
+#include "am.h"
 #include "proc.h"
 #include <common_2.h>
 #include <fs.h>
@@ -99,7 +100,10 @@ static int sys_ioe_write(int reg, void *buf) {
 }
 static int sys_execve(const char *path, char *const argv[],
                       char *const envp[]) {
-  naive_uload(NULL, path);
+  // TODO
+  context_uload(current, path, argv, envp);
+  switch_boot_pcb();
+  yield();
   return 0;
 }
 
