@@ -100,10 +100,7 @@ static int sys_ioe_write(int reg, void *buf) {
 }
 static int sys_execve(const char *path, char *const argv[],
                       char *const envp[]) {
-  // TODO
-  context_uload(current, path, argv, envp);
-  switch_boot_pcb();
-  yield();
+  execve(path, argv, envp);
   return 0;
 }
 

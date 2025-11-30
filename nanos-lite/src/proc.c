@@ -45,3 +45,9 @@ void init_proc() {
 
   context_uload(&pcb[1], "/bin/menu", argv, envp);
 }
+
+void execve(const char *filename, char *const argv[], char *const envp[]) {
+  context_uload(current, filename, argv, envp);
+  switch_boot_pcb();
+  yield();
+}
