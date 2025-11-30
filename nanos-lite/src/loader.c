@@ -2,6 +2,7 @@
 // cnm 别改位置
 #include <elf.h>
 #include <fs.h>
+#include <stdint.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -91,32 +92,57 @@ void naive_uload(PCB *pcb, const char *filename) {
   Log("Jump to entry = %p", (void *)entry);
   ((void (*)())entry)();
 }
+/*
 void context_uload(PCB *p, const char *filename) {
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-  p->cp->GPRx = (unsigned int)heap.start;
+  p->cp->GPRx = (unsigned int)heap.end;
 }
-/*
-void context_uload2(PCB *p, const char *filename, char *const argv[],
-                    char *const envp[]) {
+*/
+void context_uload(PCB *p, const char *filename, char *const argv[],
+                   char *const envp[]) {
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-  p->cp->GPRx = (unsigned int)heap.start;
-  char **p_argv = (char **)heap.start;
-  char **p_envp;
-  int argc = 0;
-  while (argv[argc] != NULL) {
-    p_argv[argc + 1] = argv[argc];
-    argc++;
-  }
-  p_argv[0] = (char *)argc;
-  p_envp = p_argv + argc + 1;
+  uintptr_t sp = (uintptr_t)heap.end;
   int envc = 0;
-  while (envp[envc] != NULL) {
-    p_envp[envc] = envp[envc];
+  int argvc = 0;
+  while (envp[envc])
     envc++;
+  while (argv[argvc])
+    argvc++;
+  char *envp_addrs[envc];
+  char *argv_addrs[argvc];
+  for (int i = envc - 1; i >= 0; i--) {
+    size_t len = strlen(envp[i]) + 1;
+    sp -= len;
+    memcpy((void *)sp, envp[i], len);
+    envp_addrs[i] = (char *)sp;
   }
+  for (int i = argvc - 1; i >= 0; i--) {
+    size_t len = strlen(argv[i]) + 1;
+    sp -= len;
+    memcpy((void *)sp, argv[i], len);
+    argv_addrs[i] = (char *)sp;
+  }
+  // 对齐
+  sp -= (sp % 4);
+  // 放指针数组
+  sp -= sizeof(char *);
+  *(char **)sp = NULL;
+  for (int i = envc - 1; i >= 0; i--) {
+    sp -= sizeof(char *);
+    *(char **)sp = envp_addrs[i];
+  }
+  sp -= sizeof(char *);
+  *(char **)sp = NULL;
+  for (int i = argvc - 1; i >= 0; i--) {
+    sp -= sizeof(char *);
+    *(char **)sp = argv_addrs[i];
+  }
+  // 放argc
+  sp -= sizeof(int);
+  *(int *)sp = argvc;
+  p->cp->GPRx = sp;
 }
-*/
