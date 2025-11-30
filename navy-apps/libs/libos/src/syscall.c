@@ -1,5 +1,6 @@
 #include "syscall.h"
 #include <assert.h>
+#include <stdint.h>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <time.h>
@@ -98,7 +99,7 @@ int _gettimeofday(struct timeval *tv, struct timezone *tz) {
 }
 
 int _execve(const char *fname, char *const argv[], char *const envp[]) {
-  _syscall_(SYS_execve, (intptr_t)fname, 0, 0);
+  _syscall_(SYS_execve, (intptr_t)fname, (intptr_t)argv, (intptr_t)envp);
   return 0;
 }
 
