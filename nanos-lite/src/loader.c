@@ -1,3 +1,4 @@
+#include "memory.h"
 #include <proc.h>
 // cnm 别改位置
 #include <elf.h>
@@ -105,14 +106,11 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-  uintptr_t sp = (uintptr_t)heap.end;
-  printf("111\n");
+  uintptr_t sp = (uintptr_t)new_page(8) + 8 * PGSIZE; // 模拟用户栈
   int envc = 0;
   int argvc = 0;
-  printf("222\n");
   while (envp[envc])
     envc++;
-  printf("333\n");
   while (argv[argvc])
     argvc++;
   char *envp_addrs[envc];
