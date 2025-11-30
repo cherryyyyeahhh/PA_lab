@@ -52,5 +52,6 @@ void init_proc() {
   //  context_kload(&pcb[1], hello_fun, (void *)2L);
   // ontext_uload(&pcb[0], "/bin/bmp-test");
   char *const argv[] = {"success", NULL};
-  context_uload(&pcb[1], "/bin/nterm", argv, NULL);
+  char *const envp[] = {NULL};
+  context_uload(&pcb[1], "/bin/nterm", argv, envp);
 }
