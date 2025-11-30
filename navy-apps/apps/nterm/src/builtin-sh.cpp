@@ -19,7 +19,7 @@ static void sh_banner() {
 }
 
 static void sh_prompt() { sh_printf("sh> "); }
-
+/*
 static void sh_handle_cmd(const char *cmd) {
   if (cmd == nullptr || cmd[0] == '\0')
     return;
@@ -35,6 +35,48 @@ static void sh_handle_cmd(const char *cmd) {
     exit(0);
   }
   execve(prog, NULL, NULL);
+}
+*/
+static void sh_handle_cmd(const char *cmd) {
+  if (cmd == NULL || cmd[0] == '\0')
+    return;
+  char buf[256];
+  strncpy(buf, cmd, sizeof(buf));
+  buf[sizeof(buf) - 1] = '\0';
+  size_t len = strlen(buf);
+  if (len > 0 && buf[len - 1] == '\n') {
+    buf[len - 1] = '\0';
+  }
+  if (strcmp(buf, "exit") == 0) {
+    sh_printf("Bye!\n");
+    exit(0);
+  }
+  char *argv[16];
+  int argc = 0;
+  char *p = buf;
+  while (*p && argc < 15) {
+    while (*p == ' ')
+      p++;
+    if (*p == '\0')
+      break;
+    argv[argc++] = p;
+    while (*p && *p != ' ')
+      p++;
+    if (*p == ' ') {
+      *p = '\0';
+      p++;
+    }
+  }
+  argv[argc] = NULL;
+  if (argc == 0)
+    return;
+  char fullpath[128];
+  const char prefix[] = "/bin/";
+  strcpy(fullpath, prefix);
+  strcat(fullpath, argv[0]);
+  argv[0] = fullpath;
+  execve(argv[0], argv, NULL);
+  sh_printf("Command not found: %s\n", argv[0]);
 }
 
 void builtin_sh_run() {
