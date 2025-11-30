@@ -106,6 +106,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
   uintptr_t sp = (uintptr_t)heap.end;
+  printf("111\n");
   int envc = 0;
   int argvc = 0;
   while (envp[envc])
@@ -114,6 +115,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argvc++;
   char *envp_addrs[envc];
   char *argv_addrs[argvc];
+  printf("222\n");
   for (int i = envc - 1; i >= 0; i--) {
     size_t len = strlen(envp[i]) + 1;
     sp -= len;

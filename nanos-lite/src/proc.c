@@ -49,7 +49,6 @@ void init_proc() {
   */
   switch_boot_pcb();
   context_kload(&pcb[0], hello_fun, (void *)1L);
-  printf("PCB 0 loaded\n");
   //  context_kload(&pcb[1], hello_fun, (void *)2L);
   // ontext_uload(&pcb[0], "/bin/bmp-test");
   char *const argv[] = {"success", NULL};
