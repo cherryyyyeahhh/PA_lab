@@ -18,17 +18,6 @@ void hello_fun(void *arg) {
     yield();
   }
 }
-/*
-void init_proc() {
-  switch_boot_pcb();
-
-  Log("Initializing processes...");
-
-  // load program here
-  naive_uload(NULL, "/bin/bmp-test");
-  // naive_uload(NULL, "/bin/nslider");
-}
-*/
 
 Context *schedule(Context *prev) {
   current->cp = prev;
@@ -54,5 +43,5 @@ void init_proc() {
   char *const argv[] = {"success", NULL};
   char *const envp[] = {NULL};
 
-  context_uload(&pcb[1], "/bin/nterm", argv, envp);
+  context_uload(&pcb[1], "/bin/menu", argv, envp);
 }
