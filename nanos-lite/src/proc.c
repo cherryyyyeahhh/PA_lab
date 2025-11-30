@@ -48,6 +48,7 @@ void init_proc() {
 
 void execve(const char *filename, char *const argv[], char *const envp[]) {
   context_uload(current, filename, argv, envp);
+  printf("Execve to %s\n", filename);
   switch_boot_pcb();
   yield();
 }
