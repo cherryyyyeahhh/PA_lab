@@ -106,6 +106,7 @@ static int sys_execve(const char *path, char *const argv[],
 
 static size_t sys_close(int fd) { return fs_close(fd); }
 static int sys_brk() { return 0; }
+
 void strace_printf(int a0, int a1, int a2, int a3, Context *c) {
   char *name = fs_name((int)a1);
   printf("strace: syscall %d called at pc = %x with args [%d  %d  %d] %s\n", a0,
