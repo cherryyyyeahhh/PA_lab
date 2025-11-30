@@ -43,7 +43,7 @@ void init_proc() {
   char *const argv[] = {"success", NULL};
   char *const envp[] = {NULL};
 
-  context_uload(&pcb[1], "/bin/menu", argv, envp);
+  context_uload(&pcb[1], "/bin/exec-test", argv, envp);
 }
 
 void execve(const char *filename, char *const argv[], char *const envp[]) {
