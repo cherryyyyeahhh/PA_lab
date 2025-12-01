@@ -99,20 +99,22 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
   uintptr_t sp = (uintptr_t)new_page(8) + 8 * PGSIZE; // 模拟用户栈
+  int envc = 0;
+  int argvc = 0;
   if (argv == NULL) {
     argv = (char *[]){NULL};
     printf("111\n");
+  } else {
+    while (argv[argvc])
+      argvc++;
   }
   if (envp == NULL) {
     envp = (char *[]){NULL};
     printf("222\n");
+  } else {
+    while (envp[envc])
+      envc++;
   }
-  int envc = 0;
-  int argvc = 0;
-  while (envp[envc])
-    envc++;
-  while (argv[argvc])
-    argvc++;
   printf("argvc=%d, envc=%d\n", argvc, envc);
   char *envp_addrs[envc];
   char *argv_addrs[argvc];
