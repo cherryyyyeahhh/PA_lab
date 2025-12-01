@@ -112,8 +112,10 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     envp = (char *[]){NULL};
     printf("222\n");
   } else {
-    while (envp[envc])
+    while (envp[envc]) {
+      printf("envp[%d]=%s\n", envc, envp[envc]);
       envc++;
+    }
   }
   printf("argvc=%d, envc=%d\n", argvc, envc);
   char *envp_addrs[envc];
