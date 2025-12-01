@@ -70,12 +70,14 @@ static void sh_handle_cmd(const char *cmd) {
   argv[argc] = NULL;
   if (argc == 0)
     return;
-  char fullpath[128];
+  /*char fullpath[128];
   const char prefix[] = "/bin/";
   strcpy(fullpath, prefix);
   strcat(fullpath, argv[0]);
   argv[0] = fullpath;
   execve(argv[0], argv, NULL);
+  */
+  execvp(argv[0], argv);
   sh_printf("Command not found: %s\n", argv[0]);
 }
 
