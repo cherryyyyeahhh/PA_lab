@@ -64,6 +64,10 @@ void do_syscall(Context *c) {
     c->GPRx = sys_ioe_write(a[1], (void *)a[2]);
     break;
   case SYS_execve:
+    if (fs_open((const char *)a[1], (int)a[2], (int)a[3]) == -1) {
+      c->GPRx = -2;
+      break;
+    }
     c->GPRx = sys_execve((const char *)a[1], (char **)a[2], (char **)a[3]);
     break;
   default:
