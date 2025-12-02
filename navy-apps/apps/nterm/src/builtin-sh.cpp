@@ -1,6 +1,7 @@
 #include <SDL.h>
 #include <nterm.h>
 #include <stdarg.h>
+#include <stdio.h>
 #include <unistd.h>
 
 char handle_key(SDL_Event *ev);
@@ -77,6 +78,7 @@ static void sh_handle_cmd(const char *cmd) {
   argv[0] = fullpath;
   execve(argv[0], argv, NULL);
   */
+  printf("at nterm try to execvp %s\n", argv[0]);
   execvp(argv[0], argv);
   sh_printf("Command not found: %s\n", argv[0]);
 }
