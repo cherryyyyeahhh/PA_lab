@@ -93,6 +93,7 @@ void naive_uload(PCB *pcb, const char *filename) {
   Log("Jump to entry = %p", (void *)entry);
   ((void (*)())entry)();
 }
+/*
 void context_uload(PCB *p, const char *filename, char *const argv[],
                    char *const envp[]) {
   uintptr_t entry = loader(p, filename);
@@ -152,12 +153,11 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   *(int *)sp = argvc;
   p->cp->GPRx = sp;
 }
+*/
 
-/*
 void context_uload(PCB *p, const char *filename) {
   uintptr_t entry = loader(p, filename);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
   p->cp->GPRx = (unsigned int)heap.end;
 }
-*/

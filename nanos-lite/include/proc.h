@@ -19,8 +19,7 @@ typedef union {
 extern PCB *current;
 void switch_boot_pcb();
 void naive_uload(PCB *pcb, const char *filename);
-void context_uload(PCB *p, const char *filename, char *const argv[],
-                   char *const envp[]);
+void context_uload(PCB *p, const char *filename);
 Context *schedule(Context *prev);
 void execve(const char *filename, char *const argv[], char *const envp[]);
 #endif
