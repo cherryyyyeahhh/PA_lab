@@ -30,7 +30,6 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   uint32_t VPN[2];
   VPN[0] = (vaddr >> 12) & 0x3ff;
   VPN[1] = (vaddr >> 22) & 0x3ff;
-  Log("success QiDOng");
   for (int i = 1; i >= 0; i--) {
     uint32_t pte = paddr_read(ppn * PAGE_SIZE + VPN[i] * 4, 4);
     uint32_t v = pte & 0x1;
