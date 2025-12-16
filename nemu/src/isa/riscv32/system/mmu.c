@@ -16,7 +16,7 @@
 #include <isa.h>
 #include <memory/paddr.h>
 #include <memory/vaddr.h>
-int i = 0;
+
 paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   paddr_t paddr = vaddr;
   word_t satp = csr_read(CSR_SATP);
@@ -30,10 +30,6 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   uint32_t VPN[2];
   VPN[0] = (vaddr >> 12) & 0x3ff;
   VPN[1] = (vaddr >> 22) & 0x3ff;
-  if (i < 5) {
-    Log("Translating");
-    i++;
-  }
   for (int i = 1; i >= 0; i--) {
     uint32_t pte = paddr_read(ppn * PAGE_SIZE + VPN[i] * 4, 4);
     uint32_t v = pte & 0x1;
