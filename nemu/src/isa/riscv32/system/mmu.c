@@ -18,5 +18,37 @@
 #include <memory/vaddr.h>
 
 paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
-  return MEM_RET_FAIL;
+  paddr_t paddr = vaddr;
+  word_t satp = csr_read(CSR_SATP);
+  int mode = (satp >> 31) & 0x1;
+  if (mode == 0) {
+    return vaddr; // 不开启虚拟地址
+  }
+  uint32_t ppn = satp & 0x3fffff;
+  uint32_t offset = vaddr & 0xfff;
+
+  uint32_t VPN[2];
+  VPN[0] = (vaddr >> 12) & 0x3ff;
+  VPN[1] = (vaddr >> 22) & 0x3ff;
+  Log("success QiDOng");
+  for (int i = 1; i >= 0; i--) {
+    uint32_t pte = paddr_read(ppn * PAGE_SIZE + VPN[i] * 4, 4);
+    uint32_t v = pte & 0x1;
+    if (!v) {
+      Log("Invalid: i=%d", i);
+      panic("Invalid PTE");
+    }
+    ppn = pte >> 10;
+    uint32_t r = (pte & 0x2) >> 1;
+    uint32_t w = (pte & 0x4) >> 2;
+    uint32_t x = (pte & 0x8) >> 3;
+    if (r || w || x) {
+      paddr = ppn * PAGE_SIZE + offset;
+      if (paddr != vaddr) {
+        panic("paddr != vaddr"); // nemu是恒等映射所以会相等
+      }
+      break;
+    }
+  }
+  return paddr;
 }

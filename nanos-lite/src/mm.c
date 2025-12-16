@@ -3,13 +3,17 @@
 static void *pf = NULL;
 
 void *new_page(size_t nr_page) {
-  char *p = pf;
+  void *p = pf;
   pf += nr_page * PGSIZE;
-  return (void *)p;
+  return p;
 }
 
 #ifdef HAS_VME
-static void *pg_alloc(int n) { return NULL; }
+static void *pg_alloc(int n) {
+  void *p = new_page(n / PGSIZE);
+  memset(p, 0, n);
+  return p;
+}
 #endif
 
 void free_page(void *p) { panic("not implement yet"); }

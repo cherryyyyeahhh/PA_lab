@@ -33,7 +33,7 @@ typedef struct {
 typedef struct {
   uint32_t inst;
 } MUXDEF(CONFIG_RV64, riscv64_ISADecodeInfo, riscv32_ISADecodeInfo);
-
+// 这个检查直接写在另一个函数里了
 #define isa_mmu_check(vaddr, len, type) (MMU_DIRECT)
 
 #endif

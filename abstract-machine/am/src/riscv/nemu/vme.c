@@ -27,7 +27,7 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *)) {
   pgalloc_usr = pgalloc_f;
   pgfree_usr = pgfree_f;
 
-  kas.ptr = pgalloc_f(PGSIZE);
+  kas.ptr = pgalloc_f(PGSIZE); // 这里分配了一页作为页目录
 
   int i;
   for (i = 0; i < LENGTH(segments); i++) {
@@ -37,7 +37,7 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *)) {
     }
   }
 
-  set_satp(kas.ptr);
+  set_satp(kas.ptr); // 传入页目录地址，开启分页
   vme_enable = 1;
 
   return true;
@@ -64,7 +64,17 @@ void __am_switch(Context *c) {
   }
 }
 
-void map(AddrSpace *as, void *va, void *pa, int prot) {}
+void map(AddrSpace *as, void *va, void *pa, int prot) {
+  PTE *pdir = (PTE *)as->ptr;
+  uint32_t vpn1 = ((uint32_t)va >> 22) & 0x3FF; // 高 10 位
+  uint32_t vpn0 = ((uint32_t)va >> 12) & 0x3FF; // 低 10 位
+  if (!(pdir[vpn1] & PTE_V)) {
+    pdir[vpn1] = ((uintptr_t)(pgalloc_usr(PGSIZE)) >> 12 << 10) | PTE_V;
+  }
+  PTE *ptab = (PTE *)((pdir[vpn1] >> 10) << 12);
+  ptab[vpn0] =
+      ((uintptr_t)pa >> 12 << 10) | PTE_V | PTE_R | PTE_W | PTE_X | PTE_U;
+}
 
 Context *ucontext(AddrSpace *as, Area kstack, void *entry) {
   Context *c = (Context *)(kstack.end - sizeof(Context));

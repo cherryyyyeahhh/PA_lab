@@ -42,7 +42,7 @@ void init_proc() {
   // context_uload(&pcb[0], "/bin/hello", NULL, NULL);
   // char *const argv[] = {"/bin/exec-test", "5", NULL};
   char *const envp[] = {NULL};
-  context_uload(&pcb[1], "/bin/bird", NULL, envp);
+  context_uload(&pcb[1], "/bin/nterm", NULL, envp);
 }
 
 void execve(const char *filename, char *const argv[], char *const envp[]) {
