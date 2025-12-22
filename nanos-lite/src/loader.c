@@ -3,7 +3,6 @@
 // cnm 别改位置
 #include <elf.h>
 #include <fs.h>
-#include <stdint.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
