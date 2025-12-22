@@ -78,6 +78,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
   for (size_t i = 0; i < phnum; i++) {
     printf("in ph loop %d\n", i);
     if (ph[i].p_type == PT_LOAD) {
+      printf("load segment %d\n", i);
       void *va = (void *)(ph[i].p_vaddr);
       size_t memsz = ph[i].p_memsz;   // 段的内存大小
       size_t filesz = ph[i].p_filesz; // 段在文件中的大小
