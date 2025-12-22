@@ -28,7 +28,7 @@
 size_t get_ramdisk_size();
 size_t ramdisk_read(void *buf, size_t offset, size_t len);
 
-static uintptr_t loader(PCB *pcb, const char *filename) {
+static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
   /*
     size_t elf_size = get_ramdisk_size();
     uint8_t *elf_buf = (uint8_t *)malloc(elf_size);
@@ -77,28 +77,83 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   for (size_t i = 0; i < phnum; i++) {
     if (ph[i].p_type == PT_LOAD) {
       void *va = (void *)(ph[i].p_vaddr);
-      size_t memsz = ph[i].p_memsz;
-      size_t filesz = ph[i].p_filesz;
+      size_t memsz = ph[i].p_memsz;   // 段的内存大小
+      size_t filesz = ph[i].p_filesz; // 段在文件中的大小
       size_t offset = ph[i].p_offset;
       fs_lseek(fd, offset, SEEK_SET);
-      fs_read(fd, va, filesz);
-      memset(va + filesz, 0, memsz - filesz);
+      // 虚拟地址空间映射
+      // 页面未对齐的处理
+      void *page_va = va;
+      void *page_pa;
+      if ((int)page_va % PGSIZE != 0) {
+        page_pa = new_page(PGSIZE);
+        memset(page_pa, 0,
+               PGSIZE); // pg_alloc会清0,但是static不能用，所以手动清0
+        int unaligned_size = (int)page_va % PGSIZE;
+        map(as, (void *)(page_va - unaligned_size), page_pa, 1);
+        uint32_t size = PGSIZE - unaligned_size;
+        size = filesz < size ? filesz : size;
+        size_t r = fs_read(fd, page_pa + unaligned_size, size);
+        assert(r == size);
+        filesz -= size;
+        memsz -= size;
+        page_va += PGSIZE - unaligned_size;
+      }
+      // 页面对齐的部分
+      while (filesz > PGSIZE) {
+        page_pa = new_page(PGSIZE);
+        memset(page_pa, 0, PGSIZE);
+        map(as, (void *)page_va, page_pa, 1);
+        size_t r = fs_read(fd, page_pa, PGSIZE);
+        assert(r == PGSIZE);
+        filesz -= PGSIZE;
+        memsz -= PGSIZE;
+        page_va += PGSIZE;
+      }
+      if (filesz != 0) {
+        page_pa = new_page(PGSIZE);
+        memset(page_pa, 0, PGSIZE);
+        map(as, (void *)page_va, page_pa, 1);
+        size_t r = fs_read(fd, page_pa, filesz);
+        assert(r == filesz);
+        memsz -= filesz;
+        page_va += filesz;
+      }
+      memsz -= PGSIZE - (int)page_va % PGSIZE;
+      page_va += PGSIZE - (int)page_va % PGSIZE;
+      // 剩余的部分全部清0
+      while (memsz > 0) {
+        page_pa = new_page(PGSIZE);
+        memset(page_pa, 0, PGSIZE);
+        map(as, (void *)page_va, page_pa, 1);
+        size_t size = memsz > PGSIZE ? PGSIZE : memsz;
+        memset(page_pa, 0, size);
+        memsz -= size;
+        page_va += size;
+      }
     }
   }
   return entry;
 }
 
-void naive_uload(PCB *pcb, const char *filename) {
-  uintptr_t entry = loader(pcb, filename);
-  Log("Jump to entry = %p", (void *)entry);
-  ((void (*)())entry)();
-}
 void context_uload(PCB *p, const char *filename, char *const argv[],
                    char *const envp[]) {
-  uintptr_t entry = loader(p, filename);
+  AddrSpace as;
+  protect(&as);
+  p->as = as;
+
+  uintptr_t entry = loader(p, filename, &as);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-  uintptr_t sp = (uintptr_t)new_page(8) + 8 * PGSIZE; // 模拟用户栈
+
+  // 模拟用户栈
+  for (int i = 1; i <= 8; i++) {
+    void *page_pa = new_page(PGSIZE);
+    memset(page_pa, 0, PGSIZE);
+    map(&as, (void *)(as.area.end - i * PGSIZE), page_pa, 1);
+  }
+  uintptr_t sp = (uintptr_t)as.area.end;
+
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
@@ -159,5 +214,13 @@ void context_uload(PCB *p, const char *filename) {
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
   p->cp->GPRx = (unsigned int)heap.end;
+}
+*/
+/*
+void naive_uload(PCB *pcb, const char *filename) {
+  AddrSpace as;
+  uintptr_t entry = loader(pcb, filename);
+  Log("Jump to entry = %p", (void *)entry);
+  ((void (*)())entry)();
 }
 */

@@ -10,5 +10,4 @@
 #define PG_ALIGN __attribute((aligned(PGSIZE)))
 
 void *new_page(size_t);
-
 #endif

@@ -69,7 +69,9 @@ void map(AddrSpace *as, void *va, void *pa, int prot) {
   uint32_t vpn1 = ((uint32_t)va >> 22) & 0x3FF; // 高 10 位
   uint32_t vpn0 = ((uint32_t)va >> 12) & 0x3FF; // 低 10 位
   if (!(pdir[vpn1] & PTE_V)) {
-    pdir[vpn1] = ((uintptr_t)(pgalloc_usr(PGSIZE)) >> 12 << 10) | PTE_V;
+    pdir[vpn1] =
+        ((uintptr_t)(pgalloc_usr(PGSIZE)) >> 12 << 10) |
+        PTE_V; // 分配页表。相较于单级页表，可以按需分配，而不用一次性分配大块内存
   }
   PTE *ptab = (PTE *)((pdir[vpn1] >> 10) << 12);
   ptab[vpn0] =
@@ -81,5 +83,6 @@ Context *ucontext(AddrSpace *as, Area kstack, void *entry) {
   memset(c, 0, sizeof(Context));
   c->mepc = (uintptr_t)entry - 4;
   c->mstatus = 0x1800;
+  c->pdir = as->ptr;
   return c;
 }
