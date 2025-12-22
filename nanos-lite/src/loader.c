@@ -86,6 +86,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       fs_lseek(fd, offset, SEEK_SET);
       // 虚拟地址空间映射
       // 页面未对齐的处理
+      printf("1\n");
       void *page_va = va;
       void *page_pa;
       if ((int)page_va % PGSIZE != 0) {
@@ -103,6 +104,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
         page_va += PGSIZE - unaligned_size;
       }
       // 页面对齐的部分
+      printf("2\n");
       while (filesz > PGSIZE) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
@@ -125,6 +127,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       memsz -= PGSIZE - (int)page_va % PGSIZE;
       page_va += PGSIZE - (int)page_va % PGSIZE;
       // 剩余的部分全部清0
+      printf("3\n");
       while (memsz > 0) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
