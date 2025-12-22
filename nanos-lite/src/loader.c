@@ -140,19 +140,20 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   AddrSpace as;
   protect(&as);
   p->as = as;
-
+  printf("1");
   uintptr_t entry = loader(p, filename, &as);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
-
+  printf("1");
   // 模拟用户栈
   for (int i = 1; i <= 8; i++) {
+    printf("%d", i);
     void *page_pa = new_page(1);
     memset(page_pa, 0, PGSIZE);
     map(&as, (void *)(as.area.end - i * PGSIZE), page_pa, 1);
   }
   uintptr_t sp = (uintptr_t)as.area.end;
-
+  printf("zzzz");
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
