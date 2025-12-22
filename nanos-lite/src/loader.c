@@ -58,6 +58,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
     free(elf_buf);
     return entry;
     */
+  printf("in loader\n");
   int fd = fs_open(filename, 0, 0);
   Elf_Ehdr elf;
   fs_read(fd, &elf, sizeof(elf));
@@ -73,7 +74,9 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
   Elf_Phdr ph[phnum];
   fs_lseek(fd, phoff, SEEK_SET);
   fs_read(fd, ph, sizeof(Elf_Phdr) * phnum);
+  printf("phnum=%d\n", phnum);
   for (size_t i = 0; i < phnum; i++) {
+    printf("in ph loop %d\n", i);
     if (ph[i].p_type == PT_LOAD) {
       void *va = (void *)(ph[i].p_vaddr);
       size_t memsz = ph[i].p_memsz;   // 段的内存大小
@@ -132,6 +135,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       }
     }
   }
+  printf("loader done\n");
   return entry;
 }
 
