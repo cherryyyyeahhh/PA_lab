@@ -63,6 +63,7 @@ static Finfo file_table[] __attribute__((used)) = {
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+  Log("Initializing filesystem...");
   char buf[64];
   dispinfo_read(buf, 0, 64);
   int i = 0;
