@@ -132,10 +132,8 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
         map(as, (void *)page_va, page_pa, 1);
-        size_t size = memsz > PGSIZE ? PGSIZE : memsz;
-        memset(page_pa, 0, size);
-        memsz -= size;
-        page_va += size;
+        memsz -= PGSIZE;
+        page_va += PGSIZE;
       }
       printf("4");
     }
