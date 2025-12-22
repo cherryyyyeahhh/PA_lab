@@ -137,6 +137,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
         memsz -= size;
         page_va += size;
       }
+      printf("4");
     }
   }
   printf("loader done\n");
