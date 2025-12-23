@@ -33,7 +33,7 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   for (int i = 1; i >= 0; i--) {
     uint32_t pte = paddr_read(ppn * PAGE_SIZE + VPN[i] * 4, 4);
     uint32_t v = pte & 0x1;
-    // printf("vadder: 0x%x\n", vaddr);
+    printf("vadder: 0x%x\n", vaddr);
     if (!v) {
       Log("Invalid: PTE=0x%08x, i=%d, vaddr=0x%08x", pte, i, vaddr);
       Log("Invalid: i=%d", i);
@@ -45,9 +45,9 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     uint32_t x = (pte & 0x8) >> 3;
     if (r || w || x) {
       paddr = ppn * PAGE_SIZE + offset;
-      // if (paddr != vaddr) {
-      //   panic("paddr != vaddr"); // nemu是恒等映射所以会相等
-      // }
+      if (paddr != vaddr) {
+        panic("paddr != vaddr"); // nemu是恒等映射所以会相等
+      }
       break;
     }
   }
