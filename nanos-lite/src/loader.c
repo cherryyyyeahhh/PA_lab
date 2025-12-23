@@ -144,7 +144,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   p->cp = ucontext(&as, kstack, (void *)entry);
   // 模拟用户栈
   void *stack_top_pa = NULL;
-  for (int i = 1; i <= 8; i++) {
+  for (int i = 8; i >= 1; i--) {
     void *pa = new_page(1);
     memset(pa, 0, PGSIZE);
     map(&as, (void *)(as.area.end - i * PGSIZE), pa, 1);
