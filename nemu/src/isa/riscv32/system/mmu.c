@@ -45,9 +45,9 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     uint32_t x = (pte & 0x8) >> 3;
     if (r || w || x) {
       paddr = ppn * PAGE_SIZE + offset;
-      if (paddr != vaddr) {
-        panic("paddr != vaddr"); // nemu是恒等映射所以会相等
-      }
+      // if (paddr != vaddr) {
+      //   panic("paddr != vaddr"); // nemu是恒等映射所以会相等
+      // }
       break;
     }
   }
