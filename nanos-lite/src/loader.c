@@ -58,7 +58,6 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
     free(elf_buf);
     return entry;
     */
-  printf("in loader\n");
   int fd = fs_open(filename, 0, 0);
   Elf_Ehdr elf;
   fs_read(fd, &elf, sizeof(elf));
@@ -87,7 +86,6 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       fs_lseek(fd, offset, SEEK_SET);
       // 虚拟地址空间映射
       // 页面未对齐的处理
-      printf("1\n");
       void *page_va = va;
       void *page_pa;
       if ((int)page_va % PGSIZE != 0) {
@@ -105,7 +103,6 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
         page_va += PGSIZE - unaligned_size;
       }
       // 页面对齐的部分
-      printf("2\n");
       while (filesz > PGSIZE) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
@@ -128,19 +125,15 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       memsz -= PGSIZE - (int)page_va % PGSIZE;
       page_va += PGSIZE - (int)page_va % PGSIZE;
       // 剩余的部分全部清0
-      printf("3\n");
       while (memsz > 0) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
         map(as, (void *)page_va, page_pa, 1);
         memsz -= PGSIZE;
         page_va += PGSIZE;
-        printf("a");
       }
-      printf("4");
     }
   }
-  printf("loader done\n");
   return entry;
 }
 
