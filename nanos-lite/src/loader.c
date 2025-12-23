@@ -181,6 +181,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     memcpy((void *)sp, envp[i], len);
     envp_addrs[i] = (char *)sp;
   }
+
   for (int i = argvc - 1; i >= 0; i--) {
     size_t len = strlen(argv[i]) + 1;
     sp -= len;
@@ -188,8 +189,10 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argv_addrs[i] = (char *)sp;
   }
   // 对齐
+  printf("why1\n");
   sp -= (sp % 4);
   // 放指针数组
+  printf("why2\n");
   sp -= sizeof(char *);
   *(char **)sp = NULL;
   for (int i = envc - 1; i >= 0; i--) {
@@ -203,6 +206,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     *(char **)sp = argv_addrs[i];
   }
   // 放argc
+  printf("why3\n");
   sp -= sizeof(int);
   *(int *)sp = argvc;
   p->cp->GPRx = sp;
