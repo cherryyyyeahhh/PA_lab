@@ -83,6 +83,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       size_t memsz = ph[i].p_memsz;   // 段的内存大小
       size_t filesz = ph[i].p_filesz; // 段在文件中的大小
       size_t offset = ph[i].p_offset;
+      printf("memsz=%d, filesz=%d\n", memsz, filesz);
       fs_lseek(fd, offset, SEEK_SET);
       // 虚拟地址空间映射
       // 页面未对齐的处理
@@ -131,7 +132,6 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       while (memsz > 0) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
-        printf("1");
         map(as, (void *)page_va, page_pa, 1);
         memsz -= PGSIZE;
         page_va += PGSIZE;
