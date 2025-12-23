@@ -204,6 +204,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   sp -= sizeof(int);
   *(int *)sp = argvc;
   p->cp->GPRx = sp;
+  printf("? that's is ok\n");
 }
 
 /*
