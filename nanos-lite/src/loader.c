@@ -139,6 +139,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   protect(&as);
   p->as = as;
   uintptr_t entry = loader(p, filename, &as);
+  printf("0");
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
   printf("1");
