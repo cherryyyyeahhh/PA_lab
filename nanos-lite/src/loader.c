@@ -131,6 +131,7 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
       while (memsz > 0) {
         page_pa = new_page(1);
         memset(page_pa, 0, PGSIZE);
+        printf("1");
         map(as, (void *)page_va, page_pa, 1);
         memsz -= PGSIZE;
         page_va += PGSIZE;
@@ -148,7 +149,6 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   AddrSpace as;
   protect(&as);
   p->as = as;
-  printf("1");
   uintptr_t entry = loader(p, filename, &as);
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(NULL, kstack, (void *)entry);
