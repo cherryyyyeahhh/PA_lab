@@ -3,6 +3,7 @@
 // cnm 别改位置
 #include <elf.h>
 #include <fs.h>
+#include <stdint.h>
 
 #ifdef __LP64__
 #define Elf_Ehdr Elf64_Ehdr
@@ -142,12 +143,15 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(&as, kstack, (void *)entry);
   // 模拟用户栈
+  void *stack;
   for (int i = 1; i <= 8; i++) {
     void *page_pa = new_page(1);
+    stack = page_pa;
     memset(page_pa, 0, PGSIZE);
     map(&as, (void *)(as.area.end - i * PGSIZE), page_pa, 1);
   }
-  uintptr_t sp = (uintptr_t)as.area.end;
+  // uintptr_t sp = (uintptr_t)as.area.end;
+  uintptr_t sp = (uintptr_t)stack + PGSIZE;
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
