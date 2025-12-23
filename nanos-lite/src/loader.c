@@ -73,16 +73,12 @@ static uintptr_t loader(PCB *pcb, const char *filename, AddrSpace *as) {
   Elf_Phdr ph[phnum];
   fs_lseek(fd, phoff, SEEK_SET);
   fs_read(fd, ph, sizeof(Elf_Phdr) * phnum);
-  printf("phnum=%d\n", phnum);
   for (size_t i = 0; i < phnum; i++) {
-    printf("in ph loop %d\n", i);
     if (ph[i].p_type == PT_LOAD) {
-      printf("load segment %d\n", i);
       void *va = (void *)(ph[i].p_vaddr);
       int32_t memsz = ph[i].p_memsz;  // 段的内存大小
       size_t filesz = ph[i].p_filesz; // 段在文件中的大小
       size_t offset = ph[i].p_offset;
-      printf("memsz=%d, filesz=%d\n", memsz, filesz);
       fs_lseek(fd, offset, SEEK_SET);
       // 虚拟地址空间映射
       // 页面未对齐的处理
