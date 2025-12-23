@@ -145,13 +145,12 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   // 模拟用户栈
   void *stack;
   for (int i = 1; i <= 8; i++) {
-    void *page_pa = new_page(1);
-    stack = page_pa;
-    memset(page_pa, 0, PGSIZE);
-    map(&as, (void *)(as.area.end - i * PGSIZE), page_pa, 1);
+    stack = new_page(1);
+    memset(stack, 0, PGSIZE);
+    map(&as, (void *)(as.area.end - i * PGSIZE), stack, 1);
   }
-  // uintptr_t sp = (uintptr_t)as.area.end;
-  uintptr_t sp = (uintptr_t)stack + PGSIZE;
+  uintptr_t sp = (uintptr_t)as.area.end;
+  uintptr_t ksp = (uintptr_t)stack + PGSIZE;
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
@@ -179,35 +178,43 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   for (int i = envc - 1; i >= 0; i--) {
     size_t len = strlen(envp[i]) + 1;
     sp -= len;
-    memcpy((void *)sp, envp[i], len);
+    ksp -= len;
+    memcpy((void *)ksp, envp[i], len);
     envp_addrs[i] = (char *)sp;
   }
   printf("0.5\n");
   for (int i = argvc - 1; i >= 0; i--) {
     size_t len = strlen(argv[i]) + 1;
     sp -= len;
-    memcpy((void *)sp, argv[i], len);
+    ksp -= len;
+    memcpy((void *)ksp, argv[i], len);
     argv_addrs[i] = (char *)sp;
   }
   // 对齐
   printf("1\n");
   sp -= (sp % 4);
+  ksp -= (ksp % 4);
   // 放指针数组
   sp -= sizeof(char *);
-  *(char **)sp = NULL;
+  ksp -= sizeof(char *);
+  *(char **)ksp = NULL;
   for (int i = envc - 1; i >= 0; i--) {
     sp -= sizeof(char *);
-    *(char **)sp = envp_addrs[i];
+    ksp -= sizeof(char *);
+    *(char **)ksp = envp_addrs[i];
   }
   sp -= sizeof(char *);
-  *(char **)sp = NULL;
+  ksp -= sizeof(char *);
+  *(char **)ksp = NULL;
   for (int i = argvc - 1; i >= 0; i--) {
     sp -= sizeof(char *);
-    *(char **)sp = argv_addrs[i];
+    ksp -= sizeof(char *);
+    *(char **)ksp = argv_addrs[i];
   }
   // 放argc
   sp -= sizeof(int);
-  *(int *)sp = argvc;
+  ksp -= sizeof(int);
+  *(int *)ksp = argvc;
   p->cp->GPRx = sp;
 }
 
