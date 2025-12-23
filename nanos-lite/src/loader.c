@@ -182,7 +182,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     memcpy((void *)sp, envp[i], len);
     envp_addrs[i] = (char *)sp;
   }
-
+  printf("why0.5\n");
   for (int i = argvc - 1; i >= 0; i--) {
     size_t len = strlen(argv[i]) + 1;
     sp -= len;
