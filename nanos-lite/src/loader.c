@@ -139,19 +139,15 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   protect(&as);
   p->as = as;
   uintptr_t entry = loader(p, filename, &as);
-  printf("0");
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(&as, kstack, (void *)entry);
-  printf("1");
   // 模拟用户栈
   for (int i = 1; i <= 8; i++) {
-    printf("%d", i);
     void *page_pa = new_page(1);
     memset(page_pa, 0, PGSIZE);
     map(&as, (void *)(as.area.end - i * PGSIZE), page_pa, 1);
   }
   uintptr_t sp = (uintptr_t)as.area.end;
-  printf("zzzz");
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
@@ -182,7 +178,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     memcpy((void *)sp, envp[i], len);
     envp_addrs[i] = (char *)sp;
   }
-  printf("why0.5\n");
+  printf("0.5\n");
   for (int i = argvc - 1; i >= 0; i--) {
     size_t len = strlen(argv[i]) + 1;
     sp -= len;
@@ -190,10 +186,9 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argv_addrs[i] = (char *)sp;
   }
   // 对齐
-  printf("why1\n");
+  printf("1\n");
   sp -= (sp % 4);
   // 放指针数组
-  printf("why2\n");
   sp -= sizeof(char *);
   *(char **)sp = NULL;
   for (int i = envc - 1; i >= 0; i--) {
@@ -207,11 +202,9 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     *(char **)sp = argv_addrs[i];
   }
   // 放argc
-  printf("why3\n");
   sp -= sizeof(int);
   *(int *)sp = argvc;
   p->cp->GPRx = sp;
-  printf("? that's is ok\n");
 }
 
 /*
