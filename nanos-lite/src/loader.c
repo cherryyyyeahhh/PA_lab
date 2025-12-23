@@ -143,14 +143,16 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   Area kstack = {.start = p->stack, .end = p + 1};
   p->cp = ucontext(&as, kstack, (void *)entry);
   // 模拟用户栈
-  void *stack;
+  void *stack_top_pa = NULL;
   for (int i = 1; i <= 8; i++) {
-    stack = new_page(1);
-    memset(stack, 0, PGSIZE);
-    map(&as, (void *)(as.area.end - i * PGSIZE), stack, 1);
+    void *pa = new_page(1);
+    memset(pa, 0, PGSIZE);
+    map(&as, (void *)(as.area.end - i * PGSIZE), pa, 1);
+    if (i == 1)
+      stack_top_pa = pa;
   }
   uintptr_t sp = (uintptr_t)as.area.end;
-  uintptr_t ksp = (uintptr_t)stack + PGSIZE;
+  uintptr_t ksp = (uintptr_t)stack_top_pa + PGSIZE;
   int envc = 0;
   int argvc = 0;
   if (argv == NULL) {
@@ -192,8 +194,8 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   }
   // 对齐
   printf("1\n");
-  sp -= (sp % 4);
-  ksp -= (ksp % 4);
+  ksp &= ~0x3;
+  sp &= ~0x3;
   // 放指针数组
   sp -= sizeof(char *);
   ksp -= sizeof(char *);
