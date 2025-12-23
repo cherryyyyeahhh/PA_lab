@@ -158,8 +158,10 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
     argv = (char *[]){NULL};
     printf("argv = NULL\n");
   } else {
-    while (argv[argvc])
+    while (argv[argvc]) {
+      printf("argv[%d]=%s\n", argvc, argv[argvc]);
       argvc++;
+    }
   }
   if (envp == NULL) {
     envp = (char *[]){NULL};
