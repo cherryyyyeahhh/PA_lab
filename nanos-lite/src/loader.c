@@ -141,7 +141,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   uintptr_t entry = loader(p, filename, &as);
   printf("0");
   Area kstack = {.start = p->stack, .end = p + 1};
-  p->cp = ucontext(NULL, kstack, (void *)entry);
+  p->cp = ucontext(&as, kstack, (void *)entry);
   printf("1");
   // 模拟用户栈
   for (int i = 1; i <= 8; i++) {
