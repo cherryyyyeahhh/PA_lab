@@ -146,7 +146,7 @@ void context_uload(PCB *p, const char *filename, char *const argv[],
   void *stack_top_pa = NULL;
   for (int i = 8; i >= 1; i--) {
     void *pa = new_page(1);
-    memset(pa, 0, PGSIZE);
+    // memset(pa, 0, PGSIZE);
     map(&as, (void *)(as.area.end - i * PGSIZE), pa, 1);
     if (i == 1)
       stack_top_pa = pa;
