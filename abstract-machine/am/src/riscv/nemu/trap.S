@@ -36,6 +36,7 @@ f(30) f(31)
 #define OFFSET_CAUSE  ((NR_REGS + 0) * XLEN)
 #define OFFSET_STATUS ((NR_REGS + 1) * XLEN)
 #define OFFSET_EPC    ((NR_REGS + 2) * XLEN)
+#define OFFSET_SATP   ((NR_REGS + 3) * XLEN)
 
 .align 3
 .globl __am_asm_trap
@@ -62,9 +63,11 @@ __am_asm_trap:
   mv sp, a0
   LOAD t1, OFFSET_STATUS(sp)
   LOAD t2, OFFSET_EPC(sp)
+  LOAD t3, OFFSET_SATP(sp)
   addi t2, t2, 4      # next instruction
   csrw mstatus, t1
   csrw mepc, t2
+  csrw satp, t3
 
   MAP(REGS, POP)
 
