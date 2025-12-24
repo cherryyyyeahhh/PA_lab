@@ -30,7 +30,8 @@ void do_syscall(Context *c) {
   // strace_printf(a[0], a[1], a[2], a[3], c);
   switch (a[0]) {
   case SYS_exit:
-    c->GPRx = sys_execve("/bin/nterm", NULL, NULL);
+    halt(0);
+    // c->GPRx = sys_execve("/bin/nterm", NULL, NULL);
     break;
   case SYS_yield:
     yield();
