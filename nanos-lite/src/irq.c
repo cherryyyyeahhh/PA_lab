@@ -5,7 +5,7 @@ static Context *do_event(Event e, Context *c) {
   switch (e.event) {
   case EVENT_YIELD:
     Log("Yield event received in IRQ handler.");
-    halt(0);
+    // halt(0);
     c = schedule(c);
     break;
   case EVENT_SYSCALL:
