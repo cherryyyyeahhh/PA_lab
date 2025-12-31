@@ -19,11 +19,10 @@ void hello_fun(void *arg) {
   }
 }
 
-void schedule(Context *prev) {
-  // current->cp = prev;
-  // current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
-  // return current->cp;
-  return;
+Context *schedule(Context *prev) {
+  current->cp = prev;
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  return current->cp;
 }
 
 void context_kload(PCB *p, void (*entry)(void *), void *arg) {
