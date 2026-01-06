@@ -42,10 +42,10 @@ void init_proc() {
   //   context_kload(&pcb[1], hello_fun, (void *)2L);
   // context_uload(&pcb[0], "/bin/hello", NULL, NULL);
   // char *const argv[] = {"/bin/exec-test", "5", NULL};
-  char *const argv[] = {"/bin/dummy", NULL};
+  char *const argv[] = {"/bin/nterm", NULL};
   char *const envp[] = {NULL};
   Log("1");
-  context_uload(&pcb[1], "/bin/dummy", argv, envp);
+  context_uload(&pcb[1], "/bin/nterm", argv, envp);
   Log("2");
 }
 
